@@ -1,0 +1,930 @@
+\documentclass{article}
+\usepackage{arxiv}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={MCP, Skill, or Grep? A Controlled Comparison of Memory Access for Coding Agents},
+  pdfauthor={Vladislav Ramazaev},
+}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+
+\definecolor{armmcp}{HTML}{2A78D6}
+\definecolor{armskill}{HTML}{E87BA4}
+\definecolor{armhybrid}{HTML}{1BAF7A}
+\definecolor{armfiles}{HTML}{EDA100}
+
+\newcommand{\claudescope}{\textsc{claudescope}}
+
+% shared style for the category figures
+\pgfplotsset{benchbar/.style={
+  ybar, bar width=5.5pt, width=\linewidth, height=5.4cm,
+  symbolic x coords={needle, session-read, aggregate, multi-session, decision-recall, overall},
+  xtick=data, x tick label style={font=\scriptsize},
+  ymajorgrids, major grid style={gray!25},
+  axis line style={gray!60}, tick style={gray!60},
+  legend style={font=\scriptsize, draw=none, at={(0.5,1.03)}, anchor=south, legend columns=4},
+  every node near coord/.append style={font=\tiny, color=black!70},
+  nodes near coords, nodes near coords align={vertical},
+}}
+
+\title{MCP, Skill, or Grep?\\A Controlled Comparison of\\Memory Access for Coding Agents}
+\author{Vladislav Ramazaev \\
+  \texttt{vladar107@gmail.com} \\
+}
+\date{December 2026}
+\renewcommand{\headeright}{Preprint v1}
+\renewcommand{\undertitle}{Preprint v1}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Coding agents accumulate session transcripts that form a memory of past
+problems, fixes, and decisions. Should an agent reach that memory
+through a retrieval index or by searching the raw files with generic tools?
+This paper compares four tool configurations: an index exposed over the
+Model Context Protocol (MCP), the same index behind a skill-taught
+command-line interface (Skill), direct file search (Files), and a hybrid. The
+data are the real coding-agent histories of four machines, with a 41-question
+pilot and four replications under a stricter protocol that admits a question
+only if its reference answer is confirmed through both the raw files and the
+index. Across 1{,}792 cold, tool-isolated runs of \texttt{claude-sonnet-5},
+graded blind by \texttt{claude-opus-4-8}, the index made the agent faster and
+cheaper on every machine. Pooled over the replications, raw-file search took
+2.4$\times$ the median latency of MCP (1.8--4.1$\times$ across machines) and
+1.5$\times$ the median cost (1.5--2.2$\times$). The accuracy gain was smaller
+and uncertain. The pilot's MCP advantage over Files of +8.9 percentage
+points (95\% CI +1.2 to +17.5) shrank to +3.1 points ($-0.4$ to +7.0) in the
+pre-specified pooled analysis. This estimate is not distinguishable from
+zero, though the interval excludes gains larger than about 7 points. MCP and
+Skill accuracy differed by +1.3 points ($-1.7$ to +5.0), also not
+distinguishable from zero, and Skill cost 1.5$\times$ as much per run
+(1.2--1.8$\times$). In the pilot, the agent given free tool choice used only
+the index in 89 of 123 runs. The author releases the benchmark harness, the
+analysis script, and the metrics-only results, and invites replication.
+\end{abstract}
+
+\section{Introduction}
+
+AI coding agents such as Claude Code, Codex, and their peers write detailed
+session transcripts as a side effect of operation. For an active user these
+transcripts accumulate into a large personal corpus. The pilot corpus studied
+here holds hundreds of sessions across dozens of projects in a single
+month.\footnote{\label{fn:private}From the author's audit of the
+pilot's private transcripts; this cannot be checked from the public data.}
+The corpus contains answers to questions that the user, or the agent itself,
+asks repeatedly later: \emph{Where did I hit this error before? What did we
+decide about X, and why? How much did that project cost?}
+
+Two access strategies compete in practice. The first treats transcripts as
+plain files: the agent greps, reads, and reduces them with the generic tools it
+already has. The second places a purpose-built index in front of the
+transcripts and exposes it to the agent as typed tools for full-text search,
+windowed session reads, and precomputed analytics. The first strategy is free
+and universal; the second requires building and maintaining infrastructure.
+This paper tests on several real corpora whether that infrastructure is worth
+its cost, and whether any benefit shows in accuracy, latency, or cost.
+
+A second question is whether, if an index helps, it matters \emph{how} the
+agent reaches it. The Model Context Protocol
+(MCP)~\cite{anthropic2024mcp} is the emerging standard for typed tool access,
+but the same capabilities can be delivered as a command-line interface taught
+to the agent by a prompt-injected \emph{skill}. Separating the data layer from
+the interface layer shows which of the two produces an observed advantage.
+
+A third question is methodological. Does a result obtained on one corpus
+survive replication? One user's habits shape both the corpus and the questions
+that can be asked of it. An LLM-curated question bank can also favor whichever
+access path its curators used. The study therefore began with a pilot on one
+corpus and continued with replications on further machines under a stricter
+curation protocol. The primary pooling procedure was published before any
+replication data existed; the secondary analyses were written later
+(\S\ref{sec:method}). The pilot found an MCP accuracy advantage over raw-file
+search of +8.9 percentage points (pp; 95\% CI [+1.2, +17.5], $p=0.048$).
+Pooled over the replications, it shrank to +3.1 pp [$-0.4$, +7.0], which is
+not distinguishable from zero. The efficiency results held on every machine.
+On each of the four, MCP had a lower median latency and a lower median cost
+than raw-file search.
+
+Contributions:
+\begin{enumerate}
+  \item A reusable, tool-isolated benchmark harness and replication kit for
+        personal-corpus retrieval: automated question curation with
+        dual-path reference verification, cold headless agent runs with hard
+        tool allowlists, blind LLM judging, post-hoc isolation auditing from
+        the runs' own transcripts, and a metrics-only submission format that
+        keeps every user's history local (\S\ref{sec:method},
+        \S\ref{sec:call}).
+  \item A four-arm comparison on four real corpora, with one pilot and four
+        replication runs, 160 verified questions, and 1{,}792 runs in all.
+        Paired per-question contrasts are pooled by a two-level cluster
+        bootstrap (\S\ref{sec:results}). The pooled MCP vs.\ Files accuracy
+        difference is +3.1 pp [$-0.4$, +7.0], not distinguishable from
+        zero, while the index was faster and cheaper than raw-file search on
+        each of the four machines.
+  \item A same-machine comparison of the two curation protocols (the pilot
+        and a replication on the same corpus one day later), which shows how
+        far the measured contrasts depend on how the question bank is built
+        (\S\ref{sec:samemachine}).
+  \item An interface ablation of MCP against a skill-taught CLI over the same
+        index. The pooled MCP vs.\ Skill accuracy difference is +1.3 pp
+        [$-1.7$, +5.0], not distinguishable from zero, with an interface
+        cost premium of 1.2--1.8$\times$ across the replications (pooled
+        1.5$\times$). This is a controlled counterpoint, for a small set of
+        registered tools, to practitioner reports that CLIs beat MCP on
+        token efficiency. The pilot also shows an emergent affordance of CLI
+        access: the agent CLI persists oversized outputs to files that the
+        agent can then grep (\S\ref{sec:persisted}).
+  \item A behavioral measurement of tool preference in the pilot. Offered
+        the index's MCP tools and raw-file tools, the agent used only the
+        index in 89 of 123 runs and made 544 MCP calls against 146 file-tool
+        calls (\S\ref{sec:hybrid}).
+\end{enumerate}
+
+\section{Related work}
+
+\paragraph{Agent memory benchmarks.} A family of benchmarks evaluates
+long-term memory for LLM agents: LoCoMo tests very-long conversational
+recall~\cite{maharana2024locomo}; LongMemEval covers multi-session recall,
+temporal reasoning, and knowledge updates over 100k-token
+histories~\cite{wu2025longmemeval}, with a 2026 successor extending to agent
+trajectory histories~\cite{longmemeval2}; industry reports track memory-system
+performance across these suites~\cite{mem0report}. This study departs by
+design from two properties these benchmarks share: the histories are
+constructed (synthetic conversations or curated trajectories), and the
+systems under test \emph{build} a memory representation. Here the memory
+already exists, because coding agents write transcripts as a side effect of
+work. The question is only one of \emph{access}: what interface should an
+agent use over that memory?
+
+\paragraph{Memory systems and tooling.} MemGPT pages conversational state
+through a virtual-memory abstraction~\cite{packer2023memgpt};
+generative-agent architectures maintain reflective memory
+streams~\cite{park2023generative}. Concurrently with this work, practitioner
+tools have begun indexing coding-agent transcripts:
+\texttt{ctx} indexes local session logs from multiple agent CLIs into
+SQLite~\cite{ctx2026}, and \texttt{agentmemory} runs BM25-plus-vector
+retrieval over agent history and reports recall on
+LongMemEval-S~\cite{agentmemory}. Published evidence for such tools is so far
+anecdotal (single-query token comparisons) or recall-oriented on synthetic
+suites. A contrarian practitioner post argues that transcript memory is not
+useful at all~\cite{twelvegrams}. This study contributes what that discussion
+lacks: a controlled, tool-isolated, blind-judged comparison on real personal
+corpora from several machines, measuring end-task accuracy, latency, and cost
+rather than retrieval recall.
+
+\paragraph{Interface efficiency.} Practitioners compare MCP tool calling
+with CLI access for agents and generally conclude that CLIs are
+substantially more token-efficient, because registered MCP tool schemas
+consume context before any work happens. Reported overheads include a
+$4$--$32\times$ token disadvantage and schema loads of tens of thousands of
+tokens~\cite{zechner2025, firecrawl2026}. This study measures the
+Skill/MCP cost ratio in a complementary setting: a single six-tool server
+under a strict configuration, where per-call schema overhead is small. The
+ratio is 1.2--1.8$\times$ across the replications (pooled 1.5$\times$), and
+Skill was the more expensive interface in every run. One hypothesis, not
+tested here, reconciles the two results. Schema overhead scales with the
+size of the registered tool set, while the CLI's verbose per-turn output
+scales with call volume. Locating a crossover would take controlled,
+same-data-layer ablations that also vary the registered tool set.
+
+\paragraph{Tool use and its evaluation.} Benchmarks such as
+ToolBench~\cite{qin2023toolllm} and API-Bank~\cite{li2023apibank} evaluate
+whether models can operate tools correctly; SWE-bench~\cite{jimenez2024swebench}
+evaluates repository-scale software tasks. Here the model and the task
+distribution are fixed and the \emph{tools} vary, so the study is an
+infrastructure ablation rather than a capability benchmark.
+
+\paragraph{LLM-as-judge.} Grading uses a blind LLM judge with a fixed rubric,
+informed by evidence that strong LLM judges reach useful agreement with
+humans~\cite{zheng2023judging}. A judge model different from the contestant
+model reduces self-preference but does not remove it, since both come from
+the same model family (\S\ref{sec:threats}).
+
+\section{Method}\label{sec:method}
+
+\subsection{Corpora and system under test}
+
+Each corpus is the complete coding-agent transcript store of one machine:
+primarily Claude Code JSONL session logs
+(\texttt{\textasciitilde/.claude/projects/**.jsonl}), spanning many projects.
+The study covers four machines, labelled A--D and
+identified in the released data by short salted-hash identifiers
+(Table~\ref{tab:runs}). Machines A, B, and D belong to the author. They hold
+different transcript corpora, because each machine records only the work done
+on it, but they reflect one user's working habits. Machine C belongs to an
+external contributor and is the only corpus from another user.
+
+The indexed interface is \claudescope{}\footnote{An open-source local
+transcript viewer and index; the author of this paper is its maintainer (see
+\S\ref{sec:threats}, Conflicts).}, which ingests the transcripts into a local
+DuckDB index and exposes six read-only capabilities: full-text search (BM25),
+session listing, windowed session reads, project listing, token and cost
+analytics, and agent-memory reads.
+
+\subsection{Arms}\label{sec:arms}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Arm & Data access & Interface & Hard isolation \\
+\midrule
+MCP    & index & six MCP tools & file tools disallowed \\
+Skill  & index & CLI taught by a skill & \texttt{Bash(claudescope:*)} prefix rule \\
+Hybrid & both  & MCP tools + file tools & --- \\
+Files  & raw transcripts & \texttt{grep}, \texttt{jq}, file reads & MCP absent; index state dir banned \\
+\bottomrule
+\end{tabular}
+\caption{The four arms. Every run is a cold, headless agent process
+(Claude Code \texttt{claude -p}, model \texttt{claude-sonnet-5}) with an arm-specific
+system prompt, a tool allowlist, a 40-turn cap, and JSON output capturing
+exact cost and latency.}
+\label{tab:arms}
+\end{table}
+
+In the Skill arm, a project-scoped skill file describes the CLI (commands,
+flags, the search-then-open-around-hit flow) in text that mirrors the MCP
+tool descriptions. A permission prefix rule restricts the arm's shell to
+\texttt{claudescope} commands only. Skill versus MCP therefore isolates
+interface mechanics over an identical data layer.
+
+\subsection{Question banks}\label{sec:banks}
+
+Each run uses its own question bank, curated from that machine's corpus over
+a three-week window that ends at curation time. Questions fall into five
+categories: \emph{needle} (find one specific fact), \emph{session-read}
+(locate a session, report a detail), \emph{aggregate} (counts or costs over a
+date sub-range), \emph{multi-session} (the answer spans two or more sessions),
+and \emph{decision-recall} (what was decided and why). Every question carries
+a reference answer verified against the corpus before any measured run.
+Questions are self-contained and paraphrased. They contain no verbatim
+transcript strings, session identifiers, or paths, because exact strings
+would let full-text search find the answer directly. They are also scoped so
+that answers stay stable as the corpus grows. The pilot
+submission records \texttt{claude-opus-4-8} as its curator model. The v2
+submissions do not record the curation models; the benchmark harness defaults are
+\texttt{claude-opus-4-8} for curation and assembly and
+\texttt{claude-sonnet-5} for reference verification. Two curation protocols
+were used.
+
+\paragraph{Protocol v1: dual-provenance curation (pilot).} Two curator agents
+built the bank through opposite access paths, one led by the index and one by
+raw-file browsing. Where both independently found the same event, their
+references cross-validated, and one materially deeper root-cause account was
+adopted after re-verification.\textsuperscript{\ref{fn:private}} The public
+pilot data record only each question's provenance, not these curation steps.
+The pilot bank holds 41 questions from the
+window June 15 -- July 6, 2026 (weekly spread 13/11/17): needle $n{=}8$,
+session-read $n{=}7$, aggregate $n{=}10$, multi-session $n{=}10$,
+decision-recall $n{=}6$; 23 questions were discovered via the index and 18
+via raw files.
+
+\paragraph{Protocol v2: hybrid-tooled curation and dual-path verification
+(replications).} Both curators hold both access paths and alternate which one
+leads discovery. An assembler agent deduplicates the candidates, enforces the
+question rules, and balances categories. A verifier then checks every
+reference answer independently through the raw files \emph{and} through the
+index. A question enters the bank only if both checks confirm its reference,
+so no admitted question is one that only one access path can answer. Before
+the measured runs, the corpus owner may delete questions that look wrong,
+ambiguous, or too private. Because verification drops questions and the
+target bank size is a parameter, bank sizes differ between runs
+(16--37 questions; Table~\ref{tab:runs}).
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}lllllccc@{}}
+\toprule
+Run & Machine & Corpus owner & Protocol & Date & Questions & Reps & Runs \\
+\midrule
+A-pilot & A (\texttt{88644446d28c}) & author   & v1 & 2026-07-06 & 41 & 3 & 492 \\
+A-v2    & A (\texttt{88644446d28c}) & author   & v2 & 2026-07-07 & 34 & 3 & 408 \\
+B       & B (\texttt{76e5ed2a991d}) & author   & v2 & 2026-07-07 & 37 & 3 & 444 \\
+C       & C (\texttt{f30508862c36}) & external & v2 & 2026-07-28 & 16 & 1 & 64 \\
+D       & D (\texttt{88e4e3364e80}) & author   & v2 & 2026-12-03 & 32 & 3 & 384 \\
+\bottomrule
+\end{tabular}
+\caption{Runs. A-pilot and A-v2 use the same machine and corpus, re-curated
+one day apart into different banks. Runs per machine are questions $\times$ 4 arms $\times$
+repetitions. Every submission records \texttt{claude-sonnet-5} as the agent
+and \texttt{claude-opus-4-8} as the judge; curation models are described in
+\S\ref{sec:banks}.}
+\label{tab:runs}
+\end{table}
+
+\subsection{Procedure and measurements}
+
+Each question ran once per arm per repetition, interleaved, each from a clean
+context (Table~\ref{tab:runs}). Each run records the following measurements.
+\emph{Correctness} is graded blind by a \texttt{claude-opus-4-8}
+judge\footnote{The agent CLI also invokes \texttt{claude-haiku-4-5-20251001}
+internally for auxiliary operations (e.g.\ summarization); it performs no
+reasoning about the benchmark questions.} with the rubric $1$ / $0.5$ / $0$
+and a $\pm 15\%$ tolerance on aggregate numbers. The judge sees the question,
+the reference, and the answer, but never the producing arm. \emph{Cost} is
+the API list-price USD reported by the runtime. \emph{Latency} is wall-clock
+time. \emph{Turns} is the number of agent turns reported by the runtime. A
+\emph{DNF} (did not finish) is a run that reaches the turn cap without an
+answer, and it scores $0$. For the pilot only, the \emph{tool mix}, the tool
+calls by class, was recovered from each run's own transcript; the v2
+submission format does not record it.
+
+\paragraph{Contamination and isolation controls.} An explicit prompt rule in
+every arm of every run excluded the benchmark's own working transcripts,
+which contain the answer key, as evidence. The per-arm tool allowlists
+enforce hard isolation in every run. In the pilot, the author also audited
+isolation post hoc from the run transcripts. Across 492 runs there were zero
+executed breaches, and in the Skill arm the permission layer denied four
+attempted out-of-scope commands. Those transcripts are private, so this audit
+cannot be checked from the public data.\textsuperscript{\ref{fn:private}}
+No comparable post-hoc audit is reported for the v2 runs. The v2 submissions
+carry no tool-class data, and machine C's transcripts stay with its owner, so
+isolation in the v2 runs rests on the allowlists alone.
+
+\paragraph{Inference.} The analysis distinguishes three levels.
+
+\emph{Per run.} Uncertainty is estimated by a cluster bootstrap over
+questions (per-question means across repetitions; 10{,}000 resamples), and arm
+contrasts by paired two-sided permutation tests on per-question means
+(20{,}000 permutations).
+
+\emph{Pooled (primary).} For each v2 run and each question, the paired
+contrast is the difference between two arms' per-question mean scores. The
+primary contrast is MCP vs.\ Files, and MCP vs.\ Skill and Hybrid vs.\ Files
+are computed the same way. The pooled estimate is the mean of these per-question
+contrasts over all v2 runs, and its 95\% interval comes from a two-level
+cluster bootstrap that resamples machines with replacement and then questions
+within each resampled machine. Because the estimate is a mean over question
+pairs, it weights questions equally, so each machine's weight is its number of
+question pairs (34 on A, 37 on B, 16 on C, and 32 on D; 119 in all). The
+paper's analysis
+script (\texttt{paper/analysis.py}) sorts its input submissions, so the result does not depend on the order in which
+the files are given.
+
+Only this primary procedure was fixed before any v2 data existed. It is
+implemented in \texttt{aggregate\_submissions.py}, which has been public in
+the repository since July 2026. The secondary and sensitivity analyses below,
+and the paper's analysis script, were written after runs
+A-v2, B, and C had been seen and before machine D's results were available.
+They are not pre-specified.
+
+\emph{Pooled (secondary and sensitivity).} A secondary interval is
+conditional on the observed machines. It resamples questions within each
+machine and holds the set of machines fixed, so the interval describes
+these corpora rather than a population of machines. In a sensitivity
+analysis, the pilot replaces the v2 run on its own machine (A-pilot for
+A-v2). The pilot is never counted as an additional machine, because it shares
+corpus and user with A-v2. The pilot and A-v2 are also reported side by side
+(\S\ref{sec:samemachine}).
+
+Efficiency (cost, latency, turns) is summarized per run by medians. With an
+even number of observations, the analysis uses the upper median throughout.
+
+\section{Results}\label{sec:results}
+
+\subsection{Per-run results}\label{sec:perrun}
+
+\begin{table}[h]\centering\footnotesize
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Run & Arm & Accuracy [95\% CI] & DNF & Med.\ cost & Med.\ latency & Med.\ turns \\
+\midrule
+A-pilot & MCP    & 88.2 [81.7, 94.3] & 0 & \$0.12 & 30 & 6 \\
+        & Skill  & 86.6 [79.7, 92.7] & 0 & \$0.20 & 34 & 8 \\
+        & Hybrid & 88.2 [81.3, 93.9] & 0 & \$0.16 & 34 & 8 \\
+        & Files  & 79.3 [69.5, 88.2] & 2 & \$0.27 & 85 & 13 \\
+\midrule
+A-v2    & MCP    & 90.7 [84.3, 96.1] & 0 & \$0.12 & 25 & 6 \\
+        & Skill  & 91.2 [85.3, 96.1] & 0 & \$0.21 & 32 & 7 \\
+        & Hybrid & 91.2 [85.3, 96.1] & 0 & \$0.14 & 29 & 7 \\
+        & Files  & 86.3 [79.4, 92.7] & 2 & \$0.20 & 57 & 10 \\
+\midrule
+B       & MCP    & 97.3 [94.6, 99.6] & 0 & \$0.08 & 22 & 6 \\
+        & Skill  & 97.3 [94.6, 99.6] & 0 & \$0.13 & 19 & 6 \\
+        & Hybrid & 94.6 [90.5, 98.2] & 0 & \$0.10 & 24 & 6 \\
+        & Files  & 97.3 [94.6, 99.6] & 0 & \$0.12 & 40 & 8 \\
+\midrule
+C       & MCP    & 100.0 [100.0, 100.0] & 0 & \$0.14 & 20 & 5 \\
+        & Skill  & 100.0 [100.0, 100.0] & 0 & \$0.17 & 21 & 7 \\
+        & Hybrid & 90.6 [75.0, 100.0] & 0 & \$0.13 & 15 & 4 \\
+        & Files  & 96.9 [90.6, 100.0] & 0 & \$0.31 & 52 & 11 \\
+\midrule
+D       & MCP    & 86.5 [77.1, 93.8] & 0 & \$0.11 & 14 & 5 \\
+        & Skill  & 81.2 [70.3, 90.6] & 0 & \$0.17 & 23 & 7 \\
+        & Hybrid & 82.8 [72.4, 92.2] & 0 & \$0.11 & 14 & 5 \\
+        & Files  & 81.2 [71.9, 90.1] & 0 & \$0.17 & 55 & 8 \\
+\bottomrule
+\end{tabular}
+\caption{Per-run results by arm. Accuracy is the mean judge score with a
+question-cluster bootstrap 95\% CI; costs are median USD per run at API list
+price; latency is median wall-clock seconds; medians are upper medians.
+Run C has a single repetition.}
+\label{tab:perrun}
+\end{table}
+
+Table~\ref{tab:perrun} reports every run separately. Only the pilot shows a
+significant MCP vs.\ Files accuracy difference under the per-run permutation
+test (+8.9 pp, $p=0.048$). In the v2 runs MCP was ahead by +4.4 pp on A-v2
+($p=0.15$), +3.1 pp on C ($p=1.0$), and +5.2 pp on D ($p=0.22$), and level
+with Files on B (0.0 pp, $p=1.0$). Two runs approach the ceiling. On B, MCP,
+Skill, and Files all score 97.3\%; on C, MCP and Skill score 100\% and
+Files 96.9\%. These two runs therefore carry little information about accuracy
+differences.
+
+\subsection{Pooled accuracy contrasts}\label{sec:pooled}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Contrast & Primary (two-level) & Conditional on machines & Sensitivity (pilot for A-v2) \\
+\midrule
+MCP $-$ Files    & +3.1 [$-$0.4, +7.0] & +3.1 [+0.1, +6.2] & +4.6 [$-$0.3, +10.1] \\
+MCP $-$ Skill    & +1.3 [$-$1.7, +5.0] & +1.3 [$-$1.1, +3.8] & +1.8 [$-$0.7, +5.3] \\
+Hybrid $-$ Files & +0.1 [$-$5.9, +5.5] & +0.1 [$-$3.8, +4.1] & +1.7 [$-$5.6, +8.6] \\
+\midrule
+Question pairs / machines & 119 / 4 & 119 / 4 & 126 / 4 \\
+\bottomrule
+\end{tabular}
+\caption{Pooled paired accuracy contrasts over the v2 runs, in percentage
+points with 95\% intervals. Primary: two-level cluster bootstrap (machines,
+then questions within machines). Conditional: questions resampled within the
+observed machines. Sensitivity: the pilot replaces A-v2 on machine A.}
+\label{tab:pooled}
+\end{table}
+
+The primary MCP vs.\ Files estimate is +3.1 pp with a 95\% interval of
+[$-0.4$, +7.0]. The interval includes zero, so in the pre-specified pooled
+analysis MCP's accuracy advantage is not distinguishable from zero. The
+interval does exclude advantages larger than about 7 pp. The secondary
+analyses agree in direction but do not settle the question. Conditional on
+the four observed machines, the interval [+0.1, +6.2] just excludes zero, so
+a small positive effect on these corpora remains plausible. With the pilot in
+place of A-v2, the estimate is +4.6 pp [$-0.3$, +10.1], again including zero. None of these
+intervals is evidence of equivalence. The MCP vs.\ Skill contrast (+1.3 pp
+[$-1.7$, +5.0]) and the Hybrid vs.\ Files contrast (+0.1 pp [$-5.9$, +5.5])
+are not distinguishable from zero in any of the three analyses.
+
+\subsection{Pilot and replication on the same machine}\label{sec:samemachine}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Accuracy} & \multicolumn{2}{c}{Med.\ cost} & \multicolumn{2}{c}{Med.\ latency} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Arm & A-pilot (v1) & A-v2 & A-pilot (v1) & A-v2 & A-pilot (v1) & A-v2 \\
+\midrule
+MCP    & 88.2 & 90.7 & \$0.12 & \$0.12 & 30 & 25 \\
+Skill  & 86.6 & 91.2 & \$0.20 & \$0.21 & 34 & 32 \\
+Hybrid & 88.2 & 91.2 & \$0.16 & \$0.14 & 34 & 29 \\
+Files  & 79.3 & 86.3 & \$0.27 & \$0.20 & 85 & 57 \\
+\midrule
+MCP $-$ Files & \begin{tabular}[t]{@{}c@{}}+8.9 [+1.2, +17.5]\\$p=0.048$\end{tabular}
+              & \begin{tabular}[t]{@{}c@{}}+4.4 [$-$0.5, +9.8]\\$p=0.15$\end{tabular} & & & & \\
+\bottomrule
+\end{tabular}
+\caption{The pilot (protocol v1) and the v2 run on the same machine,
+re-curated one day later into a different bank. The last row gives the
+paired MCP vs.\ Files accuracy contrast with its question-cluster bootstrap
+95\% CI and permutation $p$-value.}
+\label{tab:samemachine}
+\end{table}
+
+The pilot and A-v2 share machine, corpus, user, agent model, judge, and
+benchmark harness. They differ in the curation protocol and therefore in the
+question bank. Their comparison (Table~\ref{tab:samemachine}) is descriptive.
+With one bank per protocol, the effect of the protocol cannot be separated from the
+sampling variability of the bank itself. On the same corpus, the MCP vs.\
+Files contrast fell from +8.9 pp ($p=0.048$) in the pilot to +4.4 pp
+[$-0.5$, +9.8] ($p=0.15$) in A-v2, mostly because Files accuracy rose (79.3\%
+to 86.3\%) more than MCP accuracy did (88.2\% to 90.7\%). The efficiency gap
+narrowed but kept its direction. The Files/MCP latency ratio went from
+2.8$\times$ to 2.3$\times$ and the cost ratio from 2.3$\times$ to
+1.7$\times$, while the Skill/MCP cost ratio stayed near 1.7--1.8$\times$
+(Table~\ref{tab:eff}).
+
+\subsection{Efficiency across machines}\label{sec:efficiency}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Files / MCP} & \multicolumn{2}{c}{Skill / MCP} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Run & Latency & Cost & Cost per correct & Cost & Turns \\
+\midrule
+A-pilot & 2.8 & 2.3 & 2.5 & 1.7 & 1.3 \\
+A-v2    & 2.3 & 1.7 & 1.8 & 1.8 & 1.2 \\
+B       & 1.8 & 1.5 & 1.5 & 1.6 & 1.0 \\
+C       & 2.5 & 2.2 & 2.6 & 1.2 & 1.4 \\
+D       & 4.1 & 1.5 & 2.0 & 1.5 & 1.4 \\
+\bottomrule
+\end{tabular}
+\caption{Efficiency ratios per run (ratios of upper medians; cost per correct
+is total cost divided by total score). Values above 1 mean the first arm is
+slower or more expensive.}
+\label{tab:eff}
+\end{table}
+
+On each of the four machines, the MCP arm had a lower median latency and a
+lower median cost than the Files arm (Table~\ref{tab:eff}). Pooled over the
+four v2 runs, the median run took 21~s with MCP and 51~s with Files and cost
+\$0.11 against \$0.16. The corresponding Files/MCP ratios are 2.4$\times$ for
+latency (1.8--4.1$\times$ across the v2 runs) and 1.5$\times$ for cost
+(1.5--2.2$\times$). The pilot's ratios were 2.8$\times$ and 2.3$\times$. The per-run paired
+permutation tests on latency and cost give $p<10^{-4}$ in every run except
+C, the 16-question single-repetition run ($p=0.0005$ for latency,
+$p=0.00055$ for cost).
+
+The tails differ more than the medians. The slowest single run in every arm
+came from the pilot: 313~s for MCP, 398~s for Skill, 410~s for Hybrid, and
+701~s (11.7 minutes) for Files. Among the v2 runs, the slowest Files run took
+582~s (machine D), against at most 194~s for any MCP run (A-v2). The most
+expensive single runs were \$1.32 for MCP (A-v2), \$1.82 for Skill, \$1.43 for
+Hybrid, and \$1.70 for Files (all three in the pilot). For the pilot,
+Figures~\ref{fig:secs} and~\ref{fig:cost} break latency and cost down by
+question category (\S\ref{sec:pilot}). The ratios vary between machines:
+latency from 1.8$\times$ on B to 4.1$\times$ on D, and cost from 1.5$\times$
+on B and D to 2.2$\times$ on C. Four runs are too few to relate the gap to
+corpus or bank size. The largest bank (B, 37 questions) has the smallest
+ratios, while the smallest bank (C, 16 questions) has the largest cost ratio
+and D, with 32 questions, has the largest latency ratio.
+
+\subsection{Pilot in detail}\label{sec:pilot}
+
+The pilot has the largest single bank and is the only run whose submission
+records tool-class counts. Its findings are single-corpus findings under
+protocol v1, and the replications are cited only where they address the same
+question.
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}
+\begin{axis}[benchbar, ymin=0, ymax=110, ylabel={accuracy (\%)}]
+\addplot[fill=armmcp, draw=none]    coordinates {(needle,90) (session-read,98) (aggregate,90) (multi-session,75) (decision-recall,94) (overall,88)};
+\addplot[fill=armskill, draw=none]  coordinates {(needle,83) (session-read,93) (aggregate,92) (multi-session,75) (decision-recall,94) (overall,87)};
+\addplot[fill=armhybrid, draw=none] coordinates {(needle,90) (session-read,98) (aggregate,92) (multi-session,72) (decision-recall,97) (overall,88)};
+\addplot[fill=armfiles, draw=none]  coordinates {(needle,94) (session-read,93) (aggregate,63) (multi-session,65) (decision-recall,94) (overall,79)};
+\legend{MCP, Skill, Hybrid, Files}
+\end{axis}
+\end{tikzpicture}
+\caption{Pilot (A-pilot, protocol v1): accuracy by question category (mean
+judge score, three repetitions pooled). On lookup categories the arms score
+close to each other, and Files scores above the indexed arms on
+needle questions. Synthesis workloads (aggregate, multi-session) separate the
+arms. The three index-backed arms track each other throughout.}
+\label{fig:acc}
+\end{figure}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}
+\begin{axis}[benchbar, ymin=0, ymax=180, ylabel={median seconds}]
+\addplot[fill=armmcp, draw=none]    coordinates {(needle,27) (session-read,27) (aggregate,22) (multi-session,68) (decision-recall,30) (overall,30)};
+\addplot[fill=armskill, draw=none]  coordinates {(needle,32) (session-read,26) (aggregate,24) (multi-session,70) (decision-recall,46) (overall,34)};
+\addplot[fill=armhybrid, draw=none] coordinates {(needle,32) (session-read,30) (aggregate,32) (multi-session,71) (decision-recall,29) (overall,34)};
+\addplot[fill=armfiles, draw=none]  coordinates {(needle,89) (session-read,64) (aggregate,102) (multi-session,159) (decision-recall,63) (overall,85)};
+\legend{MCP, Skill, Hybrid, Files}
+\end{axis}
+\end{tikzpicture}
+\caption{Pilot (A-pilot, protocol v1): median wall-clock seconds per run, by
+category. The Files arm has its largest latency penalties in the categories
+where it also loses accuracy. Its latency tail, which the medians do not
+show, reaches 701~s (11.7 minutes), and both of the pilot's 2 DNF runs were
+Files-arm runs on synthesis questions (aggregate or multi-session).}
+\label{fig:secs}
+\end{figure}
+
+\begin{figure}[h]\centering
+\begin{tikzpicture}
+\begin{axis}[benchbar, ymin=0, ymax=0.85, ylabel={median cost (USD)},
+  every node near coord/.append style={/pgf/number format/.cd, fixed, precision=2,
+    /tikz/.cd, rotate=90, anchor=west}]
+\addplot[fill=armmcp, draw=none]    coordinates {(needle,0.13) (session-read,0.11) (aggregate,0.08) (multi-session,0.25) (decision-recall,0.13) (overall,0.12)};
+\addplot[fill=armskill, draw=none]  coordinates {(needle,0.19) (session-read,0.19) (aggregate,0.13) (multi-session,0.35) (decision-recall,0.28) (overall,0.20)};
+\addplot[fill=armhybrid, draw=none] coordinates {(needle,0.18) (session-read,0.15) (aggregate,0.11) (multi-session,0.31) (decision-recall,0.16) (overall,0.16)};
+\addplot[fill=armfiles, draw=none]  coordinates {(needle,0.28) (session-read,0.22) (aggregate,0.23) (multi-session,0.63) (decision-recall,0.20) (overall,0.27)};
+\legend{MCP, Skill, Hybrid, Files}
+\end{axis}
+\end{tikzpicture}
+\caption{Pilot (A-pilot, protocol v1): median cost per run by category (API
+list price). The interface premium (Skill vs.\ MCP) appears in every
+category. The data-layer premium (Files vs.\ MCP) is larger than the
+interface premium in four of five categories; the exception is
+decision-recall.}
+\label{fig:cost}
+\end{figure}
+
+\subsubsection{Where the pilot's accuracy gap occurred}
+
+Figure~\ref{fig:acc} breaks pilot accuracy down by category. On single-fact
+lookups (needle and decision-recall), the raw-file agent scored as high as
+MCP: Files 93.8\% vs.\ MCP 89.6\% on needle, and 94.4\% each on
+decision-recall. With \texttt{grep}, a capable model reads its own
+transcripts well enough for single-fact lookups. The gap concentrated in
+\emph{synthesis} workloads that require reduction over many files:
+aggregates and multi-session questions (Files 63.3\% vs.\ MCP 90.0\% on
+aggregate, a 26.7 pp gap, and 65.0\% vs.\ 75.0\% on multi-session).
+Repetitions also showed a reliability difference: Files
+accuracy ranged from 75.6\% to 85.4\% across the three repetitions, MCP from
+86.6\% to 91.5\%. The v2 runs, which record categories but have smaller
+per-category counts, do not repeat the aggregate gap: Files matched MCP on
+aggregate questions on B and C (100\% each), trailed it on A-v2 (89.6\% vs.\
+97.9\%), and led it on D (80.6\% vs.\ 69.4\%). The multi-session pattern
+recurs more often: Files trailed MCP on A-v2 (66.7\% vs.\ 83.3\%), B (95.2\%
+vs.\ 100\%), and D (52.8\% vs.\ 72.2\%), and matched it on C (100\% each).
+
+\subsubsection{Tool preference under free choice}\label{sec:hybrid}
+
+Offered the MCP tools and the file tools, the pilot's Hybrid arm used only
+the index in 89 of 123 runs (72\%), mixed both in 28, and used only the files
+in 6. Across all Hybrid runs it made 544 MCP calls and 146 file-tool calls.
+The hybrid prompt does not say which path to use, but it lists the MCP tools
+first and describes them as an indexed view of the history, so this
+preference may partly reflect the prompt's ordering and wording. Hybrid and
+MCP-only accuracy in the pilot were both 88.2\%.
+The analysis computes no paired Hybrid vs.\ MCP contrast, so no equivalence
+is claimed, and whether the file-tool calls changed any outcome was not
+measured. The v2 submissions do not record tool mix, so this preference is
+measured on one corpus only.
+
+\subsubsection{Interface ablation: skill-taught CLI vs.\ MCP}\label{sec:ablation}
+
+The Skill arm reaches the same index through shell commands taught by a
+skill. Across the v2 runs, the pooled MCP vs.\ Skill accuracy contrast is
++1.3 pp [$-1.7$, +5.0] (Table~\ref{tab:pooled}), not distinguishable from
+zero. Skill cost 1.2--1.8$\times$ as much as MCP per run, 1.5$\times$
+pooled (Table~\ref{tab:eff}). In the pilot, the MCP $-$ Skill accuracy
+difference was +1.6 pp [$-2.0$, +5.7], $p=0.56$, not distinguishable from
+zero, and Skill's per-category profile tracked MCP's throughout
+(Figure~\ref{fig:acc}). The interface premium was in cost: Skill runs had a
+median cost of \$0.20 against \$0.12 for MCP runs, a ratio of 1.7$\times$,
+and took more turns (median 8 vs.\ 6). A plausible but unmeasured
+explanation is the upfront skill load, the shell round-trips, and more
+verbose CLI output. The submissions do not separate these. Skill was also
+slower in the pilot. Its median latency was 34~s against 30~s for MCP, and
+the paired per-question latency difference was 9~s (95\% CI 4 to 15~s,
+$p=0.0026$).
+
+In the pilot, Skill-arm accuracy did \emph{not} significantly beat the Files
+arm (+7.3 pp [$-1.6$, +16.7], $p=0.16$), although its point estimates
+matched MCP's profile. At 41 questions, the per-question pairing
+has limited power for gaps of this size, which is why the replications
+(\S\ref{sec:pooled}) and further corpora (\S\ref{sec:call}) matter.
+
+\subsubsection{An emergent affordance: persisted outputs}\label{sec:persisted}
+
+In 16 of 123 pilot Skill-arm runs, the agent CLI persisted an oversized
+\claudescope{} response (typically a long session window) to a local file,
+and the agent then ran \texttt{grep} or \texttt{sed} over that file. These
+runs made 33 such reads. The author's review of the private pilot
+transcripts found that all of them targeted the run's own artifacts and
+never the raw corpus. This cannot be checked from the public
+data.\textsuperscript{\ref{fn:private}}
+This is a capability difference rather than a leak. Oversized MCP results are
+truncated, whereas oversized CLI results become local files that the agent's
+text tools can search. For large-output retrieval tasks, a CLI behind a skill
+therefore has an affordance MCP currently lacks. Whether it changes accuracy
+was not measured. The observation comes from the pilot's transcripts, and the
+v2 submissions do not carry the tool-class data needed to repeat it.
+
+\section{Discussion}
+
+\paragraph{Efficiency.} On each of the four machines, and under both curation
+protocols on machine A, the index made the agent faster and cheaper
+(\S\ref{sec:efficiency}). This is the study's most robust finding. Whatever
+the accuracy results, a user who asks their agent about its own history pays
+less and waits less with an index.
+
+\paragraph{Accuracy across corpora.} The pilot's accuracy gain shrank in the
+replications, from +8.9 pp in the pilot to +3.1 pp [$-0.4$, +7.0] in the
+pre-specified pooled analysis, which is not distinguishable from zero. A small
+positive effect remains plausible, since the interval conditional on the
+observed machines ([+0.1, +6.2]) excludes zero. None of this is evidence
+of equivalence, and the primary interval rules out only gains larger than
+about 7 pp. Where the pooled contrast differs
+from the pilot's, several explanations are open and not mutually exclusive:
+the v2 protocol admits only questions that both access paths can confirm, and
+so may measure a narrower task distribution than v1 (\S\ref{sec:threats}); a
+single bank of a few dozen questions varies from one curation to the next
+(\S\ref{sec:samemachine}); corpora and users differ; and where all arms
+approach the ceiling, a run carries little information about accuracy
+differences.
+
+\paragraph{Data layer and interface.} Swapping MCP for a skill-taught CLI
+over the same index changed pooled accuracy by +1.3 pp [$-1.7$, +5.0] in
+MCP's favor, an interval that includes zero, and raised cost by
+1.2--1.8$\times$ (\S\ref{sec:ablation}). A difference not distinguishable
+from zero is not evidence of equivalence. The pooled interval excludes MCP
+advantages larger than 5.0 pp and Skill advantages larger than 1.7 pp. Teams
+unable to ship an MCP server can expect most of the index's benefit from a
+documented CLI and a skill only if an accuracy loss of up to 5.0 pp is
+acceptable to them, and they pay more per query.
+
+\paragraph{Lookups and synthesis.} In the pilot, single-fact lookups over
+raw files were nearly as accurate as lookups through the index, only slower
+and costlier. Precomputed aggregates and cross-session structure were where
+the index changed outcomes. The v2 runs weaken this pattern for aggregates,
+where Files matched or beat MCP on three of four machines, and partly support
+it for multi-session questions, where Files trailed MCP on three of four
+(\S\ref{sec:pilot}). The per-category counts are small, so neither
+observation is conclusive.
+
+\paragraph{Revealed preference.} Under free choice the pilot's Hybrid agent
+used only the index in 89 of 123 runs, consistent with the efficiency
+measurements. The prompt did not instruct it to prefer the index, but it lists
+the MCP tools first and describes them as an indexed view, so the ordering may
+account for part of the preference (\S\ref{sec:hybrid}).
+
+\section{Threats to validity and mitigations}\label{sec:threats}
+
+\paragraph{External validity.} The study covers four
+corpora, but three of them (A, B, D) belong to the author. They are different
+transcript stores, yet they reflect one user's habits, projects, and ways of
+phrasing work. Machine C is the only external corpus. All runs use one agent
+model and one judge model, one agent CLI, and one index.
+\emph{Mitigation:} per-run results are reported alongside the pooled
+estimates, and the replication kit (\S\ref{sec:call}) is designed to bring in
+further users' corpora.
+
+\paragraph{Few clusters.} The primary interval resamples
+four machine clusters. With so few clusters, a cluster bootstrap undercovers.
+Four machines allow only 35 distinct machine resamples, and
+between-machine variance is poorly estimated.
+The primary interval should therefore be read as optimistic.
+\emph{Mitigation:} the conditional interval states what is estimated
+for the observed machines, and per-run results show the between-machine
+spread.
+
+\paragraph{Single-repetition run.} Run C, the only external corpus, has one
+repetition and a small bank. Its per-question means are single judge scores,
+so it contributes more within-question noise and fewer question pairs than the
+other runs. Because the pooled estimate weights question pairs equally, C
+carries 16 of the 119 question pairs, 13\% of the pooled weight.
+
+\paragraph{Protocol change.} The pilot (v1) and the replications (v2) were
+curated differently. v2 admits a question only if its reference is confirmed
+through both access paths. Questions that only one path can confirm, whether
+only the index or only the raw files, are therefore excluded by construction,
+so v2 may measure a narrower task distribution than v1. Which arm, if any,
+the narrowing favors is not known.
+\emph{Mitigation:} the pilot is excluded from the primary analysis, enters
+only as a sensitivity substitute for the v2 run on its own machine, and is
+reported side by side with that run (\S\ref{sec:samemachine}).
+
+\paragraph{Construct validity.} Reference answers for aggregate questions
+can adopt the index's deduplication semantics. \emph{Mitigation:} the judge
+applies a $\pm 15\%$ tolerance on aggregate numbers and credits transparent,
+defensibly different counting methods. In the pilot, the Files arm
+received full credit on aggregate answers computed with its own method
+when within tolerance (from the private judge
+rationales).\textsuperscript{\ref{fn:private}} Question banks skew toward
+events salient enough for curators to notice. Dual-provenance curation (v1)
+and hybrid-tooled curation with dual-path verification (v2) reduce this bias
+but do not remove it.
+
+\paragraph{Judge validity.} An LLM grades correctness by design. The
+protocol is fully automated so that replications on other corpora grade
+identically, and prior work reports that strong LLM judges reach useful
+agreement with human raters on comparable tasks~\cite{zheng2023judging}.
+\emph{Mitigation:} the judge model (\texttt{claude-opus-4-8}) differs from
+the contestant model (\texttt{claude-sonnet-5}), which reduces
+self-preference; grading is blind to the producing arm; and the rubric is
+fixed and identical across runs. Judge and contestant are, however, from the
+same model family, so a family-level preference is not excluded. The same
+family also curated the banks and wrote and verified the reference answers
+(\S\ref{sec:banks}). The pilot records \texttt{claude-opus-4-8} as curator,
+and the v2 harness defaults are \texttt{claude-opus-4-8} for curation and
+\texttt{claude-sonnet-5} for verification.
+Curator and judge may therefore share blind spots. In the pilot, and by
+default in v2, the judge grades against references written by its own
+model. Judge rationales, like questions, reference answers, and
+transcripts, quote the users' private histories and are not released. Only
+per-run scores are public, so independent regrading is possible only for a
+corpus owner rerunning the judge stage on their own machine.
+
+\paragraph{Internal validity.} To keep the information equal, the same party
+wrote the skill text and the MCP tool descriptions, so the interface
+comparison holds the \emph{content} of guidance constant. A worse or better
+skill would shift the interface premium.
+
+\paragraph{Conflicts.} The author maintains \claudescope{}, the index under
+test, and owns three of the four corpora. \emph{Mitigation:} the protocol
+(hard tool isolation, blind judging, reference answers fixed before any
+measured run) limits experimenter degrees of freedom. The primary pooling
+procedure was published before any replication data existed, while the
+secondary analyses and the paper's analysis script were written after runs
+A-v2, B, and C had been seen and before machine D's results were
+available (\S\ref{sec:method}). The benchmark harness,
+prompts, analysis script, and metrics-only submissions are public, so anyone
+can rerun the benchmark on their own corpus and pool the result. Replications
+by people other than the author are the most direct check on this conflict,
+and the author invites them (\S\ref{sec:call}).
+
+\section{Replication campaign}\label{sec:call}
+
+The benchmark harness is portable. It requires the Claude Code CLI, the
+open-source index, and a few weeks of transcript history. One command runs
+the whole pipeline: preflight checks, question curation, dual-path reference
+verification, tool-isolated runs, blind judging, reporting, and packaging.
+After a failure, each stage resumes where it stopped. After verification,
+the corpus owner reviews the bank and may delete any question before the
+measured runs. Afterwards, a clean-up stage removes the benchmark's own
+transcripts.
+
+Replication keeps all data local. The only file a contributor shares is a
+metrics-only submission: per-run scores, DNF flags, cost, latency, turns, and
+output tokens; question metadata (category, difficulty, provenance, date);
+and the platform and tool versions. Of the submissions reported here, only
+the pilot's also carries per-run tool-class counts. Question
+text, reference answers, transcripts, and judge rationales never leave the
+contributor's machine. The same constraint applies to the author's own
+machines. The public repository holds the benchmark harness, prompts,
+analysis script, and metrics-only submissions for every run reported here,
+but no question or answer text. As approximate guidance only, the
+repository's documentation estimates the API cost of a default
+three-repetition run at tens of US dollars and of a reduced single-repetition
+run at a fraction of that. Actual cost depends on corpus size and current
+prices.
+
+Every additional corpus, and especially every corpus from a user other than
+the author, strengthens the pooled analysis more than any further run on the
+author's machines can. Contributors are invited to run the benchmark on their
+own history and submit the resulting file. The benchmark harness and
+instructions are at
+\url{https://github.com/vladar107/recall-bench}. New submissions will be
+pooled with the same procedure in revisions of this preprint. The author
+thanks the contributor of corpus C.
+
+\section{Conclusion}
+
+Across four real personal corpora, an indexed retrieval interface made a
+coding agent faster and cheaper at answering questions about its own history
+on each of the four machines. Across the replications, raw-file search took
+1.8--4.1$\times$ the median latency and 1.5--2.2$\times$ the median cost of
+the MCP interface (2.4$\times$ and 1.5$\times$ pooled). The accuracy
+gain was smaller and less certain. The pilot's +8.9 pp MCP advantage over
+raw-file search shrank to +3.1 pp [$-0.4$, +7.0] pooled over the
+replications, which is not distinguishable from zero. With only four machine
+clusters, this interval is, if anything, too narrow. Reaching the index
+through MCP tool calls or through a skill-taught CLI made no accuracy
+difference distinguishable from zero (+1.3 pp [$-1.7$, +5.0]), while the CLI
+cost 1.2--1.8$\times$ as much as MCP per run in every replication. In the
+pilot, the agent allowed to choose used only the index in 89 of 123 runs,
+under a prompt that lists the index first. So far, whether these findings
+hold for users other than the author rests on one external corpus. More
+replications are the clearest way to settle it.
+
+\section*{Author's note on AI involvement}
+
+Under the author's direction, Claude-family agents implemented the benchmark
+harness, curated and cross-verified the question banks, executed all
+1{,}792 benchmark runs, performed the blind grading, and assisted in
+drafting this manuscript. The owner of machine C executed the runs on that
+machine with the same kit. The author designed the experiment, made all
+methodological decisions, reviewed the results and analyses, and takes sole
+responsibility for the content. Research-arm runs used
+\texttt{claude-sonnet-5} and grading used \texttt{claude-opus-4-8}. The
+curation models are described in \S\ref{sec:banks}. This work was
+self-funded.
+
+\begin{thebibliography}{9}\small
+\bibitem{anthropic2024mcp} Anthropic. \emph{Introducing the Model Context
+Protocol}. 2024. \url{https://www.anthropic.com/news/model-context-protocol}.
+\bibitem{packer2023memgpt} C.~Packer et al. \emph{MemGPT: Towards LLMs as
+Operating Systems}. arXiv:2310.08560, 2023.
+\bibitem{park2023generative} J.~S. Park et al. \emph{Generative Agents:
+Interactive Simulacra of Human Behavior}. UIST, 2023.
+\bibitem{lewis2020rag} P.~Lewis et al. \emph{Retrieval-Augmented Generation
+for Knowledge-Intensive NLP Tasks}. NeurIPS, 2020.
+\bibitem{qin2023toolllm} Y.~Qin et al. \emph{ToolLLM: Facilitating Large
+Language Models to Master 16000+ Real-world APIs}. arXiv:2307.16789, 2023.
+\bibitem{li2023apibank} M.~Li et al. \emph{API-Bank: A Comprehensive Benchmark
+for Tool-Augmented LLMs}. EMNLP, 2023.
+\bibitem{jimenez2024swebench} C.~Jimenez et al. \emph{SWE-bench: Can Language
+Models Resolve Real-World GitHub Issues?} ICLR, 2024.
+\bibitem{zheng2023judging} L.~Zheng et al. \emph{Judging LLM-as-a-Judge with
+MT-Bench and Chatbot Arena}. NeurIPS Datasets and Benchmarks, 2023.
+\bibitem{maharana2024locomo} A.~Maharana et al. \emph{Evaluating Very
+Long-Term Conversational Memory of LLM Agents}. ACL, 2024. arXiv:2402.17753.
+\bibitem{wu2025longmemeval} D.~Wu et al. \emph{LongMemEval: Benchmarking Chat
+Assistants on Long-Term Interactive Memory}. ICLR, 2025. arXiv:2410.10813.
+\bibitem{longmemeval2} \emph{LongMemEval-V2: Evaluating Long-Term Agent Memory
+Toward Experienced Colleagues}. arXiv:2605.12493, 2026.
+\bibitem{mem0report} Mem0. \emph{The State of AI Agent Memory 2026}.
+\url{https://mem0.ai/blog/state-of-ai-agent-memory-2026}, 2026.
+\bibitem{ctx2026} \emph{ctx: Indexing Months of Agent History in One Command}.
+Tech Times, July 2026.
+\bibitem{agentmemory} R.~Ghosh. \emph{agentmemory: Persistent Memory for AI
+Coding Agents}. \url{https://github.com/rohitg00/agentmemory}, 2026.
+\bibitem{twelvegrams} \emph{Agentics: Memorizing Session Transcripts Isn't
+Useful}. \url{https://12gramsofcarbon.com/p/agentics-memorizing-session-transcripts}, 2026.
+\bibitem{zechner2025} M.~Zechner. \emph{MCP vs CLI: Benchmarking Tools for
+Coding Agents}. \url{https://mariozechner.at/posts/2025-08-15-mcp-vs-cli/}, 2025.
+\bibitem{firecrawl2026} Firecrawl. \emph{MCP vs CLI for AI Agents}.
+\url{https://www.firecrawl.dev/blog/mcp-vs-cli}, 2026.
+\end{thebibliography}
+
+\end{document}
