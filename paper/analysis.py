@@ -13,7 +13,9 @@ pooled    Cross-machine accuracy contrasts over all runs: two-level
           machine->question cluster bootstrap (port of aggregate_submissions.py,
           seed 7) whose machine clusters hold every run on that machine, a
           machines-fixed stratified CI, the same bootstrap over v2 runs only
-          (the rule published in July 2026), plus pooled efficiency.
+          (the rule published in July 2026), plus pooled efficiency and
+          question-weighted accuracy by category with its MCP - Files contrast
+          (same two-level bootstrap, seed 8).
 
 Reads only the files named; prints one JSON object on stdout.
 Medians are upper medians: sorted(xs)[len(xs)//2].
@@ -27,7 +29,8 @@ POOLED_PAIRS = PAIRS[:3]
 METRICS = ['score', 'cost', 'secs']
 CATS = ['needle', 'session-read', 'aggregate', 'multi-session', 'decision-recall']
 MODEL, JUDGE = 'claude-sonnet-5', 'claude-opus-4-8'
-STUDY_SEED, POOLED_SEED = 20260706, 7
+STUDY_SEED, POOLED_SEED, CATEGORY_SEED = 20260706, 7, 8
+CATEGORY_PAIR = ('mcp', 'files')
 
 
 def med(xs): return sorted(xs)[len(xs)//2] if xs else None
@@ -171,12 +174,15 @@ def part_machines(subs):
     return {'part': 'machines', 'runs': out}
 
 
-def qdiffs(s, pair):
+def qscores(s, cat='overall'):
     qm = defaultdict(dict)
     for r in graded(s):
-        qm[r['qid']].setdefault(r['arm'], []).append(r['score'])
-    means = [{a: sum(v) / len(v) for a, v in arms.items()} for arms in qm.values()]
-    return [m[pair[0]] - m[pair[1]] for m in means if pair[0] in m and pair[1] in m]
+        if cat in ('overall', r['category']):
+            qm[r['qid']].setdefault(r['arm'], []).append(r['score'])
+    return [{a: sum(v) / len(v) for a, v in arms.items()} for arms in qm.values()]
+
+def qdiffs(s, pair, cat='overall'):
+    return [m[pair[0]] - m[pair[1]] for m in qscores(s, cat) if pair[0] in m and pair[1] in m]
 
 def cluster_boot(rng, by_m, resample_machines, n=10000):
     machines = list(by_m)
@@ -206,6 +212,23 @@ def contrasts(subs, resample_machines, by_machine=False):
         out[pair_key(pair)] = cluster_boot(rng, by_m, resample_machines)
         if by_machine:
             out[pair_key(pair)]['question_pairs_by_machine'] = {m: len(d) for m, d in by_m.items()}
+    return out
+
+def pooled_categories(subs):
+    """Question-weighted accuracy per category over all runs, and the MCP - Files contrast
+    with the primary two-level bootstrap on its own seed, so the other draws are unchanged."""
+    rng = random.Random(CATEGORY_SEED)
+    out = {}
+    for c in CATS:
+        qs = [m for s in subs for m in qscores(s, c)]
+        by_m = defaultdict(list)
+        for s in subs:
+            by_m[s['machine_id']].extend(qdiffs(s, CATEGORY_PAIR, c))
+        by_m = {m: d for m, d in by_m.items() if d}
+        if qs and by_m:
+            out[c] = {'questions': len(qs),
+                      'accuracy': {a: mean([m[a] for m in qs if a in m]) for a in ARMS},
+                      pair_key(CATEGORY_PAIR): cluster_boot(rng, by_m, resample_machines=True)}
     return out
 
 def part_pooled(subs):
@@ -247,6 +270,7 @@ def part_pooled(subs):
         'runs_mcp_cheaper_than_files': runs_cheaper,
         'machines_mcp_cheaper_than_files': machines_cheaper,
     }
+    out['categories'] = pooled_categories(subs)
     return out
 
 
