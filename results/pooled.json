@@ -1,0 +1,245 @@
+{
+ "part": "pooled",
+ "totals": {
+  "machines": 4,
+  "v2_machines": 4,
+  "submissions": 5,
+  "v2_submissions": 4,
+  "questions": 160,
+  "v2_questions": 119,
+  "judged_runs": 1792,
+  "by_protocol": {
+   "v1-dual-provenance": {
+    "submissions": 1,
+    "questions": 41,
+    "judged_runs": 492
+   },
+   "v2-hybrid-curation-dual-verify": {
+    "submissions": 4,
+    "questions": 119,
+    "judged_runs": 1300
+   }
+  }
+ },
+ "primary": {
+  "mcp_vs_files": {
+   "diff": 0.0308,
+   "ci": [
+    -0.0041,
+    0.0702
+   ],
+   "question_pairs": 119,
+   "machines": 4,
+   "question_pairs_by_machine": {
+    "76e5ed2a991d": 37,
+    "88644446d28c": 34,
+    "88e4e3364e80": 32,
+    "f30508862c36": 16
+   }
+  },
+  "mcp_vs_skill": {
+   "diff": 0.0126,
+   "ci": [
+    -0.0173,
+    0.0497
+   ],
+   "question_pairs": 119,
+   "machines": 4,
+   "question_pairs_by_machine": {
+    "76e5ed2a991d": 37,
+    "88644446d28c": 34,
+    "88e4e3364e80": 32,
+    "f30508862c36": 16
+   }
+  },
+  "hybrid_vs_files": {
+   "diff": 0.0014,
+   "ci": [
+    -0.0594,
+    0.0551
+   ],
+   "question_pairs": 119,
+   "machines": 4,
+   "question_pairs_by_machine": {
+    "76e5ed2a991d": 37,
+    "88644446d28c": 34,
+    "88e4e3364e80": 32,
+    "f30508862c36": 16
+   }
+  }
+ },
+ "stratified": {
+  "mcp_vs_files": {
+   "diff": 0.0308,
+   "ci": [
+    0.0014,
+    0.0616
+   ],
+   "question_pairs": 119,
+   "machines": 4
+  },
+  "mcp_vs_skill": {
+   "diff": 0.0126,
+   "ci": [
+    -0.0112,
+    0.0378
+   ],
+   "question_pairs": 119,
+   "machines": 4
+  },
+  "hybrid_vs_files": {
+   "diff": 0.0014,
+   "ci": [
+    -0.0378,
+    0.0406
+   ],
+   "question_pairs": 119,
+   "machines": 4
+  }
+ },
+ "sensitivity": {
+  "substituted_machine": "88644446d28c",
+  "mcp_vs_files": {
+   "diff": 0.0463,
+   "ci": [
+    -0.0027,
+    0.1007
+   ],
+   "question_pairs": 126,
+   "machines": 4
+  },
+  "mcp_vs_skill": {
+   "diff": 0.0185,
+   "ci": [
+    -0.0073,
+    0.0535
+   ],
+   "question_pairs": 126,
+   "machines": 4
+  },
+  "hybrid_vs_files": {
+   "diff": 0.0172,
+   "ci": [
+    -0.056,
+    0.0865
+   ],
+   "question_pairs": 126,
+   "machines": 4
+  }
+ },
+ "same_machine": {
+  "machine_id": "88644446d28c",
+  "v1": {
+   "protocol": "v1-dual-provenance",
+   "accuracy": {
+    "mcp": 0.8821,
+    "skill": 0.8659,
+    "hybrid": 0.8821,
+    "files": 0.7927
+   },
+   "mcp_vs_files": {
+    "diff": 0.0894,
+    "ci": [
+     0.0122,
+     0.1748
+    ],
+    "p": 0.0483
+   }
+  },
+  "v2": {
+   "protocol": "v2-hybrid-curation-dual-verify",
+   "accuracy": {
+    "mcp": 0.9069,
+    "skill": 0.9118,
+    "hybrid": 0.9118,
+    "files": 0.8627
+   },
+   "mcp_vs_files": {
+    "diff": 0.0441,
+    "ci": [
+     -0.0049,
+     0.098
+    ],
+    "p": 0.15164
+   }
+  }
+ },
+ "efficiency": {
+  "median_cost": {
+   "mcp": 0.1096,
+   "skill": 0.1647,
+   "hybrid": 0.1196,
+   "files": 0.1645
+  },
+  "median_secs": {
+   "mcp": 21.276,
+   "skill": 23.993,
+   "hybrid": 24.109,
+   "files": 51.156
+  },
+  "ratios": {
+   "latency_files_over_mcp": {
+    "pooled": 2.4044,
+    "min": 1.8239,
+    "max": 4.0513
+   },
+   "latency_skill_over_mcp": {
+    "pooled": 1.1277,
+    "min": 0.8867,
+    "max": 1.677
+   },
+   "cost_files_over_mcp": {
+    "pooled": 1.5017,
+    "min": 1.4611,
+    "max": 2.1645
+   },
+   "cost_skill_over_mcp": {
+    "pooled": 1.5031,
+    "min": 1.2194,
+    "max": 1.7816
+   }
+  },
+  "machines": 4,
+  "machines_mcp_faster_than_files": 4,
+  "machines_mcp_cheaper_than_files": 4
+ },
+ "provenance": {
+  "schema": "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/provenance-v1.json",
+  "command": [
+   "python3",
+   "paper/analysis.py",
+   "pooled",
+   "submissions/pilot-m0.json",
+   "submissions/76e5ed2a991d.json",
+   "submissions/88644446d28c.json",
+   "submissions/88e4e3364e80.json",
+   "submissions/f30508862c36.json"
+  ],
+  "cwd": ".",
+  "inputs": [
+   {
+    "path": "submissions/pilot-m0.json",
+    "sha256": "61a48ca9770de0313abd3b966fe45b49d3d188c828a5875965ab254a4b2da7d1"
+   },
+   {
+    "path": "submissions/76e5ed2a991d.json",
+    "sha256": "3c44d69eb422a3ef6ffe82addfc018598f06fa33cf10deebc6973c56f1384ee3"
+   },
+   {
+    "path": "submissions/88644446d28c.json",
+    "sha256": "b30c8e3d0ccea3c5aaa3646ac1257c4a349c9b99a514e97badcf040bbb09268c"
+   },
+   {
+    "path": "submissions/88e4e3364e80.json",
+    "sha256": "ee0a362b8922dce6c54b85813359fdff00a1e78e65b9581f2a8212546b8da14f"
+   },
+   {
+    "path": "submissions/f30508862c36.json",
+    "sha256": "5afa74a4296ca111a1172845e91dff4a921a8abf1b0d6280407e5675fa1e7c52"
+   }
+  ],
+  "commit": "a18f6d8394bce2422a9f1b605df9b69cf1b35c75",
+  "now": "2026-12-03T15:34:56+00:00",
+  "osaudit": "0.7.0"
+ }
+}

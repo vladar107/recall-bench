@@ -1,0 +1,464 @@
+{
+ "part": "pilot",
+ "source": {
+  "machine_id": "88644446d28c",
+  "protocol": "v1-dual-provenance",
+  "date": "2026-07-06"
+ },
+ "bank": {
+  "questions": 41,
+  "by_category": {
+   "needle": 8,
+   "session-read": 7,
+   "aggregate": 10,
+   "multi-session": 10,
+   "decision-recall": 6
+  },
+  "by_provenance": {
+   "files": 18,
+   "mcp": 23
+  },
+  "window": {
+   "start": "2026-06-15",
+   "end": "2026-07-06",
+   "days": 21
+  },
+  "by_week": {
+   "week1": 13,
+   "week2": 11,
+   "week3": 17
+  }
+ },
+ "runs": {
+  "judged": 492,
+  "reps": 3,
+  "unscored": 0,
+  "dnf": 2,
+  "dnf_files_synthesis": 2
+ },
+ "arms": {
+  "mcp": {
+   "runs": 123,
+   "accuracy": 0.8821,
+   "accuracy_ci": [
+    0.8171,
+    0.9431
+   ],
+   "accuracy_by_rep": {
+    "rep1": 0.8659,
+    "rep2": 0.8659,
+    "rep3": 0.9146
+   },
+   "dnf": 0,
+   "median_cost": 0.1191,
+   "median_secs": 29.729,
+   "median_turns": 6,
+   "cost_per_correct": 0.1931,
+   "max_secs": 312.612,
+   "max_minutes": 5.2102,
+   "max_cost": 0.9304,
+   "question_median_cost": {
+    "estimate": 0.1226,
+    "ci": [
+     0.1047,
+     0.1485
+    ]
+   },
+   "question_median_secs": {
+    "estimate": 29.364,
+    "ci": [
+     26.9507,
+     37.897
+    ]
+   }
+  },
+  "skill": {
+   "runs": 123,
+   "accuracy": 0.8659,
+   "accuracy_ci": [
+    0.7967,
+    0.9268
+   ],
+   "accuracy_by_rep": {
+    "rep1": 0.8415,
+    "rep2": 0.9146,
+    "rep3": 0.8415
+   },
+   "dnf": 0,
+   "median_cost": 0.1994,
+   "median_secs": 33.527,
+   "median_turns": 8,
+   "cost_per_correct": 0.3304,
+   "max_secs": 398.16,
+   "max_minutes": 6.636,
+   "max_cost": 1.817,
+   "question_median_cost": {
+    "estimate": 0.2064,
+    "ci": [
+     0.1828,
+     0.2692
+    ]
+   },
+   "question_median_secs": {
+    "estimate": 38.771,
+    "ci": [
+     28.118,
+     42.8507
+    ]
+   }
+  },
+  "hybrid": {
+   "runs": 123,
+   "accuracy": 0.8821,
+   "accuracy_ci": [
+    0.813,
+    0.939
+   ],
+   "accuracy_by_rep": {
+    "rep1": 0.8537,
+    "rep2": 0.9268,
+    "rep3": 0.8659
+   },
+   "dnf": 0,
+   "median_cost": 0.163,
+   "median_secs": 33.785,
+   "median_turns": 8,
+   "cost_per_correct": 0.2574,
+   "max_secs": 409.966,
+   "max_minutes": 6.8328,
+   "max_cost": 1.4277,
+   "question_median_cost": {
+    "estimate": 0.1707,
+    "ci": [
+     0.1356,
+     0.2058
+    ]
+   },
+   "question_median_secs": {
+    "estimate": 35.786,
+    "ci": [
+     30.8047,
+     45.8793
+    ]
+   }
+  },
+  "files": {
+   "runs": 123,
+   "accuracy": 0.7927,
+   "accuracy_ci": [
+    0.6951,
+    0.8821
+   ],
+   "accuracy_by_rep": {
+    "rep1": 0.8537,
+    "rep2": 0.7561,
+    "rep3": 0.7683
+   },
+   "dnf": 2,
+   "median_cost": 0.2729,
+   "median_secs": 84.711,
+   "median_turns": 13,
+   "cost_per_correct": 0.4866,
+   "max_secs": 700.855,
+   "max_minutes": 11.6809,
+   "max_cost": 1.6963,
+   "question_median_cost": {
+    "estimate": 0.2734,
+    "ci": [
+     0.2229,
+     0.4184
+    ]
+   },
+   "question_median_secs": {
+    "estimate": 90.1063,
+    "ci": [
+     69.3997,
+     127.5013
+    ]
+   }
+  }
+ },
+ "paired": {
+  "mcp_vs_files": {
+   "score": {
+    "diff": 0.0894,
+    "ci": [
+     0.0122,
+     0.1748
+    ],
+    "p": 0.0483
+   },
+   "cost": {
+    "diff": -0.2153,
+    "ci": [
+     -0.2907,
+     -0.1519
+    ],
+    "p": 5e-05
+   },
+   "secs": {
+    "diff": -85.0298,
+    "ci": [
+     -112.9427,
+     -61.6766
+    ],
+    "p": 5e-05
+   }
+  },
+  "mcp_vs_skill": {
+   "score": {
+    "diff": 0.0163,
+    "ci": [
+     -0.0203,
+     0.0569
+    ],
+    "p": 0.56087
+   },
+   "cost": {
+    "diff": -0.1157,
+    "ci": [
+     -0.1525,
+     -0.0841
+    ],
+    "p": 5e-05
+   },
+   "secs": {
+    "diff": -9.2731,
+    "ci": [
+     -15.2831,
+     -3.6542
+    ],
+    "p": 0.0026
+   }
+  },
+  "hybrid_vs_files": {
+   "score": {
+    "diff": 0.0894,
+    "ci": [
+     0.0163,
+     0.1748
+    ],
+    "p": 0.04275
+   },
+   "cost": {
+    "diff": -0.1586,
+    "ci": [
+     -0.234,
+     -0.0899
+    ],
+    "p": 0.00015
+   },
+   "secs": {
+    "diff": -74.3289,
+    "ci": [
+     -102.5327,
+     -49.4567
+    ],
+    "p": 5e-05
+   }
+  },
+  "skill_vs_files": {
+   "score": {
+    "diff": 0.0732,
+    "ci": [
+     -0.0163,
+     0.1667
+    ],
+    "p": 0.15974
+   },
+   "cost": {
+    "diff": -0.0996,
+    "ci": [
+     -0.1732,
+     -0.0353
+    ],
+    "p": 0.00475
+   },
+   "secs": {
+    "diff": -75.7567,
+    "ci": [
+     -103.151,
+     -52.503
+    ],
+    "p": 5e-05
+   }
+  }
+ },
+ "ratios": {
+  "latency_files_over_mcp": 2.8494,
+  "latency_skill_over_mcp": 1.1278,
+  "cost_files_over_mcp": 2.2912,
+  "cost_skill_over_mcp": 1.6746,
+  "turns_skill_over_mcp": 1.3333,
+  "cost_per_correct_files_over_mcp": 2.5196,
+  "latency_skill_minus_mcp_secs": 3.798,
+  "aggregate_accuracy_mcp_minus_files": 0.2667
+ },
+ "categories": {
+  "needle": {
+   "mcp": {
+    "accuracy": 0.8958,
+    "median_secs": 27.41,
+    "median_cost": 0.1266
+   },
+   "skill": {
+    "accuracy": 0.8333,
+    "median_secs": 32.243,
+    "median_cost": 0.1912
+   },
+   "hybrid": {
+    "accuracy": 0.8958,
+    "median_secs": 32.492,
+    "median_cost": 0.1764
+   },
+   "files": {
+    "accuracy": 0.9375,
+    "median_secs": 89.392,
+    "median_cost": 0.2841
+   }
+  },
+  "session-read": {
+   "mcp": {
+    "accuracy": 0.9762,
+    "median_secs": 27.373,
+    "median_cost": 0.1118
+   },
+   "skill": {
+    "accuracy": 0.9286,
+    "median_secs": 26.212,
+    "median_cost": 0.1917
+   },
+   "hybrid": {
+    "accuracy": 0.9762,
+    "median_secs": 30.019,
+    "median_cost": 0.153
+   },
+   "files": {
+    "accuracy": 0.9286,
+    "median_secs": 63.823,
+    "median_cost": 0.2195
+   }
+  },
+  "aggregate": {
+   "mcp": {
+    "accuracy": 0.9,
+    "median_secs": 22.353,
+    "median_cost": 0.0839
+   },
+   "skill": {
+    "accuracy": 0.9167,
+    "median_secs": 24.092,
+    "median_cost": 0.1345
+   },
+   "hybrid": {
+    "accuracy": 0.9167,
+    "median_secs": 32.332,
+    "median_cost": 0.1148
+   },
+   "files": {
+    "accuracy": 0.6333,
+    "median_secs": 102.109,
+    "median_cost": 0.2291
+   }
+  },
+  "multi-session": {
+   "mcp": {
+    "accuracy": 0.75,
+    "median_secs": 68.176,
+    "median_cost": 0.2508
+   },
+   "skill": {
+    "accuracy": 0.75,
+    "median_secs": 70.038,
+    "median_cost": 0.352
+   },
+   "hybrid": {
+    "accuracy": 0.7167,
+    "median_secs": 70.738,
+    "median_cost": 0.3058
+   },
+   "files": {
+    "accuracy": 0.65,
+    "median_secs": 159.251,
+    "median_cost": 0.6276
+   }
+  },
+  "decision-recall": {
+   "mcp": {
+    "accuracy": 0.9444,
+    "median_secs": 29.85,
+    "median_cost": 0.1294
+   },
+   "skill": {
+    "accuracy": 0.9444,
+    "median_secs": 46.204,
+    "median_cost": 0.2784
+   },
+   "hybrid": {
+    "accuracy": 0.9722,
+    "median_secs": 28.95,
+    "median_cost": 0.1632
+   },
+   "files": {
+    "accuracy": 0.9444,
+    "median_secs": 63.169,
+    "median_cost": 0.1978
+   }
+  },
+  "overall": {
+   "mcp": {
+    "accuracy": 0.8821,
+    "median_secs": 29.729,
+    "median_cost": 0.1191
+   },
+   "skill": {
+    "accuracy": 0.8659,
+    "median_secs": 33.527,
+    "median_cost": 0.1994
+   },
+   "hybrid": {
+    "accuracy": 0.8821,
+    "median_secs": 33.785,
+    "median_cost": 0.163
+   },
+   "files": {
+    "accuracy": 0.7927,
+    "median_secs": 84.711,
+    "median_cost": 0.2729
+   }
+  }
+ },
+ "hybrid_tool_preference": {
+  "runs": 123,
+  "mcp_only": 89,
+  "mixed": 28,
+  "files_only": 6,
+  "mcp_only_share": 0.7236,
+  "mcp_calls": 544,
+  "file_calls": 146
+ },
+ "skill_persisted": {
+  "runs": 123,
+  "runs_with_persisted": 16,
+  "persisted_reads": 33
+ },
+ "provenance": {
+  "schema": "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/provenance-v1.json",
+  "command": [
+   "python3",
+   "paper/analysis.py",
+   "pilot",
+   "submissions/pilot-m0.json"
+  ],
+  "cwd": ".",
+  "inputs": [
+   {
+    "path": "submissions/pilot-m0.json",
+    "sha256": "61a48ca9770de0313abd3b966fe45b49d3d188c828a5875965ab254a4b2da7d1"
+   }
+  ],
+  "commit": "a18f6d8394bce2422a9f1b605df9b69cf1b35c75",
+  "now": "2026-12-03T15:34:45+00:00",
+  "osaudit": "0.7.0"
+ }
+}

@@ -1,0 +1,1271 @@
+{
+ "part": "machines",
+ "runs": {
+  "m76e5ed2a991d_v2": {
+   "machine_id": "76e5ed2a991d",
+   "protocol": "v2-hybrid-curation-dual-verify",
+   "date": "2026-07-07",
+   "n_questions": 37,
+   "reps": 3,
+   "judged_runs": 444,
+   "unscored_runs": 0,
+   "arms": {
+    "mcp": {
+     "runs": 111,
+     "accuracy": 0.973,
+     "accuracy_ci": [
+      0.9459,
+      0.9955
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.973,
+      "rep2": 0.9865,
+      "rep3": 0.9595
+     },
+     "dnf": 0,
+     "median_cost": 0.0825,
+     "median_secs": 21.841,
+     "median_turns": 6,
+     "cost_per_correct": 0.0979,
+     "max_secs": 71.605,
+     "max_minutes": 1.1934,
+     "max_cost": 0.2264
+    },
+    "skill": {
+     "runs": 111,
+     "accuracy": 0.973,
+     "accuracy_ci": [
+      0.9459,
+      0.9955
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.973,
+      "rep2": 0.973,
+      "rep3": 0.973
+     },
+     "dnf": 0,
+     "median_cost": 0.1344,
+     "median_secs": 19.367,
+     "median_turns": 6,
+     "cost_per_correct": 0.1381,
+     "max_secs": 68.298,
+     "max_minutes": 1.1383,
+     "max_cost": 0.366
+    },
+    "hybrid": {
+     "runs": 111,
+     "accuracy": 0.9459,
+     "accuracy_ci": [
+      0.9054,
+      0.982
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.973,
+      "rep2": 0.9459,
+      "rep3": 0.9189
+     },
+     "dnf": 0,
+     "median_cost": 0.1009,
+     "median_secs": 24.393,
+     "median_turns": 6,
+     "cost_per_correct": 0.1285,
+     "max_secs": 105.791,
+     "max_minutes": 1.7632,
+     "max_cost": 0.429
+    },
+    "files": {
+     "runs": 111,
+     "accuracy": 0.973,
+     "accuracy_ci": [
+      0.9459,
+      0.9955
+     ],
+     "accuracy_by_rep": {
+      "rep1": 1.0,
+      "rep2": 0.9459,
+      "rep3": 0.973
+     },
+     "dnf": 0,
+     "median_cost": 0.1206,
+     "median_secs": 39.836,
+     "median_turns": 8,
+     "cost_per_correct": 0.1466,
+     "max_secs": 164.43,
+     "max_minutes": 2.7405,
+     "max_cost": 0.4973
+    }
+   },
+   "paired": {
+    "mcp_vs_files": {
+     "score": {
+      "diff": 0.0,
+      "ci": [
+       -0.0405,
+       0.0405
+      ],
+      "p": 1.0
+     },
+     "cost": {
+      "diff": -0.0474,
+      "ci": [
+       -0.0646,
+       -0.0305
+      ],
+      "p": 5e-05
+     },
+     "secs": {
+      "diff": -21.7215,
+      "ci": [
+       -26.7664,
+       -16.6547
+      ],
+      "p": 5e-05
+     }
+    },
+    "mcp_vs_skill": {
+     "score": {
+      "diff": 0.0,
+      "ci": [
+       -0.027,
+       0.027
+      ],
+      "p": 1.0
+     },
+     "cost": {
+      "diff": -0.0391,
+      "ci": [
+       -0.0506,
+       -0.0278
+      ],
+      "p": 5e-05
+     },
+     "secs": {
+      "diff": 1.2776,
+      "ci": [
+       -1.4561,
+       3.9241
+      ],
+      "p": 0.36418
+     }
+    },
+    "hybrid_vs_files": {
+     "score": {
+      "diff": -0.027,
+      "ci": [
+       -0.0721,
+       0.018
+      ],
+      "p": 0.32608
+     },
+     "cost": {
+      "diff": -0.0211,
+      "ci": [
+       -0.0385,
+       -0.0035
+      ],
+      "p": 0.0274
+     },
+     "secs": {
+      "diff": -17.6031,
+      "ci": [
+       -22.509,
+       -12.8392
+      ],
+      "p": 5e-05
+     }
+    },
+    "skill_vs_files": {
+     "score": {
+      "diff": 0.0,
+      "ci": [
+       -0.0315,
+       0.0315
+      ],
+      "p": 1.0
+     },
+     "cost": {
+      "diff": -0.0083,
+      "ci": [
+       -0.0241,
+       0.0066
+      ],
+      "p": 0.30583
+     },
+     "secs": {
+      "diff": -22.999,
+      "ci": [
+       -28.2476,
+       -17.7539
+      ],
+      "p": 5e-05
+     }
+    }
+   },
+   "categories": {
+    "needle": {
+     "mcp": 1.0,
+     "skill": 1.0,
+     "hybrid": 0.9167,
+     "files": 1.0
+    },
+    "session-read": {
+     "mcp": 1.0,
+     "skill": 0.9375,
+     "hybrid": 1.0,
+     "files": 0.9583
+    },
+    "aggregate": {
+     "mcp": 1.0,
+     "skill": 1.0,
+     "hybrid": 1.0,
+     "files": 1.0
+    },
+    "multi-session": {
+     "mcp": 1.0,
+     "skill": 1.0,
+     "hybrid": 0.9286,
+     "files": 0.9524
+    },
+    "decision-recall": {
+     "mcp": 0.875,
+     "skill": 0.9375,
+     "hybrid": 0.8958,
+     "files": 0.9583
+    },
+    "overall": {
+     "mcp": 0.973,
+     "skill": 0.973,
+     "hybrid": 0.9459,
+     "files": 0.973
+    }
+   },
+   "ratios": {
+    "latency_files_over_mcp": 1.8239,
+    "latency_skill_over_mcp": 0.8867,
+    "cost_files_over_mcp": 1.4611,
+    "cost_skill_over_mcp": 1.6282,
+    "turns_skill_over_mcp": 1.0,
+    "cost_per_correct_files_over_mcp": 1.4977
+   }
+  },
+  "m88644446d28c_v1": {
+   "machine_id": "88644446d28c",
+   "protocol": "v1-dual-provenance",
+   "date": "2026-07-06",
+   "n_questions": 41,
+   "reps": 3,
+   "judged_runs": 492,
+   "unscored_runs": 0,
+   "arms": {
+    "mcp": {
+     "runs": 123,
+     "accuracy": 0.8821,
+     "accuracy_ci": [
+      0.8171,
+      0.9431
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.8659,
+      "rep2": 0.8659,
+      "rep3": 0.9146
+     },
+     "dnf": 0,
+     "median_cost": 0.1191,
+     "median_secs": 29.729,
+     "median_turns": 6,
+     "cost_per_correct": 0.1931,
+     "max_secs": 312.612,
+     "max_minutes": 5.2102,
+     "max_cost": 0.9304
+    },
+    "skill": {
+     "runs": 123,
+     "accuracy": 0.8659,
+     "accuracy_ci": [
+      0.7967,
+      0.9268
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.8415,
+      "rep2": 0.9146,
+      "rep3": 0.8415
+     },
+     "dnf": 0,
+     "median_cost": 0.1994,
+     "median_secs": 33.527,
+     "median_turns": 8,
+     "cost_per_correct": 0.3304,
+     "max_secs": 398.16,
+     "max_minutes": 6.636,
+     "max_cost": 1.817
+    },
+    "hybrid": {
+     "runs": 123,
+     "accuracy": 0.8821,
+     "accuracy_ci": [
+      0.813,
+      0.939
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.8537,
+      "rep2": 0.9268,
+      "rep3": 0.8659
+     },
+     "dnf": 0,
+     "median_cost": 0.163,
+     "median_secs": 33.785,
+     "median_turns": 8,
+     "cost_per_correct": 0.2574,
+     "max_secs": 409.966,
+     "max_minutes": 6.8328,
+     "max_cost": 1.4277
+    },
+    "files": {
+     "runs": 123,
+     "accuracy": 0.7927,
+     "accuracy_ci": [
+      0.6951,
+      0.8821
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.8537,
+      "rep2": 0.7561,
+      "rep3": 0.7683
+     },
+     "dnf": 2,
+     "median_cost": 0.2729,
+     "median_secs": 84.711,
+     "median_turns": 13,
+     "cost_per_correct": 0.4866,
+     "max_secs": 700.855,
+     "max_minutes": 11.6809,
+     "max_cost": 1.6963
+    }
+   },
+   "paired": {
+    "mcp_vs_files": {
+     "score": {
+      "diff": 0.0894,
+      "ci": [
+       0.0122,
+       0.1748
+      ],
+      "p": 0.0483
+     },
+     "cost": {
+      "diff": -0.2153,
+      "ci": [
+       -0.2907,
+       -0.1519
+      ],
+      "p": 5e-05
+     },
+     "secs": {
+      "diff": -85.0298,
+      "ci": [
+       -112.9427,
+       -61.6766
+      ],
+      "p": 5e-05
+     }
+    },
+    "mcp_vs_skill": {
+     "score": {
+      "diff": 0.0163,
+      "ci": [
+       -0.0203,
+       0.0569
+      ],
+      "p": 0.56087
+     },
+     "cost": {
+      "diff": -0.1157,
+      "ci": [
+       -0.1525,
+       -0.0841
+      ],
+      "p": 5e-05
+     },
+     "secs": {
+      "diff": -9.2731,
+      "ci": [
+       -15.2831,
+       -3.6542
+      ],
+      "p": 0.0026
+     }
+    },
+    "hybrid_vs_files": {
+     "score": {
+      "diff": 0.0894,
+      "ci": [
+       0.0163,
+       0.1748
+      ],
+      "p": 0.04275
+     },
+     "cost": {
+      "diff": -0.1586,
+      "ci": [
+       -0.234,
+       -0.0899
+      ],
+      "p": 0.00015
+     },
+     "secs": {
+      "diff": -74.3289,
+      "ci": [
+       -102.5327,
+       -49.4567
+      ],
+      "p": 5e-05
+     }
+    },
+    "skill_vs_files": {
+     "score": {
+      "diff": 0.0732,
+      "ci": [
+       -0.0163,
+       0.1667
+      ],
+      "p": 0.15974
+     },
+     "cost": {
+      "diff": -0.0996,
+      "ci": [
+       -0.1732,
+       -0.0353
+      ],
+      "p": 0.00475
+     },
+     "secs": {
+      "diff": -75.7567,
+      "ci": [
+       -103.151,
+       -52.503
+      ],
+      "p": 5e-05
+     }
+    }
+   },
+   "categories": {
+    "needle": {
+     "mcp": 0.8958,
+     "skill": 0.8333,
+     "hybrid": 0.8958,
+     "files": 0.9375
+    },
+    "session-read": {
+     "mcp": 0.9762,
+     "skill": 0.9286,
+     "hybrid": 0.9762,
+     "files": 0.9286
+    },
+    "aggregate": {
+     "mcp": 0.9,
+     "skill": 0.9167,
+     "hybrid": 0.9167,
+     "files": 0.6333
+    },
+    "multi-session": {
+     "mcp": 0.75,
+     "skill": 0.75,
+     "hybrid": 0.7167,
+     "files": 0.65
+    },
+    "decision-recall": {
+     "mcp": 0.9444,
+     "skill": 0.9444,
+     "hybrid": 0.9722,
+     "files": 0.9444
+    },
+    "overall": {
+     "mcp": 0.8821,
+     "skill": 0.8659,
+     "hybrid": 0.8821,
+     "files": 0.7927
+    }
+   },
+   "ratios": {
+    "latency_files_over_mcp": 2.8494,
+    "latency_skill_over_mcp": 1.1278,
+    "cost_files_over_mcp": 2.2912,
+    "cost_skill_over_mcp": 1.6746,
+    "turns_skill_over_mcp": 1.3333,
+    "cost_per_correct_files_over_mcp": 2.5196
+   }
+  },
+  "m88644446d28c_v2": {
+   "machine_id": "88644446d28c",
+   "protocol": "v2-hybrid-curation-dual-verify",
+   "date": "2026-07-07",
+   "n_questions": 34,
+   "reps": 3,
+   "judged_runs": 408,
+   "unscored_runs": 0,
+   "arms": {
+    "mcp": {
+     "runs": 102,
+     "accuracy": 0.9069,
+     "accuracy_ci": [
+      0.8431,
+      0.9608
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.9118,
+      "rep2": 0.9118,
+      "rep3": 0.8971
+     },
+     "dnf": 0,
+     "median_cost": 0.1201,
+     "median_secs": 24.723,
+     "median_turns": 6,
+     "cost_per_correct": 0.1758,
+     "max_secs": 194.316,
+     "max_minutes": 3.2386,
+     "max_cost": 1.3213
+    },
+    "skill": {
+     "runs": 102,
+     "accuracy": 0.9118,
+     "accuracy_ci": [
+      0.8529,
+      0.9608
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.9118,
+      "rep2": 0.9265,
+      "rep3": 0.8971
+     },
+     "dnf": 0,
+     "median_cost": 0.2139,
+     "median_secs": 31.703,
+     "median_turns": 7,
+     "cost_per_correct": 0.2732,
+     "max_secs": 105.629,
+     "max_minutes": 1.7605,
+     "max_cost": 1.0112
+    },
+    "hybrid": {
+     "runs": 102,
+     "accuracy": 0.9118,
+     "accuracy_ci": [
+      0.8529,
+      0.9608
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.9853,
+      "rep2": 0.8676,
+      "rep3": 0.8824
+     },
+     "dnf": 0,
+     "median_cost": 0.1447,
+     "median_secs": 29.324,
+     "median_turns": 7,
+     "cost_per_correct": 0.2012,
+     "max_secs": 177.554,
+     "max_minutes": 2.9592,
+     "max_cost": 0.8043
+    },
+    "files": {
+     "runs": 102,
+     "accuracy": 0.8627,
+     "accuracy_ci": [
+      0.7941,
+      0.9265
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.9265,
+      "rep2": 0.8676,
+      "rep3": 0.7941
+     },
+     "dnf": 2,
+     "median_cost": 0.1987,
+     "median_secs": 56.582,
+     "median_turns": 10,
+     "cost_per_correct": 0.3188,
+     "max_secs": 364.086,
+     "max_minutes": 6.0681,
+     "max_cost": 1.5673
+    }
+   },
+   "paired": {
+    "mcp_vs_files": {
+     "score": {
+      "diff": 0.0441,
+      "ci": [
+       -0.0049,
+       0.098
+      ],
+      "p": 0.15164
+     },
+     "cost": {
+      "diff": -0.1157,
+      "ci": [
+       -0.1828,
+       -0.063
+      ],
+      "p": 5e-05
+     },
+     "secs": {
+      "diff": -49.6334,
+      "ci": [
+       -68.7678,
+       -33.8142
+      ],
+      "p": 5e-05
+     }
+    },
+    "mcp_vs_skill": {
+     "score": {
+      "diff": -0.0049,
+      "ci": [
+       -0.0539,
+       0.0441
+      ],
+      "p": 0.84831
+     },
+     "cost": {
+      "diff": -0.0897,
+      "ci": [
+       -0.1219,
+       -0.0559
+      ],
+      "p": 5e-05
+     },
+     "secs": {
+      "diff": -6.6053,
+      "ci": [
+       -11.6146,
+       -1.0444
+      ],
+      "p": 0.01855
+     }
+    },
+    "hybrid_vs_files": {
+     "score": {
+      "diff": 0.049,
+      "ci": [
+       -0.0098,
+       0.1078
+      ],
+      "p": 0.16979
+     },
+     "cost": {
+      "diff": -0.0917,
+      "ci": [
+       -0.1637,
+       -0.0325
+      ],
+      "p": 0.0027
+     },
+     "secs": {
+      "diff": -43.7385,
+      "ci": [
+       -63.4117,
+       -26.9036
+      ],
+      "p": 5e-05
+     }
+    },
+    "skill_vs_files": {
+     "score": {
+      "diff": 0.049,
+      "ci": [
+       -0.0049,
+       0.1078
+      ],
+      "p": 0.13309
+     },
+     "cost": {
+      "diff": -0.026,
+      "ci": [
+       -0.095,
+       0.0286
+      ],
+      "p": 0.46863
+     },
+     "secs": {
+      "diff": -43.0281,
+      "ci": [
+       -62.5262,
+       -26.7058
+      ],
+      "p": 5e-05
+     }
+    }
+   },
+   "categories": {
+    "needle": {
+     "mcp": 0.9524,
+     "skill": 0.9524,
+     "hybrid": 0.9762,
+     "files": 0.881
+    },
+    "session-read": {
+     "mcp": 0.8333,
+     "skill": 0.9167,
+     "hybrid": 0.8333,
+     "files": 0.8611
+    },
+    "aggregate": {
+     "mcp": 0.9792,
+     "skill": 0.9583,
+     "hybrid": 0.9375,
+     "files": 0.8958
+    },
+    "multi-session": {
+     "mcp": 0.8333,
+     "skill": 0.7083,
+     "hybrid": 0.875,
+     "files": 0.6667
+    },
+    "decision-recall": {
+     "mcp": 0.8889,
+     "skill": 0.9259,
+     "hybrid": 0.9074,
+     "files": 0.9074
+    },
+    "overall": {
+     "mcp": 0.9069,
+     "skill": 0.9118,
+     "hybrid": 0.9118,
+     "files": 0.8627
+    }
+   },
+   "ratios": {
+    "latency_files_over_mcp": 2.2886,
+    "latency_skill_over_mcp": 1.2823,
+    "cost_files_over_mcp": 1.6548,
+    "cost_skill_over_mcp": 1.7816,
+    "turns_skill_over_mcp": 1.1667,
+    "cost_per_correct_files_over_mcp": 1.814
+   }
+  },
+  "m88e4e3364e80_v2": {
+   "machine_id": "88e4e3364e80",
+   "protocol": "v2-hybrid-curation-dual-verify",
+   "date": "2026-12-03",
+   "n_questions": 32,
+   "reps": 3,
+   "judged_runs": 384,
+   "unscored_runs": 0,
+   "arms": {
+    "mcp": {
+     "runs": 96,
+     "accuracy": 0.8646,
+     "accuracy_ci": [
+      0.7708,
+      0.9375
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.8906,
+      "rep2": 0.8438,
+      "rep3": 0.8594
+     },
+     "dnf": 0,
+     "median_cost": 0.1139,
+     "median_secs": 13.657,
+     "median_turns": 5,
+     "cost_per_correct": 0.1386,
+     "max_secs": 80.064,
+     "max_minutes": 1.3344,
+     "max_cost": 0.4713
+    },
+    "skill": {
+     "runs": 96,
+     "accuracy": 0.8125,
+     "accuracy_ci": [
+      0.7031,
+      0.9062
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.8281,
+      "rep2": 0.8438,
+      "rep3": 0.7656
+     },
+     "dnf": 0,
+     "median_cost": 0.1677,
+     "median_secs": 22.903,
+     "median_turns": 7,
+     "cost_per_correct": 0.2354,
+     "max_secs": 116.548,
+     "max_minutes": 1.9425,
+     "max_cost": 0.8534
+    },
+    "hybrid": {
+     "runs": 96,
+     "accuracy": 0.8281,
+     "accuracy_ci": [
+      0.724,
+      0.9219
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.8594,
+      "rep2": 0.7656,
+      "rep3": 0.8594
+     },
+     "dnf": 0,
+     "median_cost": 0.1125,
+     "median_secs": 14.191,
+     "median_turns": 5,
+     "cost_per_correct": 0.1692,
+     "max_secs": 97.513,
+     "max_minutes": 1.6252,
+     "max_cost": 0.8683
+    },
+    "files": {
+     "runs": 96,
+     "accuracy": 0.8125,
+     "accuracy_ci": [
+      0.7188,
+      0.901
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.8438,
+      "rep2": 0.7344,
+      "rep3": 0.8594
+     },
+     "dnf": 0,
+     "median_cost": 0.1733,
+     "median_secs": 55.328,
+     "median_turns": 8,
+     "cost_per_correct": 0.2815,
+     "max_secs": 582.475,
+     "max_minutes": 9.7079,
+     "max_cost": 1.0877
+    }
+   },
+   "paired": {
+    "mcp_vs_files": {
+     "score": {
+      "diff": 0.0521,
+      "ci": [
+       -0.026,
+       0.1354
+      ],
+      "p": 0.22199
+     },
+     "cost": {
+      "diff": -0.1089,
+      "ci": [
+       -0.1717,
+       -0.0587
+      ],
+      "p": 5e-05
+     },
+     "secs": {
+      "diff": -60.5117,
+      "ci": [
+       -85.2747,
+       -43.3157
+      ],
+      "p": 5e-05
+     }
+    },
+    "mcp_vs_skill": {
+     "score": {
+      "diff": 0.0521,
+      "ci": [
+       -0.0104,
+       0.1198
+      ],
+      "p": 0.11479
+     },
+     "cost": {
+      "diff": -0.0715,
+      "ci": [
+       -0.1038,
+       -0.0466
+      ],
+      "p": 5e-05
+     },
+     "secs": {
+      "diff": -13.8236,
+      "ci": [
+       -19.1824,
+       -9.3922
+      ],
+      "p": 5e-05
+     }
+    },
+    "hybrid_vs_files": {
+     "score": {
+      "diff": 0.0156,
+      "ci": [
+       -0.0833,
+       0.1146
+      ],
+      "p": 0.69602
+     },
+     "cost": {
+      "diff": -0.0886,
+      "ci": [
+       -0.1519,
+       -0.0356
+      ],
+      "p": 0.0021
+     },
+     "secs": {
+      "diff": -57.1621,
+      "ci": [
+       -80.2112,
+       -39.6503
+      ],
+      "p": 5e-05
+     }
+    },
+    "skill_vs_files": {
+     "score": {
+      "diff": 0.0,
+      "ci": [
+       -0.0677,
+       0.0677
+      ],
+      "p": 0.89171
+     },
+     "cost": {
+      "diff": -0.0374,
+      "ci": [
+       -0.0863,
+       0.0055
+      ],
+      "p": 0.12419
+     },
+     "secs": {
+      "diff": -46.6882,
+      "ci": [
+       -66.7217,
+       -31.1063
+      ],
+      "p": 5e-05
+     }
+    }
+   },
+   "categories": {
+    "needle": {
+     "mcp": 1.0,
+     "skill": 0.9167,
+     "hybrid": 1.0,
+     "files": 0.8889
+    },
+    "session-read": {
+     "mcp": 0.9167,
+     "skill": 0.8889,
+     "hybrid": 0.8333,
+     "files": 0.9722
+    },
+    "aggregate": {
+     "mcp": 0.6944,
+     "skill": 0.6667,
+     "hybrid": 0.6111,
+     "files": 0.8056
+    },
+    "multi-session": {
+     "mcp": 0.7222,
+     "skill": 0.6389,
+     "hybrid": 0.75,
+     "files": 0.5278
+    },
+    "decision-recall": {
+     "mcp": 0.9167,
+     "skill": 0.875,
+     "hybrid": 0.875,
+     "files": 0.8333
+    },
+    "overall": {
+     "mcp": 0.8646,
+     "skill": 0.8125,
+     "hybrid": 0.8281,
+     "files": 0.8125
+    }
+   },
+   "ratios": {
+    "latency_files_over_mcp": 4.0513,
+    "latency_skill_over_mcp": 1.677,
+    "cost_files_over_mcp": 1.5215,
+    "cost_skill_over_mcp": 1.4717,
+    "turns_skill_over_mcp": 1.4,
+    "cost_per_correct_files_over_mcp": 2.0315
+   }
+  },
+  "mf30508862c36_v2": {
+   "machine_id": "f30508862c36",
+   "protocol": "v2-hybrid-curation-dual-verify",
+   "date": "2026-07-28",
+   "n_questions": 16,
+   "reps": 1,
+   "judged_runs": 64,
+   "unscored_runs": 0,
+   "arms": {
+    "mcp": {
+     "runs": 16,
+     "accuracy": 1.0,
+     "accuracy_ci": [
+      1.0,
+      1.0
+     ],
+     "accuracy_by_rep": {
+      "rep1": 1.0
+     },
+     "dnf": 0,
+     "median_cost": 0.1426,
+     "median_secs": 20.442,
+     "median_turns": 5,
+     "cost_per_correct": 0.1507,
+     "max_secs": 64.501,
+     "max_minutes": 1.075,
+     "max_cost": 0.3806
+    },
+    "skill": {
+     "runs": 16,
+     "accuracy": 1.0,
+     "accuracy_ci": [
+      1.0,
+      1.0
+     ],
+     "accuracy_by_rep": {
+      "rep1": 1.0
+     },
+     "dnf": 0,
+     "median_cost": 0.1739,
+     "median_secs": 20.664,
+     "median_turns": 7,
+     "cost_per_correct": 0.2539,
+     "max_secs": 103.597,
+     "max_minutes": 1.7266,
+     "max_cost": 0.9397
+    },
+    "hybrid": {
+     "runs": 16,
+     "accuracy": 0.9062,
+     "accuracy_ci": [
+      0.75,
+      1.0
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.9062
+     },
+     "dnf": 0,
+     "median_cost": 0.1284,
+     "median_secs": 15.425,
+     "median_turns": 4,
+     "cost_per_correct": 0.2041,
+     "max_secs": 82.869,
+     "max_minutes": 1.3812,
+     "max_cost": 0.4957
+    },
+    "files": {
+     "runs": 16,
+     "accuracy": 0.9688,
+     "accuracy_ci": [
+      0.9062,
+      1.0
+     ],
+     "accuracy_by_rep": {
+      "rep1": 0.9688
+     },
+     "dnf": 0,
+     "median_cost": 0.3087,
+     "median_secs": 51.621,
+     "median_turns": 11,
+     "cost_per_correct": 0.3909,
+     "max_secs": 228.961,
+     "max_minutes": 3.816,
+     "max_cost": 1.3542
+    }
+   },
+   "paired": {
+    "mcp_vs_files": {
+     "score": {
+      "diff": 0.0312,
+      "ci": [
+       0.0,
+       0.0938
+      ],
+      "p": 1.0
+     },
+     "cost": {
+      "diff": -0.228,
+      "ci": [
+       -0.3861,
+       -0.1014
+      ],
+      "p": 0.00055
+     },
+     "secs": {
+      "diff": -38.3881,
+      "ci": [
+       -65.6513,
+       -17.5785
+      ],
+      "p": 0.0005
+     }
+    },
+    "mcp_vs_skill": {
+     "score": {
+      "diff": 0.0,
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "p": 1.0
+     },
+     "cost": {
+      "diff": -0.1032,
+      "ci": [
+       -0.1914,
+       -0.0359
+      ],
+      "p": 0.00215
+     },
+     "secs": {
+      "diff": -5.2616,
+      "ci": [
+       -13.9108,
+       2.733
+      ],
+      "p": 0.26029
+     }
+    },
+    "hybrid_vs_files": {
+     "score": {
+      "diff": -0.0625,
+      "ci": [
+       -0.2188,
+       0.0625
+      ],
+      "p": 0.74756
+     },
+     "cost": {
+      "diff": -0.1937,
+      "ci": [
+       -0.3499,
+       -0.0666
+      ],
+      "p": 0.0042
+     },
+     "secs": {
+      "diff": -36.8139,
+      "ci": [
+       -63.7789,
+       -15.6651
+      ],
+      "p": 0.00165
+     }
+    },
+    "skill_vs_files": {
+     "score": {
+      "diff": 0.0312,
+      "ci": [
+       0.0,
+       0.0938
+      ],
+      "p": 1.0
+     },
+     "cost": {
+      "diff": -0.1248,
+      "ci": [
+       -0.2981,
+       0.0305
+      ],
+      "p": 0.16279
+     },
+     "secs": {
+      "diff": -33.1265,
+      "ci": [
+       -57.7596,
+       -13.9358
+      ],
+      "p": 0.0028
+     }
+    }
+   },
+   "categories": {
+    "needle": {
+     "mcp": 1.0,
+     "skill": 1.0,
+     "hybrid": 1.0,
+     "files": 1.0
+    },
+    "session-read": {
+     "mcp": 1.0,
+     "skill": 1.0,
+     "hybrid": 1.0,
+     "files": 0.875
+    },
+    "aggregate": {
+     "mcp": 1.0,
+     "skill": 1.0,
+     "hybrid": 1.0,
+     "files": 1.0
+    },
+    "multi-session": {
+     "mcp": 1.0,
+     "skill": 1.0,
+     "hybrid": 0.6667,
+     "files": 1.0
+    },
+    "decision-recall": {
+     "mcp": 1.0,
+     "skill": 1.0,
+     "hybrid": 0.8333,
+     "files": 1.0
+    },
+    "overall": {
+     "mcp": 1.0,
+     "skill": 1.0,
+     "hybrid": 0.9062,
+     "files": 0.9688
+    }
+   },
+   "ratios": {
+    "latency_files_over_mcp": 2.5252,
+    "latency_skill_over_mcp": 1.0109,
+    "cost_files_over_mcp": 2.1645,
+    "cost_skill_over_mcp": 1.2194,
+    "turns_skill_over_mcp": 1.4,
+    "cost_per_correct_files_over_mcp": 2.5945
+   }
+  }
+ },
+ "provenance": {
+  "schema": "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/provenance-v1.json",
+  "command": [
+   "python3",
+   "paper/analysis.py",
+   "machines",
+   "submissions/pilot-m0.json",
+   "submissions/76e5ed2a991d.json",
+   "submissions/88644446d28c.json",
+   "submissions/88e4e3364e80.json",
+   "submissions/f30508862c36.json"
+  ],
+  "cwd": ".",
+  "inputs": [
+   {
+    "path": "submissions/pilot-m0.json",
+    "sha256": "61a48ca9770de0313abd3b966fe45b49d3d188c828a5875965ab254a4b2da7d1"
+   },
+   {
+    "path": "submissions/76e5ed2a991d.json",
+    "sha256": "3c44d69eb422a3ef6ffe82addfc018598f06fa33cf10deebc6973c56f1384ee3"
+   },
+   {
+    "path": "submissions/88644446d28c.json",
+    "sha256": "b30c8e3d0ccea3c5aaa3646ac1257c4a349c9b99a514e97badcf040bbb09268c"
+   },
+   {
+    "path": "submissions/88e4e3364e80.json",
+    "sha256": "ee0a362b8922dce6c54b85813359fdff00a1e78e65b9581f2a8212546b8da14f"
+   },
+   {
+    "path": "submissions/f30508862c36.json",
+    "sha256": "5afa74a4296ca111a1172845e91dff4a921a8abf1b0d6280407e5675fa1e7c52"
+   }
+  ],
+  "commit": "a18f6d8394bce2422a9f1b605df9b69cf1b35c75",
+  "now": "2026-12-03T15:34:47+00:00",
+  "osaudit": "0.7.0"
+ }
+}
