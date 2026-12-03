@@ -6,3 +6,1029 @@ tex = ["paper/main.tex"]
 [results]
 files = ["results/*.json"]
 instruments = ["paper/analysis.py"]
+
+[[numbers.derive]]
+value = "0.1"
+expr = "-100 * pooled.primary.mcp_vs_files.ci[0]"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "4.6"
+expr = "pooled.primary.mcp_vs_files.diff * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "8.5"
+expr = "pooled.primary.mcp_vs_files.ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.9"
+expr = "-100 * pooled.primary.mcp_vs_skill.ci[0]"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "1.4"
+expr = "pooled.primary.mcp_vs_skill.diff * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "4.8"
+expr = "pooled.primary.mcp_vs_skill.ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "3.1"
+expr = "pooled.v2_only.mcp_vs_files.diff * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.4"
+expr = "-100 * pooled.v2_only.mcp_vs_files.ci[0]"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "7.0"
+expr = "pooled.v2_only.mcp_vs_files.ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.12"
+expr = "machines.runs.m88644446d28c_v1.arms.mcp.median_cost"
+file = "paper/main.tex"
+line = 359
+
+[[numbers.derive]]
+value = "81.7"
+expr = "machines.runs.m88644446d28c_v1.arms.mcp.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "88.2"
+expr = "machines.runs.m88644446d28c_v1.arms.mcp.accuracy * 100"
+file = "paper/main.tex"
+line = 359
+
+[[numbers.derive]]
+value = "94.3"
+expr = "machines.runs.m88644446d28c_v1.arms.mcp.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.20"
+expr = "machines.runs.m88644446d28c_v1.arms.skill.median_cost"
+file = "paper/main.tex"
+line = 360
+
+[[numbers.derive]]
+value = "79.7"
+expr = "machines.runs.m88644446d28c_v1.arms.skill.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "86.6"
+expr = "machines.runs.m88644446d28c_v1.arms.skill.accuracy * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "92.7"
+expr = "machines.runs.m88644446d28c_v1.arms.skill.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+line = 360
+
+[[numbers.derive]]
+value = "0.16"
+expr = "machines.runs.m88644446d28c_v1.arms.hybrid.median_cost"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "81.3"
+expr = "machines.runs.m88644446d28c_v1.arms.hybrid.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "88.2"
+expr = "machines.runs.m88644446d28c_v1.arms.hybrid.accuracy * 100"
+file = "paper/main.tex"
+line = 361
+
+[[numbers.derive]]
+value = "93.9"
+expr = "machines.runs.m88644446d28c_v1.arms.hybrid.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.27"
+expr = "machines.runs.m88644446d28c_v1.arms.files.median_cost"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "69.5"
+expr = "machines.runs.m88644446d28c_v1.arms.files.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "79.3"
+expr = "machines.runs.m88644446d28c_v1.arms.files.accuracy * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "88.2"
+expr = "machines.runs.m88644446d28c_v1.arms.files.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+line = 362
+
+[[numbers.derive]]
+value = "0.12"
+expr = "machines.runs.m88644446d28c_v2.arms.mcp.median_cost"
+file = "paper/main.tex"
+line = 364
+
+[[numbers.derive]]
+value = "84.3"
+expr = "machines.runs.m88644446d28c_v2.arms.mcp.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "90.7"
+expr = "machines.runs.m88644446d28c_v2.arms.mcp.accuracy * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "96.1"
+expr = "machines.runs.m88644446d28c_v2.arms.mcp.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+line = 364
+
+[[numbers.derive]]
+value = "0.21"
+expr = "machines.runs.m88644446d28c_v2.arms.skill.median_cost"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "85.3"
+expr = "machines.runs.m88644446d28c_v2.arms.skill.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+line = 365
+
+[[numbers.derive]]
+value = "91.2"
+expr = "machines.runs.m88644446d28c_v2.arms.skill.accuracy * 100"
+file = "paper/main.tex"
+line = 365
+
+[[numbers.derive]]
+value = "96.1"
+expr = "machines.runs.m88644446d28c_v2.arms.skill.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+line = 365
+
+[[numbers.derive]]
+value = "0.14"
+expr = "machines.runs.m88644446d28c_v2.arms.hybrid.median_cost"
+file = "paper/main.tex"
+line = 366
+
+[[numbers.derive]]
+value = "85.3"
+expr = "machines.runs.m88644446d28c_v2.arms.hybrid.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+line = 366
+
+[[numbers.derive]]
+value = "91.2"
+expr = "machines.runs.m88644446d28c_v2.arms.hybrid.accuracy * 100"
+file = "paper/main.tex"
+line = 366
+
+[[numbers.derive]]
+value = "96.1"
+expr = "machines.runs.m88644446d28c_v2.arms.hybrid.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+line = 366
+
+[[numbers.derive]]
+value = "0.20"
+expr = "machines.runs.m88644446d28c_v2.arms.files.median_cost"
+file = "paper/main.tex"
+line = 367
+
+[[numbers.derive]]
+value = "79.4"
+expr = "machines.runs.m88644446d28c_v2.arms.files.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "86.3"
+expr = "machines.runs.m88644446d28c_v2.arms.files.accuracy * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "92.7"
+expr = "machines.runs.m88644446d28c_v2.arms.files.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+line = 367
+
+[[numbers.derive]]
+value = "0.08"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.mcp.median_cost"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "94.6"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.mcp.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+line = 369
+
+[[numbers.derive]]
+value = "97.3"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.mcp.accuracy * 100"
+file = "paper/main.tex"
+line = 369
+
+[[numbers.derive]]
+value = "99.6"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.mcp.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+line = 369
+
+[[numbers.derive]]
+value = "0.13"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.skill.median_cost"
+file = "paper/main.tex"
+line = 370
+
+[[numbers.derive]]
+value = "94.6"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.skill.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+line = 370
+
+[[numbers.derive]]
+value = "97.3"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.skill.accuracy * 100"
+file = "paper/main.tex"
+line = 370
+
+[[numbers.derive]]
+value = "99.6"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.skill.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+line = 370
+
+[[numbers.derive]]
+value = "0.10"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.hybrid.median_cost"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "90.5"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.hybrid.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "94.6"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.hybrid.accuracy * 100"
+file = "paper/main.tex"
+line = 371
+
+[[numbers.derive]]
+value = "98.2"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.hybrid.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.12"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.files.median_cost"
+file = "paper/main.tex"
+line = 372
+
+[[numbers.derive]]
+value = "94.6"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.files.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+line = 372
+
+[[numbers.derive]]
+value = "97.3"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.files.accuracy * 100"
+file = "paper/main.tex"
+line = 372
+
+[[numbers.derive]]
+value = "99.6"
+expr = "machines.runs.m76e5ed2a991d_v2.arms.files.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+line = 372
+
+[[numbers.derive]]
+value = "0.14"
+expr = "machines.runs.mf30508862c36_v2.arms.mcp.median_cost"
+file = "paper/main.tex"
+line = 374
+
+[[numbers.derive]]
+value = "100.0"
+expr = "machines.runs.mf30508862c36_v2.arms.mcp.accuracy * 100"
+file = "paper/main.tex"
+line = 374
+occurrence = 1
+
+[[numbers.derive]]
+value = "100.0"
+expr = "machines.runs.mf30508862c36_v2.arms.mcp.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+line = 374
+occurrence = 2
+
+[[numbers.derive]]
+value = "100.0"
+expr = "machines.runs.mf30508862c36_v2.arms.mcp.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+line = 374
+occurrence = 3
+
+[[numbers.derive]]
+value = "0.17"
+expr = "machines.runs.mf30508862c36_v2.arms.skill.median_cost"
+file = "paper/main.tex"
+line = 375
+
+[[numbers.derive]]
+value = "100.0"
+expr = "machines.runs.mf30508862c36_v2.arms.skill.accuracy * 100"
+file = "paper/main.tex"
+line = 375
+occurrence = 1
+
+[[numbers.derive]]
+value = "100.0"
+expr = "machines.runs.mf30508862c36_v2.arms.skill.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+line = 375
+occurrence = 2
+
+[[numbers.derive]]
+value = "100.0"
+expr = "machines.runs.mf30508862c36_v2.arms.skill.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+line = 375
+occurrence = 3
+
+[[numbers.derive]]
+value = "0.13"
+expr = "machines.runs.mf30508862c36_v2.arms.hybrid.median_cost"
+file = "paper/main.tex"
+line = 376
+
+[[numbers.derive]]
+value = "100.0"
+expr = "machines.runs.mf30508862c36_v2.arms.hybrid.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+line = 376
+
+[[numbers.derive]]
+value = "75.0"
+expr = "machines.runs.mf30508862c36_v2.arms.hybrid.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "90.6"
+expr = "machines.runs.mf30508862c36_v2.arms.hybrid.accuracy * 100"
+file = "paper/main.tex"
+line = 376
+
+[[numbers.derive]]
+value = "0.31"
+expr = "machines.runs.mf30508862c36_v2.arms.files.median_cost"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "100.0"
+expr = "machines.runs.mf30508862c36_v2.arms.files.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+line = 377
+
+[[numbers.derive]]
+value = "90.6"
+expr = "machines.runs.mf30508862c36_v2.arms.files.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+line = 377
+
+[[numbers.derive]]
+value = "96.9"
+expr = "machines.runs.mf30508862c36_v2.arms.files.accuracy * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.11"
+expr = "machines.runs.m88e4e3364e80_v2.arms.mcp.median_cost"
+file = "paper/main.tex"
+line = 379
+
+[[numbers.derive]]
+value = "77.1"
+expr = "machines.runs.m88e4e3364e80_v2.arms.mcp.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "86.5"
+expr = "machines.runs.m88e4e3364e80_v2.arms.mcp.accuracy * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "93.8"
+expr = "machines.runs.m88e4e3364e80_v2.arms.mcp.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.17"
+expr = "machines.runs.m88e4e3364e80_v2.arms.skill.median_cost"
+file = "paper/main.tex"
+line = 380
+
+[[numbers.derive]]
+value = "70.3"
+expr = "machines.runs.m88e4e3364e80_v2.arms.skill.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "81.2"
+expr = "machines.runs.m88e4e3364e80_v2.arms.skill.accuracy * 100"
+file = "paper/main.tex"
+line = 380
+
+[[numbers.derive]]
+value = "90.6"
+expr = "machines.runs.m88e4e3364e80_v2.arms.skill.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+line = 380
+
+[[numbers.derive]]
+value = "0.11"
+expr = "machines.runs.m88e4e3364e80_v2.arms.hybrid.median_cost"
+file = "paper/main.tex"
+line = 381
+
+[[numbers.derive]]
+value = "72.4"
+expr = "machines.runs.m88e4e3364e80_v2.arms.hybrid.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "82.8"
+expr = "machines.runs.m88e4e3364e80_v2.arms.hybrid.accuracy * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "92.2"
+expr = "machines.runs.m88e4e3364e80_v2.arms.hybrid.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.17"
+expr = "machines.runs.m88e4e3364e80_v2.arms.files.median_cost"
+file = "paper/main.tex"
+line = 382
+
+[[numbers.derive]]
+value = "71.9"
+expr = "machines.runs.m88e4e3364e80_v2.arms.files.accuracy_ci[0] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "81.2"
+expr = "machines.runs.m88e4e3364e80_v2.arms.files.accuracy * 100"
+file = "paper/main.tex"
+line = 382
+
+[[numbers.derive]]
+value = "90.1"
+expr = "machines.runs.m88e4e3364e80_v2.arms.files.accuracy_ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "4.4"
+expr = "machines.runs.m88644446d28c_v2.paired.mcp_vs_files.score.diff * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "8.9"
+expr = "machines.runs.m88644446d28c_v1.paired.mcp_vs_files.score.diff * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.15"
+expr = "machines.runs.m88644446d28c_v2.paired.mcp_vs_files.score.p"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.22"
+expr = "machines.runs.m88e4e3364e80_v2.paired.mcp_vs_files.score.p"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "3.1"
+expr = "machines.runs.mf30508862c36_v2.paired.mcp_vs_files.score.diff * 100"
+file = "paper/main.tex"
+line = 395
+
+[[numbers.derive]]
+value = "5.2"
+expr = "machines.runs.m88e4e3364e80_v2.paired.mcp_vs_files.score.diff * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.0"
+expr = "machines.runs.m76e5ed2a991d_v2.paired.mcp_vs_files.score.diff * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "100%"
+expr = "machines.runs.mf30508862c36_v2.arms.mcp.accuracy"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.11"
+expr = "pooled.efficiency.median_cost.mcp"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.19"
+expr = "pooled.efficiency.median_cost.files"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "1.32"
+expr = "machines.runs.m88644446d28c_v2.arms.mcp.max_cost"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "1.6"
+expr = "pooled.stratified.mcp_vs_files.ci[0] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "4.6"
+expr = "pooled.stratified.mcp_vs_files.diff * 100"
+file = "paper/main.tex"
+line = 450
+occurrence = 1
+
+[[numbers.derive]]
+value = "7.6"
+expr = "pooled.stratified.mcp_vs_files.ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.7"
+expr = "-100 * pooled.stratified.mcp_vs_skill.ci[0]"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "1.3"
+expr = "pooled.v2_only.mcp_vs_skill.diff * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "1.4"
+expr = "pooled.stratified.mcp_vs_skill.diff * 100"
+file = "paper/main.tex"
+line = 451
+occurrence = 1
+
+[[numbers.derive]]
+value = "1.7"
+expr = "-100 * pooled.v2_only.mcp_vs_skill.ci[0]"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "3.4"
+expr = "pooled.stratified.mcp_vs_skill.ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "5.0"
+expr = "pooled.v2_only.mcp_vs_skill.ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.1"
+expr = "pooled.v2_only.hybrid_vs_files.diff * 100"
+file = "paper/main.tex"
+line = 452
+
+[[numbers.derive]]
+value = "1.2"
+expr = "-100 * pooled.stratified.hybrid_vs_files.ci[0]"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "2.4"
+expr = "pooled.primary.hybrid_vs_files.diff * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "2.4"
+expr = "pooled.stratified.hybrid_vs_files.diff * 100"
+file = "paper/main.tex"
+line = 452
+occurrence = 1
+
+[[numbers.derive]]
+value = "5.5"
+expr = "pooled.v2_only.hybrid_vs_files.ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "5.7"
+expr = "-100 * pooled.primary.hybrid_vs_files.ci[0]"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "5.9"
+expr = "-100 * pooled.v2_only.hybrid_vs_files.ci[0]"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "6.0"
+expr = "pooled.stratified.hybrid_vs_files.ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "7.5"
+expr = "pooled.primary.hybrid_vs_files.ci[1] * 100"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "0.17"
+expr = "pooled.efficiency.median_cost.skill"
+file = "paper/main.tex"
+line = 482
+
+[[numbers.derive]]
+value = "35"
+expr = "(2 * pooled.totals.machines - 1) * (2 * pooled.totals.machines - 2) * (2 * pooled.totals.machines - 3) / 6"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "10%"
+expr = "pooled.primary.mcp_vs_files.question_pairs_by_machine.f30508862c36 / pooled.primary.mcp_vs_files.question_pairs"
+file = "paper/main.tex"
+
+[[numbers.derive]]
+value = "26%"
+expr = "machines.runs.m88644446d28c_v1.n_questions / pooled.primary.mcp_vs_files.question_pairs"
+file = "paper/main.tex"
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 21
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 117
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 244
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 263
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 264
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 265
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 266
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 267
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 327
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 332
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 336
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 604
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 700
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 701
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 702
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 704
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 706
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 708
+occurrence = 1
+
+[[numbers.allow]]
+value = "2026"
+reason = "a year: of the paper, the runs, the analysis and cited works"
+file = "paper/main.tex"
+line = 712
+occurrence = 1
+
+[[numbers.allow]]
+value = "95%"
+reason = "confidence level of the reported intervals, chosen by the analysis"
+file = "paper/main.tex"
+line = 42
+occurrence = 1
+
+[[numbers.allow]]
+value = "95%"
+reason = "confidence level of the reported intervals, chosen by the analysis"
+file = "paper/main.tex"
+line = 85
+occurrence = 1
+
+[[numbers.allow]]
+value = "95%"
+reason = "confidence level of the reported intervals, chosen by the analysis"
+file = "paper/main.tex"
+line = 315
+occurrence = 1
+
+[[numbers.allow]]
+value = "95%"
+reason = "confidence level of the reported intervals, chosen by the analysis"
+file = "paper/main.tex"
+line = 357
+occurrence = 1
+
+[[numbers.allow]]
+value = "95%"
+reason = "confidence level of the reported intervals, chosen by the analysis"
+file = "paper/main.tex"
+line = 386
+occurrence = 1
+
+[[numbers.allow]]
+value = "95%"
+reason = "confidence level of the reported intervals, chosen by the analysis"
+file = "paper/main.tex"
+line = 457
+occurrence = 1
+
+[[numbers.allow]]
+value = "95%"
+reason = "confidence level of the reported intervals, chosen by the analysis"
+file = "paper/main.tex"
+line = 465
+occurrence = 1
+
+[[numbers.allow]]
+value = "15"
+reason = "day of a date: start of the A1 curation window"
+file = "paper/main.tex"
+line = 244
+
+[[numbers.allow]]
+value = "28"
+reason = "day of a date: run C"
+file = "paper/main.tex"
+line = 266
+
+[[numbers.allow]]
+value = "12"
+reason = "month of a date: run D, the first commit of the analysis script"
+file = "paper/main.tex"
+line = 267
+
+[[numbers.allow]]
+value = "12"
+reason = "month of a date: run D, the first commit of the analysis script"
+file = "paper/main.tex"
+line = 336
+
+[[numbers.allow]]
+value = "20251001"
+reason = "date suffix of a model version identifier"
+file = "paper/main.tex"
+
+[[numbers.allow]]
+value = "15%"
+reason = "the judge's fixed tolerance on aggregate numbers, a rubric parameter"
+file = "paper/main.tex"
+line = 286
+occurrence = 1
+
+[[numbers.allow]]
+value = "15%"
+reason = "the judge's fixed tolerance on aggregate numbers, a rubric parameter"
+file = "paper/main.tex"
+line = 566
+occurrence = 1
+
+[[numbers.allow]]
+value = "10,000"
+reason = "number of bootstrap resamples, a parameter of the analysis"
+file = "paper/main.tex"
+
+[[numbers.allow]]
+value = "20,000"
+reason = "number of permutations of the tests, a parameter of the analysis"
+file = "paper/main.tex"
+
+[[numbers.allow]]
+value = "27"
+reason = "minute of a time: the first commit of the analysis script"
+file = "paper/main.tex"
+line = 336
+
+[[numbers.allow]]
+value = "2024"
+reason = "publication year of a cited work"
+file = "paper/main.tex"
+line = 680
+occurrence = 1
+
+[[numbers.allow]]
+value = "2024"
+reason = "publication year of a cited work"
+file = "paper/main.tex"
+line = 692
+occurrence = 1
+
+[[numbers.allow]]
+value = "2024"
+reason = "publication year of a cited work"
+file = "paper/main.tex"
+line = 696
+occurrence = 1
+
+[[numbers.allow]]
+value = "2310.08560"
+reason = "arXiv identifier of a cited work"
+cite = "packer2023memgpt"
+file = "paper/main.tex"
+
+[[numbers.allow]]
+value = "2023"
+reason = "publication year of a cited work"
+file = "paper/main.tex"
+line = 682
+occurrence = 1
+
+[[numbers.allow]]
+value = "2023"
+reason = "publication year of a cited work"
+file = "paper/main.tex"
+line = 684
+occurrence = 1
+
+[[numbers.allow]]
+value = "2023"
+reason = "publication year of a cited work"
+file = "paper/main.tex"
+line = 688
+occurrence = 1
+
+[[numbers.allow]]
+value = "2023"
+reason = "publication year of a cited work"
+file = "paper/main.tex"
+line = 690
+occurrence = 1
+
+[[numbers.allow]]
+value = "2023"
+reason = "publication year of a cited work"
+file = "paper/main.tex"
+line = 694
+occurrence = 1
+
+[[numbers.allow]]
+value = "2020"
+reason = "publication year of a cited work"
+file = "paper/main.tex"
+
+[[numbers.allow]]
+value = "16000"
+reason = "figure from the title of a cited work"
+cite = "qin2023toolllm"
+file = "paper/main.tex"
+
+[[numbers.allow]]
+value = "2307.16789"
+reason = "arXiv identifier of a cited work"
+cite = "qin2023toolllm"
+file = "paper/main.tex"
+
+[[numbers.allow]]
+value = "2402.17753"
+reason = "arXiv identifier of a cited work"
+cite = "maharana2024locomo"
+file = "paper/main.tex"
+
+[[numbers.allow]]
+value = "2025"
+reason = "publication year of a cited work"
+file = "paper/main.tex"
+line = 698
+occurrence = 1
+
+[[numbers.allow]]
+value = "2025"
+reason = "publication year of a cited work"
+file = "paper/main.tex"
+line = 710
+occurrence = 1
+
+[[numbers.allow]]
+value = "2410.10813"
+reason = "arXiv identifier of a cited work"
+cite = "wu2025longmemeval"
+file = "paper/main.tex"
+
+[[numbers.allow]]
+value = "2605.12493"
+reason = "arXiv identifier of a cited work"
+cite = "longmemeval2"
+file = "paper/main.tex"
