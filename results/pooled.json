@@ -183,6 +183,98 @@
   "runs_mcp_cheaper_than_files": 5,
   "machines_mcp_cheaper_than_files": 4
  },
+ "categories": {
+  "needle": {
+   "questions": 32,
+   "accuracy": {
+    "mcp": 0.9635,
+    "skill": 0.9323,
+    "hybrid": 0.9479,
+    "files": 0.9375
+   },
+   "mcp_vs_files": {
+    "diff": 0.026,
+    "ci": [
+     -0.0181,
+     0.1111
+    ],
+    "question_pairs": 32,
+    "machines": 4
+   }
+  },
+  "session-read": {
+   "questions": 31,
+   "accuracy": {
+    "mcp": 0.9462,
+    "skill": 0.9301,
+    "hybrid": 0.9301,
+    "files": 0.9247
+   },
+   "mcp_vs_files": {
+    "diff": 0.0215,
+    "ci": [
+     -0.0323,
+     0.0972
+    ],
+    "question_pairs": 31,
+    "machines": 4
+   }
+  },
+  "aggregate": {
+   "questions": 33,
+   "accuracy": {
+    "mcp": 0.9091,
+    "skill": 0.904,
+    "hybrid": 0.8889,
+    "files": 0.8283
+   },
+   "mcp_vs_files": {
+    "diff": 0.0808,
+    "ci": [
+     -0.1111,
+     0.2083
+    ],
+    "question_pairs": 33,
+    "machines": 4
+   }
+  },
+  "multi-session": {
+   "questions": 30,
+   "accuracy": {
+    "mcp": 0.8389,
+    "skill": 0.8056,
+    "hybrid": 0.7889,
+    "files": 0.7333
+   },
+   "mcp_vs_files": {
+    "diff": 0.1056,
+    "ci": [
+     0.0208,
+     0.1954
+    ],
+    "question_pairs": 30,
+    "machines": 4
+   }
+  },
+  "decision-recall": {
+   "questions": 30,
+   "accuracy": {
+    "mcp": 0.9111,
+    "skill": 0.9333,
+    "hybrid": 0.9056,
+    "files": 0.9278
+   },
+   "mcp_vs_files": {
+    "diff": -0.0167,
+    "ci": [
+     -0.0952,
+     0.0667
+    ],
+    "question_pairs": 30,
+    "machines": 4
+   }
+  }
+ },
  "provenance": {
   "schema": "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/provenance-v1.json",
   "command": [
@@ -218,8 +310,8 @@
     "sha256": "5afa74a4296ca111a1172845e91dff4a921a8abf1b0d6280407e5675fa1e7c52"
    }
   ],
-  "commit": "900ee2c7119bd81af2025faf7f469399a5330b8e",
-  "now": "2026-12-03T16:15:24+00:00",
+  "commit": "db2078230ebf24d692eb2fd4457b24b19a03b3a8",
+  "now": "2026-12-03T16:38:33+00:00",
   "osaudit": "0.7.0"
  }
 }
