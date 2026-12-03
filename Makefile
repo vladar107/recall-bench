@@ -1,10 +1,10 @@
 PILOT := submissions/pilot-m0.json
-V2 := $(filter-out $(PILOT),$(wildcard submissions/*.json))
+V2 := submissions/76e5ed2a991d.json submissions/88644446d28c.json submissions/88e4e3364e80.json submissions/f30508862c36.json
 SUBS := $(PILOT) $(V2)
 INPUTS := $(foreach f,$(SUBS),--input $(f))
-TEX_BUILD := paper/build
+TEX_BUILD := build
 
-.PHONY: all results pdf audit clean
+.PHONY: all results pdf audit test clean
 
 all: results pdf
 
@@ -21,13 +21,16 @@ results/pooled.json: paper/analysis.py $(SUBS)
 pdf: paper/main.pdf
 
 paper/main.pdf: paper/main.tex paper/arxiv.sty
-	@mkdir -p $(TEX_BUILD)
-	cd paper && pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex >/dev/null
-	cd paper && pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build main.tex >/dev/null
-	cp $(TEX_BUILD)/main.pdf $@
+	@mkdir -p paper/$(TEX_BUILD)
+	cd paper && pdflatex -interaction=nonstopmode -halt-on-error -output-directory=$(TEX_BUILD) main.tex
+	cd paper && pdflatex -interaction=nonstopmode -halt-on-error -output-directory=$(TEX_BUILD) main.tex
+	cp paper/$(TEX_BUILD)/main.pdf $@
 
 audit:
 	osaudit
 
+test:
+	cd paper && python3 -m unittest test_analysis
+
 clean:
-	rm -rf $(TEX_BUILD)
+	rm -rf paper/$(TEX_BUILD)
