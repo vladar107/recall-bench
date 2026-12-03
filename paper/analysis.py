@@ -70,7 +70,8 @@ def boot_ci(rng, base, stat, n=10000):
 
 def paired_perm(rng, diffs, n=20000):
     obs = mean(diffs)
-    hits = sum(abs(sum(d if rng.random() < .5 else -d for d in diffs) / len(diffs)) >= abs(obs)
+    # Permuted means equal to |obs| in exact arithmetic can differ in the last float bit.
+    hits = sum(abs(sum(d if rng.random() < .5 else -d for d in diffs) / len(diffs)) >= abs(obs) - 1e-12
                for _ in range(n))
     boots = sorted(mean([diffs[rng.randrange(len(diffs))] for _ in diffs]) for _ in range(10000))
     return {'diff': obs, 'ci': [boots[250], boots[9750]], 'p': (hits + 1) / (n + 1)}
