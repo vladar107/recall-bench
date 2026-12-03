@@ -8,11 +8,7 @@ TEX_BUILD := paper/build
 
 all: results pdf
 
-results: results/pilot.json results/machines.json results/pooled.json
-
-results/pilot.json: paper/analysis.py $(PILOT)
-	@mkdir -p results
-	osaudit run --input $(PILOT) -o $@ -- python3 paper/analysis.py pilot $(PILOT)
+results: results/machines.json results/pooled.json
 
 results/machines.json: paper/analysis.py $(SUBS)
 	@mkdir -p results
