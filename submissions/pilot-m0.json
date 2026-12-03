@@ -326,7 +326,10 @@
    "cost": 0.28410775,
    "secs": 82.789,
    "turns": 16,
-   "out_tokens": 4922
+   "out_tokens": 4922,
+   "tool_mix": {
+    "file": 15
+   }
   },
   {
    "qid": "F01",
@@ -341,7 +344,10 @@
    "cost": 0.30393610000000004,
    "secs": 70.055,
    "turns": 14,
-   "out_tokens": 3408
+   "out_tokens": 3408,
+   "tool_mix": {
+    "file": 13
+   }
   },
   {
    "qid": "F01",
@@ -356,7 +362,10 @@
    "cost": 0.19909905,
    "secs": 60.25,
    "turns": 12,
-   "out_tokens": 4018
+   "out_tokens": 4018,
+   "tool_mix": {
+    "file": 11
+   }
   },
   {
    "qid": "F01",
@@ -371,7 +380,11 @@
    "cost": 0.312762,
    "secs": 44.522,
    "turns": 10,
-   "out_tokens": 2713
+   "out_tokens": 2713,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 7
+   }
   },
   {
    "qid": "F01",
@@ -386,7 +399,11 @@
    "cost": 0.18968710000000003,
    "secs": 48.56,
    "turns": 8,
-   "out_tokens": 1643
+   "out_tokens": 1643,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 5
+   }
   },
   {
    "qid": "F01",
@@ -401,7 +418,12 @@
    "cost": 0.19862249999999998,
    "secs": 47.871,
    "turns": 11,
-   "out_tokens": 2317
+   "out_tokens": 2317,
+   "tool_mix": {
+    "other": 2,
+    "file": 6,
+    "mcp": 2
+   }
   },
   {
    "qid": "F01",
@@ -416,7 +438,11 @@
    "cost": 0.31343560000000004,
    "secs": 48.61,
    "turns": 13,
-   "out_tokens": 2650
+   "out_tokens": 2650,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 10
+   }
   },
   {
    "qid": "F01",
@@ -431,7 +457,11 @@
    "cost": 0.2047621,
    "secs": 57.97,
    "turns": 9,
-   "out_tokens": 2618
+   "out_tokens": 2618,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 6
+   }
   },
   {
    "qid": "F01",
@@ -446,7 +476,11 @@
    "cost": 0.15898469999999998,
    "secs": 32.348,
    "turns": 8,
-   "out_tokens": 1821
+   "out_tokens": 1821,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 4
+   }
   },
   {
    "qid": "F01",
@@ -461,7 +495,13 @@
    "cost": 0.41452420000000006,
    "secs": 58.608,
    "turns": 14,
-   "out_tokens": 3154
+   "out_tokens": 3154,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 8,
+    "persisted": 2,
+    "file": 1
+   }
   },
   {
    "qid": "F01",
@@ -476,7 +516,11 @@
    "cost": 0.36401740000000005,
    "secs": 38.595,
    "turns": 10,
-   "out_tokens": 1640
+   "out_tokens": 1640,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 7
+   }
   },
   {
    "qid": "F01",
@@ -491,7 +535,11 @@
    "cost": 0.21418635,
    "secs": 31.827,
    "turns": 7,
-   "out_tokens": 1125
+   "out_tokens": 1125,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "F03",
@@ -506,7 +554,10 @@
    "cost": 0.3014617,
    "secs": 89.392,
    "turns": 16,
-   "out_tokens": 3766
+   "out_tokens": 3766,
+   "tool_mix": {
+    "file": 15
+   }
   },
   {
    "qid": "F03",
@@ -521,7 +572,10 @@
    "cost": 0.086153,
    "secs": 26.215,
    "turns": 6,
-   "out_tokens": 872
+   "out_tokens": 872,
+   "tool_mix": {
+    "file": 5
+   }
   },
   {
    "qid": "F03",
@@ -536,7 +590,10 @@
    "cost": 0.34061115,
    "secs": 181.631,
    "turns": 12,
-   "out_tokens": 3352
+   "out_tokens": 3352,
+   "tool_mix": {
+    "file": 11
+   }
   },
   {
    "qid": "F03",
@@ -551,7 +608,11 @@
    "cost": 0.11601985,
    "secs": 20.337,
    "turns": 7,
-   "out_tokens": 917
+   "out_tokens": 917,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 3
+   }
   },
   {
    "qid": "F03",
@@ -566,7 +627,11 @@
    "cost": 0.12443685,
    "secs": 25.141,
    "turns": 6,
-   "out_tokens": 987
+   "out_tokens": 987,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F03",
@@ -581,7 +646,12 @@
    "cost": 0.10838144999999999,
    "secs": 18.637,
    "turns": 6,
-   "out_tokens": 940
+   "out_tokens": 940,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2,
+    "file": 1
+   }
   },
   {
    "qid": "F03",
@@ -596,7 +666,11 @@
    "cost": 0.0954434,
    "secs": 21.33,
    "turns": 5,
-   "out_tokens": 864
+   "out_tokens": 864,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 3
+   }
   },
   {
    "qid": "F03",
@@ -611,7 +685,11 @@
    "cost": 0.11693775,
    "secs": 24.698,
    "turns": 7,
-   "out_tokens": 962
+   "out_tokens": 962,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 3
+   }
   },
   {
    "qid": "F03",
@@ -626,7 +704,11 @@
    "cost": 0.08788829999999999,
    "secs": 19.417,
    "turns": 5,
-   "out_tokens": 785
+   "out_tokens": 785,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 3
+   }
   },
   {
    "qid": "F03",
@@ -641,7 +723,11 @@
    "cost": 0.15840864999999998,
    "secs": 26.483,
    "turns": 6,
-   "out_tokens": 1133
+   "out_tokens": 1133,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "F03",
@@ -656,7 +742,11 @@
    "cost": 0.1134795,
    "secs": 17.051,
    "turns": 6,
-   "out_tokens": 710
+   "out_tokens": 710,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "F03",
@@ -671,7 +761,11 @@
    "cost": 0.12748910000000002,
    "secs": 20.565,
    "turns": 6,
-   "out_tokens": 1041
+   "out_tokens": 1041,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "F04",
@@ -686,7 +780,10 @@
    "cost": 0.20872135,
    "secs": 61.728,
    "turns": 11,
-   "out_tokens": 3109
+   "out_tokens": 3109,
+   "tool_mix": {
+    "file": 10
+   }
   },
   {
    "qid": "F04",
@@ -701,7 +798,10 @@
    "cost": 0.38867905,
    "secs": 118.102,
    "turns": 16,
-   "out_tokens": 6123
+   "out_tokens": 6123,
+   "tool_mix": {
+    "file": 15
+   }
   },
   {
    "qid": "F04",
@@ -716,7 +816,11 @@
    "cost": 0.32430095000000003,
    "secs": 78.508,
    "turns": 13,
-   "out_tokens": 4073
+   "out_tokens": 4073,
+   "tool_mix": {
+    "file": 11,
+    "persisted": 1
+   }
   },
   {
    "qid": "F04",
@@ -731,7 +835,12 @@
    "cost": 0.20858565,
    "secs": 46.983,
    "turns": 7,
-   "out_tokens": 1346
+   "out_tokens": 1346,
+   "tool_mix": {
+    "other": 2,
+    "file": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F04",
@@ -746,7 +855,11 @@
    "cost": 0.15780935000000001,
    "secs": 34.302,
    "turns": 7,
-   "out_tokens": 2002
+   "out_tokens": 2002,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "F04",
@@ -761,7 +874,11 @@
    "cost": 0.1455578,
    "secs": 22.707,
    "turns": 8,
-   "out_tokens": 1206
+   "out_tokens": 1206,
+   "tool_mix": {
+    "other": 5,
+    "mcp": 2
+   }
   },
   {
    "qid": "F04",
@@ -776,7 +893,11 @@
    "cost": 0.1153971,
    "secs": 23.563,
    "turns": 5,
-   "out_tokens": 1371
+   "out_tokens": 1371,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F04",
@@ -791,7 +912,11 @@
    "cost": 0.13409315,
    "secs": 35.85,
    "turns": 6,
-   "out_tokens": 2211
+   "out_tokens": 2211,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F04",
@@ -806,7 +931,11 @@
    "cost": 0.1184375,
    "secs": 27.41,
    "turns": 5,
-   "out_tokens": 1814
+   "out_tokens": 1814,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 3
+   }
   },
   {
    "qid": "F04",
@@ -821,7 +950,12 @@
    "cost": 0.6405216,
    "secs": 81.696,
    "turns": 23,
-   "out_tokens": 4610
+   "out_tokens": 4610,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 18,
+    "persisted": 2
+   }
   },
   {
    "qid": "F04",
@@ -836,7 +970,11 @@
    "cost": 0.45236289999999996,
    "secs": 61.916,
    "turns": 14,
-   "out_tokens": 3123
+   "out_tokens": 3123,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 11
+   }
   },
   {
    "qid": "F04",
@@ -851,7 +989,11 @@
    "cost": 0.21751545,
    "secs": 41.898,
    "turns": 11,
-   "out_tokens": 2107
+   "out_tokens": 2107,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 8
+   }
   },
   {
    "qid": "F05",
@@ -866,7 +1008,10 @@
    "cost": 0.36818969999999995,
    "secs": 122.717,
    "turns": 22,
-   "out_tokens": 5352
+   "out_tokens": 5352,
+   "tool_mix": {
+    "file": 21
+   }
   },
   {
    "qid": "F05",
@@ -881,7 +1026,10 @@
    "cost": 0.24184925000000002,
    "secs": 69.453,
    "turns": 11,
-   "out_tokens": 4102
+   "out_tokens": 4102,
+   "tool_mix": {
+    "file": 10
+   }
   },
   {
    "qid": "F05",
@@ -896,7 +1044,10 @@
    "cost": 0.21027675,
    "secs": 78.149,
    "turns": 9,
-   "out_tokens": 3630
+   "out_tokens": 3630,
+   "tool_mix": {
+    "file": 8
+   }
   },
   {
    "qid": "F05",
@@ -911,7 +1062,11 @@
    "cost": 0.1302963,
    "secs": 20.484,
    "turns": 6,
-   "out_tokens": 1160
+   "out_tokens": 1160,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F05",
@@ -926,7 +1081,12 @@
    "cost": 0.2880102,
    "secs": 48.673,
    "turns": 10,
-   "out_tokens": 2271
+   "out_tokens": 2271,
+   "tool_mix": {
+    "other": 3,
+    "file": 3,
+    "mcp": 3
+   }
   },
   {
    "qid": "F05",
@@ -941,7 +1101,11 @@
    "cost": 0.19539820000000002,
    "secs": 23.257,
    "turns": 6,
-   "out_tokens": 1287
+   "out_tokens": 1287,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F05",
@@ -956,7 +1120,11 @@
    "cost": 0.13642295,
    "secs": 20.303,
    "turns": 5,
-   "out_tokens": 1166
+   "out_tokens": 1166,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 3
+   }
   },
   {
    "qid": "F05",
@@ -971,7 +1139,11 @@
    "cost": 0.11783925,
    "secs": 26.47,
    "turns": 6,
-   "out_tokens": 1272
+   "out_tokens": 1272,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F05",
@@ -986,7 +1158,11 @@
    "cost": 0.13549529999999999,
    "secs": 23.02,
    "turns": 6,
-   "out_tokens": 1342
+   "out_tokens": 1342,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F05",
@@ -1001,7 +1177,11 @@
    "cost": 0.19124105,
    "secs": 21.225,
    "turns": 6,
-   "out_tokens": 1256
+   "out_tokens": 1256,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "F05",
@@ -1016,7 +1196,11 @@
    "cost": 0.24073145,
    "secs": 48.082,
    "turns": 11,
-   "out_tokens": 2163
+   "out_tokens": 2163,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 8
+   }
   },
   {
    "qid": "F05",
@@ -1031,7 +1215,11 @@
    "cost": 0.16853764999999998,
    "secs": 20.355,
    "turns": 6,
-   "out_tokens": 1148
+   "out_tokens": 1148,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "F08",
@@ -1046,7 +1234,10 @@
    "cost": 0.21761789999999998,
    "secs": 60.761,
    "turns": 13,
-   "out_tokens": 3286
+   "out_tokens": 3286,
+   "tool_mix": {
+    "file": 12
+   }
   },
   {
    "qid": "F08",
@@ -1061,7 +1252,10 @@
    "cost": 0.20749624999999997,
    "secs": 63.823,
    "turns": 12,
-   "out_tokens": 2301
+   "out_tokens": 2301,
+   "tool_mix": {
+    "file": 11
+   }
   },
   {
    "qid": "F08",
@@ -1076,7 +1270,10 @@
    "cost": 0.21954375,
    "secs": 55.758,
    "turns": 10,
-   "out_tokens": 2329
+   "out_tokens": 2329,
+   "tool_mix": {
+    "file": 9
+   }
   },
   {
    "qid": "F08",
@@ -1091,7 +1288,11 @@
    "cost": 0.08880945,
    "secs": 22.225,
    "turns": 5,
-   "out_tokens": 1085
+   "out_tokens": 1085,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F08",
@@ -1106,7 +1307,11 @@
    "cost": 0.11022389999999999,
    "secs": 27.619,
    "turns": 6,
-   "out_tokens": 907
+   "out_tokens": 907,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F08",
@@ -1121,7 +1326,11 @@
    "cost": 0.19152255,
    "secs": 28.564,
    "turns": 9,
-   "out_tokens": 1350
+   "out_tokens": 1350,
+   "tool_mix": {
+    "other": 4,
+    "mcp": 4
+   }
   },
   {
    "qid": "F08",
@@ -1136,7 +1345,11 @@
    "cost": 0.1191004,
    "secs": 27.544,
    "turns": 5,
-   "out_tokens": 831
+   "out_tokens": 831,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 3
+   }
   },
   {
    "qid": "F08",
@@ -1151,7 +1364,11 @@
    "cost": 0.09856625000000002,
    "secs": 17.804,
    "turns": 6,
-   "out_tokens": 996
+   "out_tokens": 996,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F08",
@@ -1166,7 +1383,11 @@
    "cost": 0.09955695,
    "secs": 19.393,
    "turns": 6,
-   "out_tokens": 959
+   "out_tokens": 959,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F08",
@@ -1181,7 +1402,11 @@
    "cost": 0.167046,
    "secs": 22.237,
    "turns": 7,
-   "out_tokens": 787
+   "out_tokens": 787,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "F08",
@@ -1196,7 +1421,11 @@
    "cost": 0.0974681,
    "secs": 17.879,
    "turns": 5,
-   "out_tokens": 637
+   "out_tokens": 637,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 2
+   }
   },
   {
    "qid": "F08",
@@ -1211,7 +1440,11 @@
    "cost": 0.1171951,
    "secs": 26.212,
    "turns": 7,
-   "out_tokens": 937
+   "out_tokens": 937,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "F09",
@@ -1226,7 +1459,10 @@
    "cost": 0.23140594999999997,
    "secs": 95.948,
    "turns": 13,
-   "out_tokens": 3261
+   "out_tokens": 3261,
+   "tool_mix": {
+    "file": 12
+   }
   },
   {
    "qid": "F09",
@@ -1241,7 +1477,10 @@
    "cost": 0.74120525,
    "secs": 203.031,
    "turns": 21,
-   "out_tokens": 11449
+   "out_tokens": 11449,
+   "tool_mix": {
+    "file": 20
+   }
   },
   {
    "qid": "F09",
@@ -1256,7 +1495,10 @@
    "cost": 0.30351154999999996,
    "secs": 83.525,
    "turns": 13,
-   "out_tokens": 5666
+   "out_tokens": 5666,
+   "tool_mix": {
+    "file": 12
+   }
   },
   {
    "qid": "F09",
@@ -1271,7 +1513,12 @@
    "cost": 0.34729879999999996,
    "secs": 73.508,
    "turns": 11,
-   "out_tokens": 2681
+   "out_tokens": 2681,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 5,
+    "file": 3
+   }
   },
   {
    "qid": "F09",
@@ -1286,7 +1533,11 @@
    "cost": 0.1631519,
    "secs": 41.845,
    "turns": 7,
-   "out_tokens": 1667
+   "out_tokens": 1667,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "F09",
@@ -1301,7 +1552,12 @@
    "cost": 0.19525570000000003,
    "secs": 36.613,
    "turns": 10,
-   "out_tokens": 2321
+   "out_tokens": 2321,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 6,
+    "file": 1
+   }
   },
   {
    "qid": "F09",
@@ -1316,7 +1572,11 @@
    "cost": 0.14609945000000002,
    "secs": 49.611,
    "turns": 9,
-   "out_tokens": 1790
+   "out_tokens": 1790,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 6
+   }
   },
   {
    "qid": "F09",
@@ -1331,7 +1591,11 @@
    "cost": 0.1473629,
    "secs": 34.44,
    "turns": 7,
-   "out_tokens": 1610
+   "out_tokens": 1610,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 5
+   }
   },
   {
    "qid": "F09",
@@ -1346,7 +1610,11 @@
    "cost": 0.2217568,
    "secs": 38.33,
    "turns": 9,
-   "out_tokens": 1914
+   "out_tokens": 1914,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 6
+   }
   },
   {
    "qid": "F09",
@@ -1361,7 +1629,11 @@
    "cost": 0.24393769999999998,
    "secs": 48.477,
    "turns": 12,
-   "out_tokens": 1886
+   "out_tokens": 1886,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 9
+   }
   },
   {
    "qid": "F09",
@@ -1376,7 +1648,11 @@
    "cost": 0.19406300000000004,
    "secs": 47.652,
    "turns": 12,
-   "out_tokens": 2163
+   "out_tokens": 2163,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 9
+   }
   },
   {
    "qid": "F09",
@@ -1391,7 +1667,11 @@
    "cost": 0.1812395,
    "secs": 21.802,
    "turns": 7,
-   "out_tokens": 1203
+   "out_tokens": 1203,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "F10",
@@ -1406,7 +1686,10 @@
    "cost": 0.15047809999999998,
    "secs": 61.593,
    "turns": 7,
-   "out_tokens": 3045
+   "out_tokens": 3045,
+   "tool_mix": {
+    "file": 6
+   }
   },
   {
    "qid": "F10",
@@ -1421,7 +1704,10 @@
    "cost": 0.3870995,
    "secs": 122.045,
    "turns": 14,
-   "out_tokens": 6214
+   "out_tokens": 6214,
+   "tool_mix": {
+    "file": 13
+   }
   },
   {
    "qid": "F10",
@@ -1436,7 +1722,10 @@
    "cost": 0.38293305,
    "secs": 78.385,
    "turns": 10,
-   "out_tokens": 4418
+   "out_tokens": 4418,
+   "tool_mix": {
+    "file": 9
+   }
   },
   {
    "qid": "F10",
@@ -1451,7 +1740,11 @@
    "cost": 0.1016944,
    "secs": 34.537,
    "turns": 5,
-   "out_tokens": 1405
+   "out_tokens": 1405,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F10",
@@ -1466,7 +1759,11 @@
    "cost": 0.11757805000000002,
    "secs": 27.131,
    "turns": 6,
-   "out_tokens": 1004
+   "out_tokens": 1004,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F10",
@@ -1481,7 +1778,11 @@
    "cost": 0.09397335,
    "secs": 17.981,
    "turns": 5,
-   "out_tokens": 925
+   "out_tokens": 925,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F10",
@@ -1496,7 +1797,11 @@
    "cost": 0.10869885000000001,
    "secs": 25.724,
    "turns": 5,
-   "out_tokens": 855
+   "out_tokens": 855,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 3
+   }
   },
   {
    "qid": "F10",
@@ -1511,7 +1816,11 @@
    "cost": 0.11842114999999999,
    "secs": 29.779,
    "turns": 5,
-   "out_tokens": 1111
+   "out_tokens": 1111,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 3
+   }
   },
   {
    "qid": "F10",
@@ -1526,7 +1835,11 @@
    "cost": 0.11482115000000001,
    "secs": 25.349,
    "turns": 6,
-   "out_tokens": 1049
+   "out_tokens": 1049,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F10",
@@ -1541,7 +1854,11 @@
    "cost": 0.10587595,
    "secs": 19.782,
    "turns": 6,
-   "out_tokens": 931
+   "out_tokens": 931,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "F10",
@@ -1556,7 +1873,11 @@
    "cost": 0.11666014999999999,
    "secs": 23.533,
    "turns": 6,
-   "out_tokens": 1111
+   "out_tokens": 1111,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "F10",
@@ -1571,7 +1892,11 @@
    "cost": 0.14716055,
    "secs": 18.717,
    "turns": 6,
-   "out_tokens": 975
+   "out_tokens": 975,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "F11",
@@ -1586,7 +1911,10 @@
    "cost": 0.1151586,
    "secs": 53.082,
    "turns": 8,
-   "out_tokens": 2787
+   "out_tokens": 2787,
+   "tool_mix": {
+    "file": 7
+   }
   },
   {
    "qid": "F11",
@@ -1601,7 +1929,10 @@
    "cost": 0.21531435000000002,
    "secs": 111.19,
    "turns": 12,
-   "out_tokens": 5303
+   "out_tokens": 5303,
+   "tool_mix": {
+    "file": 11
+   }
   },
   {
    "qid": "F11",
@@ -1616,7 +1947,10 @@
    "cost": 0.13707115,
    "secs": 43.927,
    "turns": 8,
-   "out_tokens": 3215
+   "out_tokens": 3215,
+   "tool_mix": {
+    "file": 7
+   }
   },
   {
    "qid": "F11",
@@ -1631,7 +1965,11 @@
    "cost": 0.1248276,
    "secs": 39.427,
    "turns": 6,
-   "out_tokens": 1748
+   "out_tokens": 1748,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F11",
@@ -1646,7 +1984,11 @@
    "cost": 0.1148252,
    "secs": 40.767,
    "turns": 6,
-   "out_tokens": 1792
+   "out_tokens": 1792,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F11",
@@ -1661,7 +2003,11 @@
    "cost": 0.11121545,
    "secs": 31.623,
    "turns": 6,
-   "out_tokens": 1990
+   "out_tokens": 1990,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F11",
@@ -1676,7 +2022,11 @@
    "cost": 0.09654839999999999,
    "secs": 29.064,
    "turns": 6,
-   "out_tokens": 1935
+   "out_tokens": 1935,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "F11",
@@ -1691,7 +2041,11 @@
    "cost": 0.12475205,
    "secs": 27.527,
    "turns": 6,
-   "out_tokens": 1816
+   "out_tokens": 1816,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "F11",
@@ -1706,7 +2060,11 @@
    "cost": 0.1122909,
    "secs": 26.365,
    "turns": 6,
-   "out_tokens": 1826
+   "out_tokens": 1826,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "F11",
@@ -1721,7 +2079,11 @@
    "cost": 0.1693566,
    "secs": 43.848,
    "turns": 8,
-   "out_tokens": 2135
+   "out_tokens": 2135,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 5
+   }
   },
   {
    "qid": "F11",
@@ -1736,7 +2098,11 @@
    "cost": 0.14923684999999998,
    "secs": 37.445,
    "turns": 6,
-   "out_tokens": 2774
+   "out_tokens": 2774,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "F11",
@@ -1751,7 +2117,11 @@
    "cost": 0.18199515,
    "secs": 35.674,
    "turns": 6,
-   "out_tokens": 2858
+   "out_tokens": 2858,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "F12",
@@ -1766,7 +2136,10 @@
    "cost": 0.17160789999999998,
    "secs": 74.703,
    "turns": 9,
-   "out_tokens": 3686
+   "out_tokens": 3686,
+   "tool_mix": {
+    "file": 8
+   }
   },
   {
    "qid": "F12",
@@ -1781,7 +2154,10 @@
    "cost": 0.18964635000000002,
    "secs": 84.711,
    "turns": 11,
-   "out_tokens": 3871
+   "out_tokens": 3871,
+   "tool_mix": {
+    "file": 10
+   }
   },
   {
    "qid": "F12",
@@ -1796,7 +2172,10 @@
    "cost": 0.14470705,
    "secs": 40.85,
    "turns": 9,
-   "out_tokens": 2528
+   "out_tokens": 2528,
+   "tool_mix": {
+    "file": 8
+   }
   },
   {
    "qid": "F12",
@@ -1811,7 +2190,12 @@
    "cost": 0.18632405000000002,
    "secs": 45.626,
    "turns": 8,
-   "out_tokens": 2318
+   "out_tokens": 2318,
+   "tool_mix": {
+    "other": 3,
+    "file": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F12",
@@ -1826,7 +2210,12 @@
    "cost": 0.13658575,
    "secs": 39.097,
    "turns": 9,
-   "out_tokens": 1824
+   "out_tokens": 1824,
+   "tool_mix": {
+    "other": 3,
+    "file": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "F12",
@@ -1841,7 +2230,12 @@
    "cost": 0.31542654999999997,
    "secs": 59.151,
    "turns": 10,
-   "out_tokens": 3669
+   "out_tokens": 3669,
+   "tool_mix": {
+    "other": 3,
+    "file": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "F12",
@@ -1856,7 +2250,11 @@
    "cost": 0.09944964999999999,
    "secs": 36.267,
    "turns": 6,
-   "out_tokens": 1461
+   "out_tokens": 1461,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "F12",
@@ -1871,7 +2269,11 @@
    "cost": 0.10894614999999999,
    "secs": 30.67,
    "turns": 6,
-   "out_tokens": 1897
+   "out_tokens": 1897,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "F12",
@@ -1886,7 +2288,11 @@
    "cost": 0.1028611,
    "secs": 28.868,
    "turns": 6,
-   "out_tokens": 1543
+   "out_tokens": 1543,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "F12",
@@ -1901,7 +2307,12 @@
    "cost": 0.18843305,
    "secs": 44.592,
    "turns": 8,
-   "out_tokens": 2315
+   "out_tokens": 2315,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4,
+    "other": 1
+   }
   },
   {
    "qid": "F12",
@@ -1916,7 +2327,11 @@
    "cost": 0.18420179999999997,
    "secs": 56.299,
    "turns": 8,
-   "out_tokens": 3786
+   "out_tokens": 3786,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 5
+   }
   },
   {
    "qid": "F12",
@@ -1931,7 +2346,11 @@
    "cost": 0.17583565,
    "secs": 42.06,
    "turns": 7,
-   "out_tokens": 2322
+   "out_tokens": 2322,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "F13",
@@ -1946,7 +2365,10 @@
    "cost": 0.1096238,
    "secs": 55.419,
    "turns": 7,
-   "out_tokens": 2831
+   "out_tokens": 2831,
+   "tool_mix": {
+    "file": 6
+   }
   },
   {
    "qid": "F13",
@@ -1961,7 +2383,10 @@
    "cost": 0.14552120000000002,
    "secs": 61.796,
    "turns": 9,
-   "out_tokens": 3286
+   "out_tokens": 3286,
+   "tool_mix": {
+    "file": 8
+   }
   },
   {
    "qid": "F13",
@@ -1976,7 +2401,10 @@
    "cost": 0.12282694999999999,
    "secs": 40.61,
    "turns": 8,
-   "out_tokens": 2473
+   "out_tokens": 2473,
+   "tool_mix": {
+    "file": 7
+   }
   },
   {
    "qid": "F13",
@@ -1991,7 +2419,11 @@
    "cost": 0.14228375000000001,
    "secs": 36.48,
    "turns": 7,
-   "out_tokens": 1284
+   "out_tokens": 1284,
+   "tool_mix": {
+    "other": 4,
+    "mcp": 2
+   }
   },
   {
    "qid": "F13",
@@ -2006,7 +2438,12 @@
    "cost": 0.2861345,
    "secs": 128.756,
    "turns": 15,
-   "out_tokens": 7030
+   "out_tokens": 7030,
+   "tool_mix": {
+    "other": 2,
+    "file": 8,
+    "mcp": 4
+   }
   },
   {
    "qid": "F13",
@@ -2021,7 +2458,11 @@
    "cost": 0.07276235,
    "secs": 17.203,
    "turns": 5,
-   "out_tokens": 706
+   "out_tokens": 706,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F13",
@@ -2036,7 +2477,11 @@
    "cost": 0.0785463,
    "secs": 16.05,
    "turns": 5,
-   "out_tokens": 683
+   "out_tokens": 683,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F13",
@@ -2051,7 +2496,11 @@
    "cost": 0.06568085,
    "secs": 18.312,
    "turns": 5,
-   "out_tokens": 945
+   "out_tokens": 945,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F13",
@@ -2066,7 +2515,11 @@
    "cost": 0.06698255,
    "secs": 15.389,
    "turns": 6,
-   "out_tokens": 864
+   "out_tokens": 864,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "F13",
@@ -2081,7 +2534,11 @@
    "cost": 0.10611485000000001,
    "secs": 19.214,
    "turns": 6,
-   "out_tokens": 905
+   "out_tokens": 905,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "F13",
@@ -2096,7 +2553,11 @@
    "cost": 0.1131578,
    "secs": 15.38,
    "turns": 5,
-   "out_tokens": 790
+   "out_tokens": 790,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 2
+   }
   },
   {
    "qid": "F13",
@@ -2111,7 +2572,11 @@
    "cost": 0.13424765,
    "secs": 24.512,
    "turns": 6,
-   "out_tokens": 1149
+   "out_tokens": 1149,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "F14",
@@ -2126,7 +2591,10 @@
    "cost": 0.11123484999999998,
    "secs": 45.207,
    "turns": 7,
-   "out_tokens": 2794
+   "out_tokens": 2794,
+   "tool_mix": {
+    "file": 6
+   }
   },
   {
    "qid": "F14",
@@ -2141,7 +2609,10 @@
    "cost": 0.1643212,
    "secs": 57.749,
    "turns": 11,
-   "out_tokens": 3431
+   "out_tokens": 3431,
+   "tool_mix": {
+    "file": 10
+   }
   },
   {
    "qid": "F14",
@@ -2156,7 +2627,10 @@
    "cost": 0.22906445,
    "secs": 71.298,
    "turns": 12,
-   "out_tokens": 4800
+   "out_tokens": 4800,
+   "tool_mix": {
+    "file": 11
+   }
   },
   {
    "qid": "F14",
@@ -2171,7 +2645,12 @@
    "cost": 0.13105075,
    "secs": 55.627,
    "turns": 7,
-   "out_tokens": 2501
+   "out_tokens": 2501,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3,
+    "file": 1
+   }
   },
   {
    "qid": "F14",
@@ -2186,7 +2665,12 @@
    "cost": 0.18107410000000002,
    "secs": 68.141,
    "turns": 12,
-   "out_tokens": 3100
+   "out_tokens": 3100,
+   "tool_mix": {
+    "file": 6,
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F14",
@@ -2201,7 +2685,11 @@
    "cost": 0.14936785000000002,
    "secs": 52.966,
    "turns": 8,
-   "out_tokens": 3828
+   "out_tokens": 3828,
+   "tool_mix": {
+    "other": 1,
+    "file": 6
+   }
   },
   {
    "qid": "F14",
@@ -2216,7 +2704,11 @@
    "cost": 0.08865685,
    "secs": 32.445,
    "turns": 6,
-   "out_tokens": 1614
+   "out_tokens": 1614,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F14",
@@ -2231,7 +2723,11 @@
    "cost": 0.1074581,
    "secs": 44.662,
    "turns": 6,
-   "out_tokens": 1772
+   "out_tokens": 1772,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "F14",
@@ -2246,7 +2742,11 @@
    "cost": 0.0923398,
    "secs": 21.334,
    "turns": 5,
-   "out_tokens": 1507
+   "out_tokens": 1507,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F14",
@@ -2261,7 +2761,11 @@
    "cost": 0.1320334,
    "secs": 28.919,
    "turns": 5,
-   "out_tokens": 1835
+   "out_tokens": 1835,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 2
+   }
   },
   {
    "qid": "F14",
@@ -2276,7 +2780,11 @@
    "cost": 0.08456035,
    "secs": 25.264,
    "turns": 5,
-   "out_tokens": 1894
+   "out_tokens": 1894,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 2
+   }
   },
   {
    "qid": "F14",
@@ -2291,7 +2799,11 @@
    "cost": 0.1266168,
    "secs": 23.865,
    "turns": 5,
-   "out_tokens": 1482
+   "out_tokens": 1482,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 2
+   }
   },
   {
    "qid": "F15",
@@ -2306,7 +2818,10 @@
    "cost": 0.0744927,
    "secs": 45.122,
    "turns": 7,
-   "out_tokens": 1311
+   "out_tokens": 1311,
+   "tool_mix": {
+    "file": 6
+   }
   },
   {
    "qid": "F15",
@@ -2321,7 +2836,10 @@
    "cost": 0.0827676,
    "secs": 38.779,
    "turns": 7,
-   "out_tokens": 1608
+   "out_tokens": 1608,
+   "tool_mix": {
+    "file": 6
+   }
   },
   {
    "qid": "F15",
@@ -2336,7 +2854,10 @@
    "cost": 0.07945930000000001,
    "secs": 23.899,
    "turns": 7,
-   "out_tokens": 1418
+   "out_tokens": 1418,
+   "tool_mix": {
+    "file": 6
+   }
   },
   {
    "qid": "F15",
@@ -2351,7 +2872,11 @@
    "cost": 0.06353175,
    "secs": 21.537,
    "turns": 5,
-   "out_tokens": 633
+   "out_tokens": 633,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F15",
@@ -2366,7 +2891,11 @@
    "cost": 0.08019325,
    "secs": 24.477,
    "turns": 8,
-   "out_tokens": 1536
+   "out_tokens": 1536,
+   "tool_mix": {
+    "other": 2,
+    "file": 5
+   }
   },
   {
    "qid": "F15",
@@ -2381,7 +2910,11 @@
    "cost": 0.11764785,
    "secs": 33.785,
    "turns": 9,
-   "out_tokens": 2033
+   "out_tokens": 2033,
+   "tool_mix": {
+    "other": 2,
+    "file": 6
+   }
   },
   {
    "qid": "F15",
@@ -2396,7 +2929,11 @@
    "cost": 0.06334904999999999,
    "secs": 20.112,
    "turns": 6,
-   "out_tokens": 753
+   "out_tokens": 753,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "F15",
@@ -2411,7 +2948,11 @@
    "cost": 0.0605901,
    "secs": 12.264,
    "turns": 5,
-   "out_tokens": 700
+   "out_tokens": 700,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F15",
@@ -2426,7 +2967,11 @@
    "cost": 0.06388165,
    "secs": 12.278,
    "turns": 5,
-   "out_tokens": 584
+   "out_tokens": 584,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F15",
@@ -2441,7 +2986,11 @@
    "cost": 0.10908195,
    "secs": 14.853,
    "turns": 5,
-   "out_tokens": 672
+   "out_tokens": 672,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 2
+   }
   },
   {
    "qid": "F15",
@@ -2456,7 +3005,11 @@
    "cost": 0.109278,
    "secs": 19.381,
    "turns": 5,
-   "out_tokens": 689
+   "out_tokens": 689,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 2
+   }
   },
   {
    "qid": "F15",
@@ -2471,7 +3024,11 @@
    "cost": 0.10945674999999999,
    "secs": 14.082,
    "turns": 5,
-   "out_tokens": 702
+   "out_tokens": 702,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 2
+   }
   },
   {
    "qid": "F16",
@@ -2486,7 +3043,10 @@
    "cost": 1.11401275,
    "secs": 324.608,
    "turns": 28,
-   "out_tokens": 16442
+   "out_tokens": 16442,
+   "tool_mix": {
+    "file": 27
+   }
   },
   {
    "qid": "F16",
@@ -2501,7 +3061,10 @@
    "cost": 1.5705564999999997,
    "secs": 550.535,
    "turns": 40,
-   "out_tokens": 22058
+   "out_tokens": 22058,
+   "tool_mix": {
+    "file": 39
+   }
   },
   {
    "qid": "F16",
@@ -2516,7 +3079,10 @@
    "cost": 1.2871146999999998,
    "secs": 433.991,
    "turns": 36,
-   "out_tokens": 25754
+   "out_tokens": 25754,
+   "tool_mix": {
+    "file": 35
+   }
   },
   {
    "qid": "F16",
@@ -2531,7 +3097,11 @@
    "cost": 0.45748330000000004,
    "secs": 142.604,
    "turns": 11,
-   "out_tokens": 11380
+   "out_tokens": 11380,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 8
+   }
   },
   {
    "qid": "F16",
@@ -2546,7 +3116,11 @@
    "cost": 0.2321963,
    "secs": 39.372,
    "turns": 8,
-   "out_tokens": 1838
+   "out_tokens": 1838,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 5
+   }
   },
   {
    "qid": "F16",
@@ -2561,7 +3135,11 @@
    "cost": 0.21361029999999998,
    "secs": 35.735,
    "turns": 7,
-   "out_tokens": 2223
+   "out_tokens": 2223,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "F16",
@@ -2576,7 +3154,11 @@
    "cost": 0.161373,
    "secs": 31.465,
    "turns": 7,
-   "out_tokens": 1317
+   "out_tokens": 1317,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "F16",
@@ -2591,7 +3173,11 @@
    "cost": 0.13637275,
    "secs": 41.539,
    "turns": 6,
-   "out_tokens": 1354
+   "out_tokens": 1354,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F16",
@@ -2606,7 +3192,11 @@
    "cost": 0.14774515,
    "secs": 27.607,
    "turns": 6,
-   "out_tokens": 1419
+   "out_tokens": 1419,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "F16",
@@ -2621,7 +3211,12 @@
    "cost": 0.3811321,
    "secs": 85.501,
    "turns": 10,
-   "out_tokens": 6117
+   "out_tokens": 6117,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 6,
+    "persisted": 1
+   }
   },
   {
    "qid": "F16",
@@ -2636,7 +3231,11 @@
    "cost": 0.266297,
    "secs": 41.645,
    "turns": 10,
-   "out_tokens": 1966
+   "out_tokens": 1966,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 7
+   }
   },
   {
    "qid": "F16",
@@ -2651,7 +3250,11 @@
    "cost": 0.32448429999999995,
    "secs": 58.707,
    "turns": 9,
-   "out_tokens": 4612
+   "out_tokens": 4612,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 6
+   }
   },
   {
    "qid": "F17",
@@ -2666,7 +3269,10 @@
    "cost": 0.56888945,
    "secs": 152.806,
    "turns": 20,
-   "out_tokens": 9012
+   "out_tokens": 9012,
+   "tool_mix": {
+    "file": 19
+   }
   },
   {
    "qid": "F17",
@@ -2681,7 +3287,10 @@
    "cost": 0.67296695,
    "secs": 257.821,
    "turns": 26,
-   "out_tokens": 12457
+   "out_tokens": 12457,
+   "tool_mix": {
+    "file": 25
+   }
   },
   {
    "qid": "F17",
@@ -2696,7 +3305,10 @@
    "cost": 1.064837,
    "secs": 342.981,
    "turns": 39,
-   "out_tokens": 17105
+   "out_tokens": 17105,
+   "tool_mix": {
+    "file": 38
+   }
   },
   {
    "qid": "F17",
@@ -2711,7 +3323,12 @@
    "cost": 0.3057568,
    "secs": 74.643,
    "turns": 12,
-   "out_tokens": 3785
+   "out_tokens": 3785,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 6,
+    "file": 3
+   }
   },
   {
    "qid": "F17",
@@ -2726,7 +3343,12 @@
    "cost": 0.599926,
    "secs": 199.84,
    "turns": 14,
-   "out_tokens": 12756
+   "out_tokens": 12756,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 9,
+    "file": 2
+   }
   },
   {
    "qid": "F17",
@@ -2741,7 +3363,12 @@
    "cost": 0.43884685,
    "secs": 79.834,
    "turns": 15,
-   "out_tokens": 4833
+   "out_tokens": 4833,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 10,
+    "file": 2
+   }
   },
   {
    "qid": "F17",
@@ -2756,7 +3383,11 @@
    "cost": 0.3510357,
    "secs": 102.896,
    "turns": 17,
-   "out_tokens": 4708
+   "out_tokens": 4708,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 14
+   }
   },
   {
    "qid": "F17",
@@ -2771,7 +3402,11 @@
    "cost": 0.52596625,
    "secs": 152.388,
    "turns": 19,
-   "out_tokens": 7899
+   "out_tokens": 7899,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 16
+   }
   },
   {
    "qid": "F17",
@@ -2786,7 +3421,11 @@
    "cost": 0.2424593,
    "secs": 56.172,
    "turns": 9,
-   "out_tokens": 3945
+   "out_tokens": 3945,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 6
+   }
   },
   {
    "qid": "F17",
@@ -2801,7 +3440,11 @@
    "cost": 0.47108965,
    "secs": 99.578,
    "turns": 16,
-   "out_tokens": 5768
+   "out_tokens": 5768,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 13
+   }
   },
   {
    "qid": "F17",
@@ -2816,7 +3459,12 @@
    "cost": 1.6626861,
    "secs": 283.989,
    "turns": 32,
-   "out_tokens": 20351
+   "out_tokens": 20351,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 28,
+    "persisted": 1
+   }
   },
   {
    "qid": "F17",
@@ -2831,7 +3479,11 @@
    "cost": 0.34615029999999997,
    "secs": 70.038,
    "turns": 12,
-   "out_tokens": 4632
+   "out_tokens": 4632,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 9
+   }
   },
   {
    "qid": "F18",
@@ -2846,7 +3498,10 @@
    "cost": 1.69626255,
    "secs": 511.362,
    "turns": 41,
-   "out_tokens": 34161
+   "out_tokens": 34161,
+   "tool_mix": {
+    "file": 41
+   }
   },
   {
    "qid": "F18",
@@ -2861,7 +3516,10 @@
    "cost": 1.6036006000000003,
    "secs": 500.532,
    "turns": 40,
-   "out_tokens": 34706
+   "out_tokens": 34706,
+   "tool_mix": {
+    "file": 39
+   }
   },
   {
    "qid": "F18",
@@ -2876,7 +3534,10 @@
    "cost": 0.52337805,
    "secs": 149.004,
    "turns": 23,
-   "out_tokens": 8247
+   "out_tokens": 8247,
+   "tool_mix": {
+    "file": 22
+   }
   },
   {
    "qid": "F18",
@@ -2891,7 +3552,12 @@
    "cost": 1.4277078,
    "secs": 409.966,
    "turns": 24,
-   "out_tokens": 31234
+   "out_tokens": 31234,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 11,
+    "file": 10
+   }
   },
   {
    "qid": "F18",
@@ -2906,7 +3572,12 @@
    "cost": 0.9291792000000002,
    "secs": 255.224,
    "turns": 23,
-   "out_tokens": 19739
+   "out_tokens": 19739,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 5,
+    "file": 15
+   }
   },
   {
    "qid": "F18",
@@ -2921,7 +3592,12 @@
    "cost": 0.7178673,
    "secs": 238.448,
    "turns": 21,
-   "out_tokens": 16912
+   "out_tokens": 16912,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 6,
+    "file": 12
+   }
   },
   {
    "qid": "F18",
@@ -2936,7 +3612,11 @@
    "cost": 0.76285575,
    "secs": 240.879,
    "turns": 22,
-   "out_tokens": 14727
+   "out_tokens": 14727,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 18
+   }
   },
   {
    "qid": "F18",
@@ -2951,7 +3631,11 @@
    "cost": 0.93040395,
    "secs": 312.612,
    "turns": 24,
-   "out_tokens": 22356
+   "out_tokens": 22356,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 21
+   }
   },
   {
    "qid": "F18",
@@ -2966,7 +3650,11 @@
    "cost": 0.5440122000000001,
    "secs": 147.066,
    "turns": 12,
-   "out_tokens": 10260
+   "out_tokens": 10260,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 8
+   }
   },
   {
    "qid": "F18",
@@ -2981,7 +3669,11 @@
    "cost": 0.3842946,
    "secs": 56.943,
    "turns": 13,
-   "out_tokens": 3604
+   "out_tokens": 3604,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 10
+   }
   },
   {
    "qid": "F18",
@@ -2996,7 +3688,11 @@
    "cost": 1.2976031999999997,
    "secs": 360.332,
    "turns": 33,
-   "out_tokens": 26627
+   "out_tokens": 26627,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 30
+   }
   },
   {
    "qid": "F18",
@@ -3011,7 +3707,12 @@
    "cost": 1.81695225,
    "secs": 398.16,
    "turns": 49,
-   "out_tokens": 27544
+   "out_tokens": 27544,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 45,
+    "file": 1
+   }
   },
   {
    "qid": "F19",
@@ -3026,7 +3727,10 @@
    "cost": 0.6700764499999999,
    "secs": 213.813,
    "turns": 26,
-   "out_tokens": 14273
+   "out_tokens": 14273,
+   "tool_mix": {
+    "file": 25
+   }
   },
   {
    "qid": "F19",
@@ -3041,7 +3745,10 @@
    "cost": 0.25245539999999994,
    "secs": 53.762,
    "turns": 8,
-   "out_tokens": 3676
+   "out_tokens": 3676,
+   "tool_mix": {
+    "file": 7
+   }
   },
   {
    "qid": "F19",
@@ -3056,7 +3763,10 @@
    "cost": 0.47009904999999996,
    "secs": 138.423,
    "turns": 17,
-   "out_tokens": 8773
+   "out_tokens": 8773,
+   "tool_mix": {
+    "file": 16
+   }
   },
   {
    "qid": "F19",
@@ -3071,7 +3781,11 @@
    "cost": 0.12117815,
    "secs": 39.933,
    "turns": 5,
-   "out_tokens": 1882
+   "out_tokens": 1882,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F19",
@@ -3086,7 +3800,11 @@
    "cost": 0.12418339999999999,
    "secs": 22.659,
    "turns": 5,
-   "out_tokens": 992
+   "out_tokens": 992,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "F19",
@@ -3101,7 +3819,11 @@
    "cost": 0.16137975000000002,
    "secs": 44.766,
    "turns": 10,
-   "out_tokens": 2494
+   "out_tokens": 2494,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 7
+   }
   },
   {
    "qid": "F19",
@@ -3116,7 +3838,11 @@
    "cost": 0.2507841,
    "secs": 30.06,
    "turns": 7,
-   "out_tokens": 1449
+   "out_tokens": 1449,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 3
+   }
   },
   {
    "qid": "F19",
@@ -3131,7 +3857,11 @@
    "cost": 0.19261695,
    "secs": 44.953,
    "turns": 7,
-   "out_tokens": 2167
+   "out_tokens": 2167,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 5
+   }
   },
   {
    "qid": "F19",
@@ -3146,7 +3876,11 @@
    "cost": 0.16137585,
    "secs": 38.678,
    "turns": 8,
-   "out_tokens": 2687
+   "out_tokens": 2687,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 5
+   }
   },
   {
    "qid": "F19",
@@ -3161,7 +3895,11 @@
    "cost": 0.2586676,
    "secs": 45.773,
    "turns": 12,
-   "out_tokens": 2419
+   "out_tokens": 2419,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 9
+   }
   },
   {
    "qid": "F19",
@@ -3176,7 +3914,11 @@
    "cost": 0.25177125,
    "secs": 59.363,
    "turns": 15,
-   "out_tokens": 3089
+   "out_tokens": 3089,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 12
+   }
   },
   {
    "qid": "F19",
@@ -3191,7 +3933,12 @@
    "cost": 0.37546385000000004,
    "secs": 90.281,
    "turns": 15,
-   "out_tokens": 4869
+   "out_tokens": 4869,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 6,
+    "persisted": 6
+   }
   },
   {
    "qid": "F20",
@@ -3206,7 +3953,11 @@
    "cost": 0.16452340000000001,
    "secs": 68.573,
    "turns": 8,
-   "out_tokens": 3036
+   "out_tokens": 3036,
+   "tool_mix": {
+    "file": 6,
+    "persisted": 1
+   }
   },
   {
    "qid": "F20",
@@ -3221,7 +3972,10 @@
    "cost": 0.17205104999999998,
    "secs": 53.923,
    "turns": 13,
-   "out_tokens": 3965
+   "out_tokens": 3965,
+   "tool_mix": {
+    "file": 12
+   }
   },
   {
    "qid": "F20",
@@ -3236,7 +3990,10 @@
    "cost": 0.25230545000000004,
    "secs": 84.497,
    "turns": 16,
-   "out_tokens": 5716
+   "out_tokens": 5716,
+   "tool_mix": {
+    "file": 15
+   }
   },
   {
    "qid": "F20",
@@ -3251,7 +4008,11 @@
    "cost": 0.18839745000000002,
    "secs": 58.188,
    "turns": 10,
-   "out_tokens": 2596
+   "out_tokens": 2596,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 7
+   }
   },
   {
    "qid": "F20",
@@ -3266,7 +4027,11 @@
    "cost": 0.1483406,
    "secs": 37.135,
    "turns": 9,
-   "out_tokens": 1488
+   "out_tokens": 1488,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 6
+   }
   },
   {
    "qid": "F20",
@@ -3281,7 +4046,11 @@
    "cost": 0.1570859,
    "secs": 46.58,
    "turns": 9,
-   "out_tokens": 2084
+   "out_tokens": 2084,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 6
+   }
   },
   {
    "qid": "F20",
@@ -3296,7 +4065,11 @@
    "cost": 0.2364297,
    "secs": 46.953,
    "turns": 11,
-   "out_tokens": 2082
+   "out_tokens": 2082,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 7
+   }
   },
   {
    "qid": "F20",
@@ -3311,7 +4084,11 @@
    "cost": 0.18453945,
    "secs": 48.106,
    "turns": 10,
-   "out_tokens": 2167
+   "out_tokens": 2167,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 8
+   }
   },
   {
    "qid": "F20",
@@ -3326,7 +4103,11 @@
    "cost": 0.16751734999999998,
    "secs": 41.8,
    "turns": 9,
-   "out_tokens": 1712
+   "out_tokens": 1712,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 5
+   }
   },
   {
    "qid": "F20",
@@ -3341,7 +4122,11 @@
    "cost": 0.20643850000000002,
    "secs": 47.008,
    "turns": 10,
-   "out_tokens": 2063
+   "out_tokens": 2063,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 7
+   }
   },
   {
    "qid": "F20",
@@ -3356,7 +4141,11 @@
    "cost": 0.20085484999999997,
    "secs": 33.527,
    "turns": 9,
-   "out_tokens": 1601
+   "out_tokens": 1601,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 6
+   }
   },
   {
    "qid": "F20",
@@ -3371,7 +4160,11 @@
    "cost": 0.24265814999999996,
    "secs": 35.778,
    "turns": 10,
-   "out_tokens": 2141
+   "out_tokens": 2141,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 7
+   }
   },
   {
    "qid": "F21",
@@ -3386,7 +4179,10 @@
    "cost": 0.15049569999999998,
    "secs": 41.881,
    "turns": 7,
-   "out_tokens": 1659
+   "out_tokens": 1659,
+   "tool_mix": {
+    "file": 6
+   }
   },
   {
    "qid": "F21",
@@ -3401,7 +4197,10 @@
    "cost": 0.18750025,
    "secs": 54.405,
    "turns": 8,
-   "out_tokens": 2462
+   "out_tokens": 2462,
+   "tool_mix": {
+    "file": 7
+   }
   },
   {
    "qid": "F21",
@@ -3416,7 +4215,10 @@
    "cost": 0.34529155,
    "secs": 100.945,
    "turns": 9,
-   "out_tokens": 3454
+   "out_tokens": 3454,
+   "tool_mix": {
+    "file": 8
+   }
   },
   {
    "qid": "F21",
@@ -3431,7 +4233,12 @@
    "cost": 0.7700427999999999,
    "secs": 149.366,
    "turns": 22,
-   "out_tokens": 9097
+   "out_tokens": 9097,
+   "tool_mix": {
+    "other": 4,
+    "mcp": 14,
+    "file": 3
+   }
   },
   {
    "qid": "F21",
@@ -3446,7 +4253,11 @@
    "cost": 0.17159925,
    "secs": 31.287,
    "turns": 8,
-   "out_tokens": 1759
+   "out_tokens": 1759,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 5
+   }
   },
   {
    "qid": "F21",
@@ -3461,7 +4272,12 @@
    "cost": 0.92495095,
    "secs": 188.307,
    "turns": 26,
-   "out_tokens": 10288
+   "out_tokens": 10288,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 20,
+    "file": 2
+   }
   },
   {
    "qid": "F21",
@@ -3476,7 +4292,11 @@
    "cost": 0.19901575,
    "secs": 52.373,
    "turns": 10,
-   "out_tokens": 2253
+   "out_tokens": 2253,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 8
+   }
   },
   {
    "qid": "F21",
@@ -3491,7 +4311,11 @@
    "cost": 0.20279980000000003,
    "secs": 54.983,
    "turns": 9,
-   "out_tokens": 2823
+   "out_tokens": 2823,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 6
+   }
   },
   {
    "qid": "F21",
@@ -3506,7 +4330,11 @@
    "cost": 0.1660215,
    "secs": 32.256,
    "turns": 9,
-   "out_tokens": 1802
+   "out_tokens": 1802,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 6
+   }
   },
   {
    "qid": "F21",
@@ -3521,7 +4349,11 @@
    "cost": 0.37678695,
    "secs": 61.26,
    "turns": 9,
-   "out_tokens": 4075
+   "out_tokens": 4075,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 6
+   }
   },
   {
    "qid": "F21",
@@ -3536,7 +4368,12 @@
    "cost": 0.45868585,
    "secs": 148.325,
    "turns": 17,
-   "out_tokens": 8636
+   "out_tokens": 8636,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 8,
+    "persisted": 6
+   }
   },
   {
    "qid": "F21",
@@ -3551,7 +4388,12 @@
    "cost": 0.6052634499999999,
    "secs": 140.347,
    "turns": 21,
-   "out_tokens": 7419
+   "out_tokens": 7419,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 16,
+    "persisted": 2
+   }
   },
   {
    "qid": "M01",
@@ -3566,7 +4408,10 @@
    "cost": 0.07497980000000001,
    "secs": 32.173,
    "turns": 7,
-   "out_tokens": 1452
+   "out_tokens": 1452,
+   "tool_mix": {
+    "file": 6
+   }
   },
   {
    "qid": "M01",
@@ -3581,7 +4426,10 @@
    "cost": 0.21967664999999997,
    "secs": 158.986,
    "turns": 13,
-   "out_tokens": 5637
+   "out_tokens": 5637,
+   "tool_mix": {
+    "file": 12
+   }
   },
   {
    "qid": "M01",
@@ -3596,7 +4444,10 @@
    "cost": 0.20010180000000002,
    "secs": 93.603,
    "turns": 18,
-   "out_tokens": 4499
+   "out_tokens": 4499,
+   "tool_mix": {
+    "file": 17
+   }
   },
   {
    "qid": "M01",
@@ -3611,7 +4462,11 @@
    "cost": 0.23152165,
    "secs": 71.068,
    "turns": 10,
-   "out_tokens": 3935
+   "out_tokens": 3935,
+   "tool_mix": {
+    "other": 2,
+    "file": 7
+   }
   },
   {
    "qid": "M01",
@@ -3626,7 +4481,11 @@
    "cost": 0.1513428,
    "secs": 23.44,
    "turns": 6,
-   "out_tokens": 1166
+   "out_tokens": 1166,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M01",
@@ -3641,7 +4500,12 @@
    "cost": 0.17438025,
    "secs": 31.375,
    "turns": 7,
-   "out_tokens": 1493
+   "out_tokens": 1493,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3,
+    "file": 1
+   }
   },
   {
    "qid": "M01",
@@ -3656,7 +4520,11 @@
    "cost": 0.14343515,
    "secs": 17.537,
    "turns": 6,
-   "out_tokens": 872
+   "out_tokens": 872,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M01",
@@ -3671,7 +4539,11 @@
    "cost": 0.1547562,
    "secs": 23.739,
    "turns": 6,
-   "out_tokens": 1017
+   "out_tokens": 1017,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M01",
@@ -3686,7 +4558,11 @@
    "cost": 0.1129317,
    "secs": 40.311,
    "turns": 6,
-   "out_tokens": 1032
+   "out_tokens": 1032,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "M01",
@@ -3701,7 +4577,11 @@
    "cost": 0.37590385,
    "secs": 71.264,
    "turns": 15,
-   "out_tokens": 4628
+   "out_tokens": 4628,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 12
+   }
   },
   {
    "qid": "M01",
@@ -3716,7 +4596,11 @@
    "cost": 0.15129394999999998,
    "secs": 25.966,
    "turns": 10,
-   "out_tokens": 1580
+   "out_tokens": 1580,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 7
+   }
   },
   {
    "qid": "M01",
@@ -3731,7 +4615,12 @@
    "cost": 0.0992201,
    "secs": 31.322,
    "turns": 6,
-   "out_tokens": 1365
+   "out_tokens": 1365,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 2,
+    "persisted": 1
+   }
   },
   {
    "qid": "M02",
@@ -3746,7 +4635,10 @@
    "cost": 0.20889705,
    "secs": 76.065,
    "turns": 11,
-   "out_tokens": 4250
+   "out_tokens": 4250,
+   "tool_mix": {
+    "file": 10
+   }
   },
   {
    "qid": "M02",
@@ -3761,7 +4653,10 @@
    "cost": 0.06895895,
    "secs": 97.304,
    "turns": 4,
-   "out_tokens": 1360
+   "out_tokens": 1360,
+   "tool_mix": {
+    "file": 3
+   }
   },
   {
    "qid": "M02",
@@ -3776,7 +4671,10 @@
    "cost": 0.14704245,
    "secs": 34.642,
    "turns": 7,
-   "out_tokens": 2342
+   "out_tokens": 2342,
+   "tool_mix": {
+    "file": 6
+   }
   },
   {
    "qid": "M02",
@@ -3791,7 +4689,11 @@
    "cost": 0.20546720000000002,
    "secs": 25.479,
    "turns": 6,
-   "out_tokens": 1224
+   "out_tokens": 1224,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M02",
@@ -3806,7 +4708,11 @@
    "cost": 0.3808878,
    "secs": 228.248,
    "turns": 11,
-   "out_tokens": 6273
+   "out_tokens": 6273,
+   "tool_mix": {
+    "other": 4,
+    "mcp": 6
+   }
   },
   {
    "qid": "M02",
@@ -3821,7 +4727,11 @@
    "cost": 0.16786374999999998,
    "secs": 38.687,
    "turns": 8,
-   "out_tokens": 1598
+   "out_tokens": 1598,
+   "tool_mix": {
+    "other": 4,
+    "mcp": 3
+   }
   },
   {
    "qid": "M02",
@@ -3836,7 +4746,11 @@
    "cost": 0.13175575,
    "secs": 19.86,
    "turns": 6,
-   "out_tokens": 1192
+   "out_tokens": 1192,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M02",
@@ -3851,7 +4765,11 @@
    "cost": 0.0977802,
    "secs": 103.047,
    "turns": 6,
-   "out_tokens": 1058
+   "out_tokens": 1058,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "M02",
@@ -3866,7 +4784,11 @@
    "cost": 0.13003605000000001,
    "secs": 31.51,
    "turns": 6,
-   "out_tokens": 1492
+   "out_tokens": 1492,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M02",
@@ -3881,7 +4803,11 @@
    "cost": 0.1837163,
    "secs": 29.96,
    "turns": 8,
-   "out_tokens": 1440
+   "out_tokens": 1440,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 5
+   }
   },
   {
    "qid": "M02",
@@ -3896,7 +4822,11 @@
    "cost": 0.16233155000000002,
    "secs": 25.904,
    "turns": 7,
-   "out_tokens": 1303
+   "out_tokens": 1303,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "M02",
@@ -3911,7 +4841,11 @@
    "cost": 0.1505882,
    "secs": 28.49,
    "turns": 7,
-   "out_tokens": 1603
+   "out_tokens": 1603,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "M04",
@@ -3926,7 +4860,11 @@
    "cost": 0.551678,
    "secs": 102.477,
    "turns": 17,
-   "out_tokens": 5395
+   "out_tokens": 5395,
+   "tool_mix": {
+    "file": 15,
+    "other": 1
+   }
   },
   {
    "qid": "M04",
@@ -3941,7 +4879,10 @@
    "cost": 0.5651269499999999,
    "secs": 150.297,
    "turns": 25,
-   "out_tokens": 7567
+   "out_tokens": 7567,
+   "tool_mix": {
+    "file": 24
+   }
   },
   {
    "qid": "M04",
@@ -3956,7 +4897,10 @@
    "cost": 0.41062419999999994,
    "secs": 105.191,
    "turns": 16,
-   "out_tokens": 7798
+   "out_tokens": 7798,
+   "tool_mix": {
+    "file": 15
+   }
   },
   {
    "qid": "M04",
@@ -3971,7 +4915,11 @@
    "cost": 0.2630977,
    "secs": 37.781,
    "turns": 8,
-   "out_tokens": 1592
+   "out_tokens": 1592,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 5
+   }
   },
   {
    "qid": "M04",
@@ -3986,7 +4934,11 @@
    "cost": 0.13203975,
    "secs": 18.178,
    "turns": 5,
-   "out_tokens": 865
+   "out_tokens": 865,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "M04",
@@ -4001,7 +4953,11 @@
    "cost": 0.17641255,
    "secs": 27.356,
    "turns": 7,
-   "out_tokens": 1205
+   "out_tokens": 1205,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M04",
@@ -4016,7 +4972,11 @@
    "cost": 0.10800344999999999,
    "secs": 19.996,
    "turns": 7,
-   "out_tokens": 1203
+   "out_tokens": 1203,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 3
+   }
   },
   {
    "qid": "M04",
@@ -4031,7 +4991,8 @@
    "cost": 0.010013149999999998,
    "secs": 71.65,
    "turns": 1,
-   "out_tokens": 0
+   "out_tokens": 0,
+   "tool_mix": {}
   },
   {
    "qid": "M04",
@@ -4046,7 +5007,11 @@
    "cost": 0.11626345,
    "secs": 37.82,
    "turns": 6,
-   "out_tokens": 1379
+   "out_tokens": 1379,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M04",
@@ -4061,7 +5026,11 @@
    "cost": 0.17919079999999998,
    "secs": 32.243,
    "turns": 9,
-   "out_tokens": 1759
+   "out_tokens": 1759,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 6
+   }
   },
   {
    "qid": "M04",
@@ -4076,7 +5045,11 @@
    "cost": 0.16420045,
    "secs": 27.683,
    "turns": 8,
-   "out_tokens": 1545
+   "out_tokens": 1545,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 5
+   }
   },
   {
    "qid": "M04",
@@ -4091,7 +5064,11 @@
    "cost": 0.18084835000000002,
    "secs": 44.208,
    "turns": 11,
-   "out_tokens": 1916
+   "out_tokens": 1916,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 8
+   }
   },
   {
    "qid": "M05",
@@ -4106,7 +5083,10 @@
    "cost": 0.3820151,
    "secs": 92.845,
    "turns": 21,
-   "out_tokens": 6010
+   "out_tokens": 6010,
+   "tool_mix": {
+    "file": 20
+   }
   },
   {
    "qid": "M05",
@@ -4121,7 +5101,10 @@
    "cost": 0.7958562000000002,
    "secs": 227.989,
    "turns": 33,
-   "out_tokens": 11720
+   "out_tokens": 11720,
+   "tool_mix": {
+    "file": 32
+   }
   },
   {
    "qid": "M05",
@@ -4136,7 +5119,10 @@
    "cost": 0.1961654,
    "secs": 63.994,
    "turns": 12,
-   "out_tokens": 2876
+   "out_tokens": 2876,
+   "tool_mix": {
+    "file": 11
+   }
   },
   {
    "qid": "M05",
@@ -4151,7 +5137,11 @@
    "cost": 0.14784884999999998,
    "secs": 29.848,
    "turns": 8,
-   "out_tokens": 1527
+   "out_tokens": 1527,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 5
+   }
   },
   {
    "qid": "M05",
@@ -4166,7 +5156,11 @@
    "cost": 0.146438,
    "secs": 32.492,
    "turns": 9,
-   "out_tokens": 1291
+   "out_tokens": 1291,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 6
+   }
   },
   {
    "qid": "M05",
@@ -4181,7 +5175,11 @@
    "cost": 0.18341005,
    "secs": 36.554,
    "turns": 9,
-   "out_tokens": 1552
+   "out_tokens": 1552,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 5
+   }
   },
   {
    "qid": "M05",
@@ -4196,7 +5194,11 @@
    "cost": 0.0864614,
    "secs": 17.439,
    "turns": 5,
-   "out_tokens": 968
+   "out_tokens": 968,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 3
+   }
   },
   {
    "qid": "M05",
@@ -4211,7 +5213,11 @@
    "cost": 0.17492895,
    "secs": 34.943,
    "turns": 8,
-   "out_tokens": 1371
+   "out_tokens": 1371,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 5
+   }
   },
   {
    "qid": "M05",
@@ -4226,7 +5232,11 @@
    "cost": 0.12656105,
    "secs": 28.97,
    "turns": 6,
-   "out_tokens": 1120
+   "out_tokens": 1120,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 4
+   }
   },
   {
    "qid": "M05",
@@ -4241,7 +5251,11 @@
    "cost": 0.43233374999999996,
    "secs": 54.996,
    "turns": 15,
-   "out_tokens": 3114
+   "out_tokens": 3114,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 12
+   }
   },
   {
    "qid": "M05",
@@ -4256,7 +5270,11 @@
    "cost": 0.36265095,
    "secs": 33.552,
    "turns": 10,
-   "out_tokens": 1633
+   "out_tokens": 1633,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 7
+   }
   },
   {
    "qid": "M05",
@@ -4271,7 +5289,11 @@
    "cost": 0.2075405,
    "secs": 32.78,
    "turns": 10,
-   "out_tokens": 1558
+   "out_tokens": 1558,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 7
+   }
   },
   {
    "qid": "M06",
@@ -4286,7 +5308,10 @@
    "cost": 0.24257155000000002,
    "secs": 63.479,
    "turns": 11,
-   "out_tokens": 2286
+   "out_tokens": 2286,
+   "tool_mix": {
+    "file": 10
+   }
   },
   {
    "qid": "M06",
@@ -4301,7 +5326,10 @@
    "cost": 0.1636552,
    "secs": 67.37,
    "turns": 9,
-   "out_tokens": 2461
+   "out_tokens": 2461,
+   "tool_mix": {
+    "file": 8
+   }
   },
   {
    "qid": "M06",
@@ -4316,7 +5344,10 @@
    "cost": 0.17808805,
    "secs": 35.136,
    "turns": 6,
-   "out_tokens": 1488
+   "out_tokens": 1488,
+   "tool_mix": {
+    "file": 5
+   }
   },
   {
    "qid": "M06",
@@ -4331,7 +5362,11 @@
    "cost": 0.1851717,
    "secs": 20.512,
    "turns": 5,
-   "out_tokens": 1087
+   "out_tokens": 1087,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "M06",
@@ -4346,7 +5381,11 @@
    "cost": 0.15299324999999997,
    "secs": 32.745,
    "turns": 8,
-   "out_tokens": 1792
+   "out_tokens": 1792,
+   "tool_mix": {
+    "other": 3,
+    "file": 4
+   }
   },
   {
    "qid": "M06",
@@ -4361,7 +5400,11 @@
    "cost": 0.08523245,
    "secs": 16.357,
    "turns": 5,
-   "out_tokens": 737
+   "out_tokens": 737,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "M06",
@@ -4376,7 +5419,11 @@
    "cost": 0.14321855,
    "secs": 16.151,
    "turns": 6,
-   "out_tokens": 928
+   "out_tokens": 928,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M06",
@@ -4391,7 +5438,11 @@
    "cost": 0.07969074999999999,
    "secs": 14.159,
    "turns": 5,
-   "out_tokens": 647
+   "out_tokens": 647,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "M06",
@@ -4406,7 +5457,11 @@
    "cost": 0.0911854,
    "secs": 34.566,
    "turns": 6,
-   "out_tokens": 1147
+   "out_tokens": 1147,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "M06",
@@ -4421,7 +5476,11 @@
    "cost": 0.1582249,
    "secs": 20.41,
    "turns": 6,
-   "out_tokens": 847
+   "out_tokens": 847,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "M06",
@@ -4436,7 +5495,11 @@
    "cost": 0.2686376,
    "secs": 24.288,
    "turns": 7,
-   "out_tokens": 1097
+   "out_tokens": 1097,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "M06",
@@ -4451,7 +5514,11 @@
    "cost": 0.19168210000000002,
    "secs": 18.953,
    "turns": 7,
-   "out_tokens": 887
+   "out_tokens": 887,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "M08",
@@ -4466,7 +5533,10 @@
    "cost": 0.37076825,
    "secs": 69.192,
    "turns": 18,
-   "out_tokens": 4031
+   "out_tokens": 4031,
+   "tool_mix": {
+    "file": 17
+   }
   },
   {
    "qid": "M08",
@@ -4481,7 +5551,10 @@
    "cost": 0.2355209,
    "secs": 71.24,
    "turns": 10,
-   "out_tokens": 2813
+   "out_tokens": 2813,
+   "tool_mix": {
+    "file": 9
+   }
   },
   {
    "qid": "M08",
@@ -4496,7 +5569,10 @@
    "cost": 0.1318028,
    "secs": 39.55,
    "turns": 8,
-   "out_tokens": 1830
+   "out_tokens": 1830,
+   "tool_mix": {
+    "file": 7
+   }
   },
   {
    "qid": "M08",
@@ -4511,7 +5587,11 @@
    "cost": 0.09974695,
    "secs": 18.412,
    "turns": 6,
-   "out_tokens": 925
+   "out_tokens": 925,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M08",
@@ -4526,7 +5606,11 @@
    "cost": 0.29306915000000006,
    "secs": 49.804,
    "turns": 12,
-   "out_tokens": 3015
+   "out_tokens": 3015,
+   "tool_mix": {
+    "other": 1,
+    "file": 10
+   }
   },
   {
    "qid": "M08",
@@ -4541,7 +5625,11 @@
    "cost": 0.15240725,
    "secs": 30.019,
    "turns": 9,
-   "out_tokens": 1596
+   "out_tokens": 1596,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 5
+   }
   },
   {
    "qid": "M08",
@@ -4556,7 +5644,11 @@
    "cost": 0.1003298,
    "secs": 20.606,
    "turns": 7,
-   "out_tokens": 976
+   "out_tokens": 976,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 3
+   }
   },
   {
    "qid": "M08",
@@ -4571,7 +5663,11 @@
    "cost": 0.07604885,
    "secs": 29.729,
    "turns": 5,
-   "out_tokens": 883
+   "out_tokens": 883,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "M08",
@@ -4586,7 +5682,11 @@
    "cost": 0.1117859,
    "secs": 31.518,
    "turns": 7,
-   "out_tokens": 1203
+   "out_tokens": 1203,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M08",
@@ -4601,7 +5701,12 @@
    "cost": 0.28701589999999993,
    "secs": 42.464,
    "turns": 11,
-   "out_tokens": 1874
+   "out_tokens": 1874,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 7,
+    "persisted": 1
+   }
   },
   {
    "qid": "M08",
@@ -4616,7 +5721,11 @@
    "cost": 0.20556680000000002,
    "secs": 35.42,
    "turns": 8,
-   "out_tokens": 1110
+   "out_tokens": 1110,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 5
+   }
   },
   {
    "qid": "M08",
@@ -4631,7 +5740,11 @@
    "cost": 0.19944945,
    "secs": 30.547,
    "turns": 8,
-   "out_tokens": 1545
+   "out_tokens": 1545,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 5
+   }
   },
   {
    "qid": "M09",
@@ -4646,7 +5759,10 @@
    "cost": 0.12104904999999999,
    "secs": 37.637,
    "turns": 8,
-   "out_tokens": 2180
+   "out_tokens": 2180,
+   "tool_mix": {
+    "file": 7
+   }
   },
   {
    "qid": "M09",
@@ -4661,7 +5777,10 @@
    "cost": 0.17610774999999998,
    "secs": 56.825,
    "turns": 8,
-   "out_tokens": 3101
+   "out_tokens": 3101,
+   "tool_mix": {
+    "file": 7
+   }
   },
   {
    "qid": "M09",
@@ -4676,7 +5795,10 @@
    "cost": 0.2192863,
    "secs": 61.036,
    "turns": 9,
-   "out_tokens": 3102
+   "out_tokens": 3102,
+   "tool_mix": {
+    "file": 8
+   }
   },
   {
    "qid": "M09",
@@ -4691,7 +5813,11 @@
    "cost": 0.1112695,
    "secs": 33.088,
    "turns": 7,
-   "out_tokens": 1477
+   "out_tokens": 1477,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 3
+   }
   },
   {
    "qid": "M09",
@@ -4706,7 +5832,11 @@
    "cost": 0.10200134999999999,
    "secs": 26.421,
    "turns": 6,
-   "out_tokens": 1153
+   "out_tokens": 1153,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M09",
@@ -4721,7 +5851,13 @@
    "cost": 0.16300420000000002,
    "secs": 45.584,
    "turns": 10,
-   "out_tokens": 2411
+   "out_tokens": 2411,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3,
+    "persisted": 2,
+    "file": 2
+   }
   },
   {
    "qid": "M09",
@@ -4736,7 +5872,11 @@
    "cost": 0.06789265,
    "secs": 15.553,
    "turns": 5,
-   "out_tokens": 1000
+   "out_tokens": 1000,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 3
+   }
   },
   {
    "qid": "M09",
@@ -4751,7 +5891,11 @@
    "cost": 0.10263245000000001,
    "secs": 22.441,
    "turns": 5,
-   "out_tokens": 1139
+   "out_tokens": 1139,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 3
+   }
   },
   {
    "qid": "M09",
@@ -4766,7 +5910,11 @@
    "cost": 0.0845958,
    "secs": 27.373,
    "turns": 6,
-   "out_tokens": 1032
+   "out_tokens": 1032,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M09",
@@ -4781,7 +5929,12 @@
    "cost": 0.20172315,
    "secs": 28.341,
    "turns": 8,
-   "out_tokens": 1518
+   "out_tokens": 1518,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3,
+    "persisted": 2
+   }
   },
   {
    "qid": "M09",
@@ -4796,7 +5949,11 @@
    "cost": 0.22837200000000002,
    "secs": 32.136,
    "turns": 8,
-   "out_tokens": 1727
+   "out_tokens": 1727,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 5
+   }
   },
   {
    "qid": "M09",
@@ -4811,7 +5968,11 @@
    "cost": 0.15513749999999998,
    "secs": 19.052,
    "turns": 6,
-   "out_tokens": 909
+   "out_tokens": 909,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "M10",
@@ -4826,7 +5987,12 @@
    "cost": 0.5651067,
    "secs": 89.797,
    "turns": 19,
-   "out_tokens": 4846
+   "out_tokens": 4846,
+   "tool_mix": {
+    "file": 16,
+    "persisted": 1,
+    "other": 1
+   }
   },
   {
    "qid": "M10",
@@ -4841,7 +6007,10 @@
    "cost": 0.4236317999999999,
    "secs": 78.4,
    "turns": 18,
-   "out_tokens": 5047
+   "out_tokens": 5047,
+   "tool_mix": {
+    "file": 17
+   }
   },
   {
    "qid": "M10",
@@ -4856,7 +6025,10 @@
    "cost": 0.20631295,
    "secs": 52.906,
    "turns": 9,
-   "out_tokens": 3223
+   "out_tokens": 3223,
+   "tool_mix": {
+    "file": 8
+   }
   },
   {
    "qid": "M10",
@@ -4871,7 +6043,11 @@
    "cost": 0.21239789999999997,
    "secs": 37.63,
    "turns": 8,
-   "out_tokens": 1568
+   "out_tokens": 1568,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 4
+   }
   },
   {
    "qid": "M10",
@@ -4886,7 +6062,11 @@
    "cost": 0.21696275,
    "secs": 50.742,
    "turns": 8,
-   "out_tokens": 1851
+   "out_tokens": 1851,
+   "tool_mix": {
+    "other": 4,
+    "mcp": 3
+   }
   },
   {
    "qid": "M10",
@@ -4901,7 +6081,11 @@
    "cost": 0.18798054999999997,
    "secs": 25.467,
    "turns": 7,
-   "out_tokens": 1338
+   "out_tokens": 1338,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M10",
@@ -4916,7 +6100,11 @@
    "cost": 0.28881015,
    "secs": 49.424,
    "turns": 9,
-   "out_tokens": 2226
+   "out_tokens": 2226,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 6
+   }
   },
   {
    "qid": "M10",
@@ -4931,7 +6119,11 @@
    "cost": 0.18483135,
    "secs": 43.196,
    "turns": 11,
-   "out_tokens": 2026
+   "out_tokens": 2026,
+   "tool_mix": {
+    "other": 4,
+    "mcp": 6
+   }
   },
   {
    "qid": "M10",
@@ -4946,7 +6138,11 @@
    "cost": 0.1466379,
    "secs": 26.608,
    "turns": 6,
-   "out_tokens": 1504
+   "out_tokens": 1504,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M10",
@@ -4961,7 +6157,11 @@
    "cost": 0.31560545,
    "secs": 30.721,
    "turns": 9,
-   "out_tokens": 1487
+   "out_tokens": 1487,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 6
+   }
   },
   {
    "qid": "M10",
@@ -4976,7 +6176,11 @@
    "cost": 0.2406469,
    "secs": 64.359,
    "turns": 12,
-   "out_tokens": 3214
+   "out_tokens": 3214,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 9
+   }
   },
   {
    "qid": "M10",
@@ -4991,7 +6195,11 @@
    "cost": 0.17008265,
    "secs": 30.841,
    "turns": 7,
-   "out_tokens": 1631
+   "out_tokens": 1631,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "M11",
@@ -5006,7 +6214,10 @@
    "cost": 0.7189389500000001,
    "secs": 489.948,
    "turns": 32,
-   "out_tokens": 15714
+   "out_tokens": 15714,
+   "tool_mix": {
+    "file": 31
+   }
   },
   {
    "qid": "M11",
@@ -5021,7 +6232,10 @@
    "cost": 0.38729105,
    "secs": 156.289,
    "turns": 19,
-   "out_tokens": 11647
+   "out_tokens": 11647,
+   "tool_mix": {
+    "file": 18
+   }
   },
   {
    "qid": "M11",
@@ -5036,7 +6250,10 @@
    "cost": 0.29931440000000004,
    "secs": 107.178,
    "turns": 12,
-   "out_tokens": 8042
+   "out_tokens": 8042,
+   "tool_mix": {
+    "file": 11
+   }
   },
   {
    "qid": "M11",
@@ -5051,7 +6268,11 @@
    "cost": 0.11666929999999999,
    "secs": 31.221,
    "turns": 7,
-   "out_tokens": 1877
+   "out_tokens": 1877,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M11",
@@ -5066,7 +6287,11 @@
    "cost": 0.10244045000000002,
    "secs": 33.115,
    "turns": 7,
-   "out_tokens": 1447
+   "out_tokens": 1447,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M11",
@@ -5081,7 +6306,11 @@
    "cost": 0.09826770000000001,
    "secs": 19.921,
    "turns": 7,
-   "out_tokens": 1173
+   "out_tokens": 1173,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M11",
@@ -5096,7 +6325,11 @@
    "cost": 0.07753115,
    "secs": 19.044,
    "turns": 6,
-   "out_tokens": 1268
+   "out_tokens": 1268,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M11",
@@ -5111,7 +6344,11 @@
    "cost": 0.0978224,
    "secs": 24.228,
    "turns": 7,
-   "out_tokens": 1483
+   "out_tokens": 1483,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 3
+   }
   },
   {
    "qid": "M11",
@@ -5126,7 +6363,11 @@
    "cost": 0.09145085,
    "secs": 26.186,
    "turns": 7,
-   "out_tokens": 1379
+   "out_tokens": 1379,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M11",
@@ -5141,7 +6382,11 @@
    "cost": 0.17648765,
    "secs": 22.976,
    "turns": 7,
-   "out_tokens": 1371
+   "out_tokens": 1371,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "M11",
@@ -5156,7 +6401,11 @@
    "cost": 0.1275383,
    "secs": 26.318,
    "turns": 6,
-   "out_tokens": 1102
+   "out_tokens": 1102,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "M11",
@@ -5171,7 +6420,11 @@
    "cost": 0.18710870000000002,
    "secs": 26.839,
    "turns": 7,
-   "out_tokens": 1131
+   "out_tokens": 1131,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "M12",
@@ -5186,7 +6439,10 @@
    "cost": 0.4959839000000001,
    "secs": 303.946,
    "turns": 24,
-   "out_tokens": 10523
+   "out_tokens": 10523,
+   "tool_mix": {
+    "file": 23
+   }
   },
   {
    "qid": "M12",
@@ -5201,7 +6457,11 @@
    "cost": 0.5083295999999999,
    "secs": 155.575,
    "turns": 17,
-   "out_tokens": 10377
+   "out_tokens": 10377,
+   "tool_mix": {
+    "file": 15,
+    "other": 1
+   }
   },
   {
    "qid": "M12",
@@ -5216,7 +6476,11 @@
    "cost": 1.28852975,
    "secs": 700.855,
    "turns": 41,
-   "out_tokens": 23648
+   "out_tokens": 23648,
+   "tool_mix": {
+    "file": 43,
+    "other": 6
+   }
   },
   {
    "qid": "M12",
@@ -5231,7 +6495,11 @@
    "cost": 0.12333875,
    "secs": 33.077,
    "turns": 8,
-   "out_tokens": 1654
+   "out_tokens": 1654,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 5
+   }
   },
   {
    "qid": "M12",
@@ -5246,7 +6514,11 @@
    "cost": 0.09536765,
    "secs": 24.36,
    "turns": 6,
-   "out_tokens": 1127
+   "out_tokens": 1127,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M12",
@@ -5261,7 +6533,11 @@
    "cost": 0.1268981,
    "secs": 32.332,
    "turns": 7,
-   "out_tokens": 2162
+   "out_tokens": 2162,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M12",
@@ -5276,7 +6552,11 @@
    "cost": 0.09916654999999999,
    "secs": 27.846,
    "turns": 7,
-   "out_tokens": 1948
+   "out_tokens": 1948,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M12",
@@ -5291,7 +6571,11 @@
    "cost": 0.06775265,
    "secs": 14.949,
    "turns": 6,
-   "out_tokens": 1031
+   "out_tokens": 1031,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M12",
@@ -5306,7 +6590,11 @@
    "cost": 0.08389100000000001,
    "secs": 27.263,
    "turns": 7,
-   "out_tokens": 1151
+   "out_tokens": 1151,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 3
+   }
   },
   {
    "qid": "M12",
@@ -5321,7 +6609,11 @@
    "cost": 0.18643934999999998,
    "secs": 19.91,
    "turns": 7,
-   "out_tokens": 1145
+   "out_tokens": 1145,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "M12",
@@ -5336,7 +6628,11 @@
    "cost": 0.16958345,
    "secs": 19.545,
    "turns": 6,
-   "out_tokens": 1119
+   "out_tokens": 1119,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "M12",
@@ -5351,7 +6647,11 @@
    "cost": 0.23430255,
    "secs": 39.422,
    "turns": 9,
-   "out_tokens": 2567
+   "out_tokens": 2567,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 6
+   }
   },
   {
    "qid": "M13",
@@ -5366,7 +6666,10 @@
    "cost": 0.79546285,
    "secs": 390.184,
    "turns": 37,
-   "out_tokens": 12025
+   "out_tokens": 12025,
+   "tool_mix": {
+    "file": 36
+   }
   },
   {
    "qid": "M13",
@@ -5381,7 +6684,10 @@
    "cost": 0.26081095,
    "secs": 96.654,
    "turns": 14,
-   "out_tokens": 5975
+   "out_tokens": 5975,
+   "tool_mix": {
+    "file": 13
+   }
   },
   {
    "qid": "M13",
@@ -5396,7 +6702,10 @@
    "cost": 0.29577074999999997,
    "secs": 112.894,
    "turns": 18,
-   "out_tokens": 8413
+   "out_tokens": 8413,
+   "tool_mix": {
+    "file": 17
+   }
   },
   {
    "qid": "M13",
@@ -5411,7 +6720,11 @@
    "cost": 0.051091199999999996,
    "secs": 16.451,
    "turns": 4,
-   "out_tokens": 612
+   "out_tokens": 612,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 2
+   }
   },
   {
    "qid": "M13",
@@ -5426,7 +6739,11 @@
    "cost": 0.10223469999999998,
    "secs": 27.512,
    "turns": 7,
-   "out_tokens": 1348
+   "out_tokens": 1348,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 3
+   }
   },
   {
    "qid": "M13",
@@ -5441,7 +6758,11 @@
    "cost": 0.0998139,
    "secs": 29.503,
    "turns": 7,
-   "out_tokens": 1461
+   "out_tokens": 1461,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 3
+   }
   },
   {
    "qid": "M13",
@@ -5456,7 +6777,11 @@
    "cost": 0.05912025,
    "secs": 22.333,
    "turns": 5,
-   "out_tokens": 702
+   "out_tokens": 702,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "M13",
@@ -5471,7 +6796,11 @@
    "cost": 0.08100429999999999,
    "secs": 17.071,
    "turns": 7,
-   "out_tokens": 956
+   "out_tokens": 956,
+   "tool_mix": {
+    "other": 4,
+    "mcp": 2
+   }
   },
   {
    "qid": "M13",
@@ -5486,7 +6815,11 @@
    "cost": 0.0736788,
    "secs": 17.566,
    "turns": 5,
-   "out_tokens": 590
+   "out_tokens": 590,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "M13",
@@ -5501,7 +6834,11 @@
    "cost": 0.13452759999999997,
    "secs": 17.499,
    "turns": 7,
-   "out_tokens": 738
+   "out_tokens": 738,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "M13",
@@ -5516,7 +6853,11 @@
    "cost": 0.15548185,
    "secs": 23.322,
    "turns": 8,
-   "out_tokens": 1284
+   "out_tokens": 1284,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 5
+   }
   },
   {
    "qid": "M13",
@@ -5531,7 +6872,11 @@
    "cost": 0.1369552,
    "secs": 25.019,
    "turns": 7,
-   "out_tokens": 859
+   "out_tokens": 859,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "M14",
@@ -5546,7 +6891,10 @@
    "cost": 0.1687768,
    "secs": 110.343,
    "turns": 14,
-   "out_tokens": 5228
+   "out_tokens": 5228,
+   "tool_mix": {
+    "file": 13
+   }
   },
   {
    "qid": "M14",
@@ -5561,7 +6909,11 @@
    "cost": 0.28908280000000003,
    "secs": 132.047,
    "turns": 13,
-   "out_tokens": 7657
+   "out_tokens": 7657,
+   "tool_mix": {
+    "file": 10,
+    "persisted": 2
+   }
   },
   {
    "qid": "M14",
@@ -5576,7 +6928,10 @@
    "cost": 0.24010815000000002,
    "secs": 143.135,
    "turns": 15,
-   "out_tokens": 6936
+   "out_tokens": 6936,
+   "tool_mix": {
+    "file": 14
+   }
   },
   {
    "qid": "M14",
@@ -5591,7 +6946,11 @@
    "cost": 0.037764149999999996,
    "secs": 8.186,
    "turns": 3,
-   "out_tokens": 346
+   "out_tokens": 346,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 1
+   }
   },
   {
    "qid": "M14",
@@ -5606,7 +6965,11 @@
    "cost": 0.06813519999999999,
    "secs": 16.161,
    "turns": 5,
-   "out_tokens": 949
+   "out_tokens": 949,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "M14",
@@ -5621,7 +6984,11 @@
    "cost": 0.0686136,
    "secs": 15.688,
    "turns": 5,
-   "out_tokens": 837
+   "out_tokens": 837,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "M14",
@@ -5636,7 +7003,11 @@
    "cost": 0.0622413,
    "secs": 22.353,
    "turns": 6,
-   "out_tokens": 986
+   "out_tokens": 986,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "M14",
@@ -5651,7 +7022,11 @@
    "cost": 0.044300700000000005,
    "secs": 11.504,
    "turns": 4,
-   "out_tokens": 652
+   "out_tokens": 652,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 1
+   }
   },
   {
    "qid": "M14",
@@ -5666,7 +7041,11 @@
    "cost": 0.0425158,
    "secs": 16.359,
    "turns": 4,
-   "out_tokens": 576
+   "out_tokens": 576,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 1
+   }
   },
   {
    "qid": "M14",
@@ -5681,7 +7060,11 @@
    "cost": 0.06924645,
    "secs": 7.712,
    "turns": 4,
-   "out_tokens": 354
+   "out_tokens": 354,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 1
+   }
   },
   {
    "qid": "M14",
@@ -5696,7 +7079,11 @@
    "cost": 0.0701143,
    "secs": 11.407,
    "turns": 4,
-   "out_tokens": 413
+   "out_tokens": 413,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 1
+   }
   },
   {
    "qid": "M14",
@@ -5711,7 +7098,11 @@
    "cost": 0.07083015,
    "secs": 10.371,
    "turns": 4,
-   "out_tokens": 446
+   "out_tokens": 446,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 1
+   }
   },
   {
    "qid": "M15",
@@ -5726,7 +7117,10 @@
    "cost": 0.3498197,
    "secs": 139.517,
    "turns": 19,
-   "out_tokens": 9202
+   "out_tokens": 9202,
+   "tool_mix": {
+    "file": 18
+   }
   },
   {
    "qid": "M15",
@@ -5741,7 +7135,10 @@
    "cost": 0.3068475,
    "secs": 102.109,
    "turns": 12,
-   "out_tokens": 8962
+   "out_tokens": 8962,
+   "tool_mix": {
+    "file": 11
+   }
   },
   {
    "qid": "M15",
@@ -5756,7 +7153,10 @@
    "cost": 0.37162255,
    "secs": 142.893,
    "turns": 19,
-   "out_tokens": 10403
+   "out_tokens": 10403,
+   "tool_mix": {
+    "file": 18
+   }
   },
   {
    "qid": "M15",
@@ -5771,7 +7171,11 @@
    "cost": 0.0811669,
    "secs": 36.708,
    "turns": 7,
-   "out_tokens": 1330
+   "out_tokens": 1330,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M15",
@@ -5786,7 +7190,11 @@
    "cost": 0.1147743,
    "secs": 25.071,
    "turns": 7,
-   "out_tokens": 1370
+   "out_tokens": 1370,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M15",
@@ -5801,7 +7209,11 @@
    "cost": 0.1052096,
    "secs": 27.374,
    "turns": 7,
-   "out_tokens": 1894
+   "out_tokens": 1894,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M15",
@@ -5816,7 +7228,11 @@
    "cost": 0.09530955,
    "secs": 38.155,
    "turns": 8,
-   "out_tokens": 1812
+   "out_tokens": 1812,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 4
+   }
   },
   {
    "qid": "M15",
@@ -5831,7 +7247,11 @@
    "cost": 0.0789273,
    "secs": 21.23,
    "turns": 7,
-   "out_tokens": 1546
+   "out_tokens": 1546,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M15",
@@ -5846,7 +7266,11 @@
    "cost": 0.10350645,
    "secs": 28.707,
    "turns": 6,
-   "out_tokens": 1574
+   "out_tokens": 1574,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 2
+   }
   },
   {
    "qid": "M15",
@@ -5861,7 +7285,12 @@
    "cost": 0.161761,
    "secs": 28.72,
    "turns": 8,
-   "out_tokens": 1705
+   "out_tokens": 1705,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4,
+    "other": 1
+   }
   },
   {
    "qid": "M15",
@@ -5876,7 +7305,11 @@
    "cost": 0.0786663,
    "secs": 17.139,
    "turns": 5,
-   "out_tokens": 836
+   "out_tokens": 836,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 2
+   }
   },
   {
    "qid": "M15",
@@ -5891,7 +7324,11 @@
    "cost": 0.13132485,
    "secs": 24.092,
    "turns": 6,
-   "out_tokens": 1195
+   "out_tokens": 1195,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "M16",
@@ -5906,7 +7343,10 @@
    "cost": 0.6516393,
    "secs": 228.07,
    "turns": 22,
-   "out_tokens": 15585
+   "out_tokens": 15585,
+   "tool_mix": {
+    "file": 21
+   }
   },
   {
    "qid": "M16",
@@ -5921,7 +7361,10 @@
    "cost": 0.6323829,
    "secs": 167.499,
    "turns": 17,
-   "out_tokens": 12109
+   "out_tokens": 12109,
+   "tool_mix": {
+    "file": 16
+   }
   },
   {
    "qid": "M16",
@@ -5936,7 +7379,11 @@
    "cost": 0.7443921999999998,
    "secs": 292.504,
    "turns": 27,
-   "out_tokens": 15506
+   "out_tokens": 15506,
+   "tool_mix": {
+    "file": 17,
+    "persisted": 9
+   }
   },
   {
    "qid": "M16",
@@ -5951,7 +7398,12 @@
    "cost": 0.543712,
    "secs": 131.348,
    "turns": 21,
-   "out_tokens": 7333
+   "out_tokens": 7333,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 16,
+    "file": 2
+   }
   },
   {
    "qid": "M16",
@@ -5966,7 +7418,12 @@
    "cost": 0.8348509500000002,
    "secs": 291.752,
    "turns": 23,
-   "out_tokens": 20433
+   "out_tokens": 20433,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 12,
+    "file": 8
+   }
   },
   {
    "qid": "M16",
@@ -5981,7 +7438,11 @@
    "cost": 0.5669186,
    "secs": 198.343,
    "turns": 17,
-   "out_tokens": 15187
+   "out_tokens": 15187,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 14
+   }
   },
   {
    "qid": "M16",
@@ -5996,7 +7457,11 @@
    "cost": 0.5207469,
    "secs": 140.783,
    "turns": 16,
-   "out_tokens": 7653
+   "out_tokens": 7653,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 14
+   }
   },
   {
    "qid": "M16",
@@ -6011,7 +7476,11 @@
    "cost": 0.69778465,
    "secs": 190.034,
    "turns": 23,
-   "out_tokens": 12351
+   "out_tokens": 12351,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 20
+   }
   },
   {
    "qid": "M16",
@@ -6026,7 +7495,11 @@
    "cost": 0.40151249999999994,
    "secs": 123.497,
    "turns": 19,
-   "out_tokens": 6309
+   "out_tokens": 6309,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 16
+   }
   },
   {
    "qid": "M16",
@@ -6041,7 +7514,12 @@
    "cost": 1.1652220500000001,
    "secs": 304.58,
    "turns": 27,
-   "out_tokens": 22191
+   "out_tokens": 22191,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 23,
+    "file": 1
+   }
   },
   {
    "qid": "M16",
@@ -6056,7 +7534,11 @@
    "cost": 0.97291605,
    "secs": 177.282,
    "turns": 24,
-   "out_tokens": 11949
+   "out_tokens": 11949,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 21
+   }
   },
   {
    "qid": "M16",
@@ -6071,7 +7553,12 @@
    "cost": 0.6837937499999999,
    "secs": 155.737,
    "turns": 21,
-   "out_tokens": 10531
+   "out_tokens": 10531,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 16,
+    "persisted": 2
+   }
   },
   {
    "qid": "M17",
@@ -6086,7 +7573,10 @@
    "cost": 1.3739673000000006,
    "secs": 507.812,
    "turns": 38,
-   "out_tokens": 26847
+   "out_tokens": 26847,
+   "tool_mix": {
+    "file": 37
+   }
   },
   {
    "qid": "M17",
@@ -6101,7 +7591,10 @@
    "cost": 0.6533235999999999,
    "secs": 228.488,
    "turns": 22,
-   "out_tokens": 13655
+   "out_tokens": 13655,
+   "tool_mix": {
+    "file": 21
+   }
   },
   {
    "qid": "M17",
@@ -6116,7 +7609,10 @@
    "cost": 1.1280842999999998,
    "secs": 238.336,
    "turns": 32,
-   "out_tokens": 17201
+   "out_tokens": 17201,
+   "tool_mix": {
+    "file": 31
+   }
   },
   {
    "qid": "M17",
@@ -6131,7 +7627,11 @@
    "cost": 0.578325,
    "secs": 120.686,
    "turns": 13,
-   "out_tokens": 8392
+   "out_tokens": 8392,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 10
+   }
   },
   {
    "qid": "M17",
@@ -6146,7 +7646,11 @@
    "cost": 0.4133886,
    "secs": 115.516,
    "turns": 14,
-   "out_tokens": 5425
+   "out_tokens": 5425,
+   "tool_mix": {
+    "other": 4,
+    "mcp": 9
+   }
   },
   {
    "qid": "M17",
@@ -6161,7 +7665,11 @@
    "cost": 0.1664237,
    "secs": 26.669,
    "turns": 7,
-   "out_tokens": 1626
+   "out_tokens": 1626,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M17",
@@ -6176,7 +7684,11 @@
    "cost": 0.4867026,
    "secs": 146.435,
    "turns": 11,
-   "out_tokens": 10706
+   "out_tokens": 10706,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 9
+   }
   },
   {
    "qid": "M17",
@@ -6191,7 +7703,11 @@
    "cost": 0.34723475000000004,
    "secs": 89.736,
    "turns": 14,
-   "out_tokens": 6395
+   "out_tokens": 6395,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 10
+   }
   },
   {
    "qid": "M17",
@@ -6206,7 +7722,11 @@
    "cost": 0.3289014,
    "secs": 125.225,
    "turns": 11,
-   "out_tokens": 10289
+   "out_tokens": 10289,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 9
+   }
   },
   {
    "qid": "M17",
@@ -6221,7 +7741,12 @@
    "cost": 0.7390305,
    "secs": 154.735,
    "turns": 21,
-   "out_tokens": 10956
+   "out_tokens": 10956,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 16,
+    "persisted": 2
+   }
   },
   {
    "qid": "M17",
@@ -6236,7 +7761,11 @@
    "cost": 0.47630054999999993,
    "secs": 138.599,
    "turns": 18,
-   "out_tokens": 9939
+   "out_tokens": 9939,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 15
+   }
   },
   {
    "qid": "M17",
@@ -6251,7 +7780,11 @@
    "cost": 0.34066825,
    "secs": 87.567,
    "turns": 14,
-   "out_tokens": 6268
+   "out_tokens": 6268,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 11
+   }
   },
   {
    "qid": "M18",
@@ -6266,7 +7799,10 @@
    "cost": 0.37485535,
    "secs": 110.709,
    "turns": 21,
-   "out_tokens": 7628
+   "out_tokens": 7628,
+   "tool_mix": {
+    "file": 20
+   }
   },
   {
    "qid": "M18",
@@ -6281,7 +7817,10 @@
    "cost": 0.38124925,
    "secs": 112.753,
    "turns": 20,
-   "out_tokens": 6457
+   "out_tokens": 6457,
+   "tool_mix": {
+    "file": 19
+   }
   },
   {
    "qid": "M18",
@@ -6296,7 +7835,10 @@
    "cost": 0.2789019,
    "secs": 81.771,
    "turns": 14,
-   "out_tokens": 4913
+   "out_tokens": 4913,
+   "tool_mix": {
+    "file": 13
+   }
   },
   {
    "qid": "M18",
@@ -6311,7 +7853,11 @@
    "cost": 0.21737265,
    "secs": 31.879,
    "turns": 7,
-   "out_tokens": 1807
+   "out_tokens": 1807,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M18",
@@ -6326,7 +7872,11 @@
    "cost": 0.2382267,
    "secs": 70.738,
    "turns": 8,
-   "out_tokens": 3207
+   "out_tokens": 3207,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 4
+   }
   },
   {
    "qid": "M18",
@@ -6341,7 +7891,11 @@
    "cost": 0.16405219999999998,
    "secs": 31.765,
    "turns": 7,
-   "out_tokens": 2022
+   "out_tokens": 2022,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M18",
@@ -6356,7 +7910,11 @@
    "cost": 0.17831365,
    "secs": 45.905,
    "turns": 7,
-   "out_tokens": 2125
+   "out_tokens": 2125,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M18",
@@ -6371,7 +7929,11 @@
    "cost": 0.1612767,
    "secs": 44.672,
    "turns": 7,
-   "out_tokens": 2709
+   "out_tokens": 2709,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 3
+   }
   },
   {
    "qid": "M18",
@@ -6386,7 +7948,11 @@
    "cost": 0.2560038,
    "secs": 68.733,
    "turns": 11,
-   "out_tokens": 3385
+   "out_tokens": 3385,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 7
+   }
   },
   {
    "qid": "M18",
@@ -6401,7 +7967,11 @@
    "cost": 0.35202435,
    "secs": 39.191,
    "turns": 11,
-   "out_tokens": 2349
+   "out_tokens": 2349,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 8
+   }
   },
   {
    "qid": "M18",
@@ -6416,7 +7986,11 @@
    "cost": 0.1714944,
    "secs": 31.797,
    "turns": 7,
-   "out_tokens": 1556
+   "out_tokens": 1556,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4
+   }
   },
   {
    "qid": "M18",
@@ -6431,7 +8005,11 @@
    "cost": 0.28376969999999996,
    "secs": 37.963,
    "turns": 8,
-   "out_tokens": 2387
+   "out_tokens": 2387,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 5
+   }
   },
   {
    "qid": "M19",
@@ -6446,7 +8024,10 @@
    "cost": 0.6276250999999999,
    "secs": 144.082,
    "turns": 26,
-   "out_tokens": 9517
+   "out_tokens": 9517,
+   "tool_mix": {
+    "file": 25
+   }
   },
   {
    "qid": "M19",
@@ -6461,7 +8042,10 @@
    "cost": 0.37589125,
    "secs": 139.123,
    "turns": 24,
-   "out_tokens": 6874
+   "out_tokens": 6874,
+   "tool_mix": {
+    "file": 23
+   }
   },
   {
    "qid": "M19",
@@ -6476,7 +8060,10 @@
    "cost": 0.51166475,
    "secs": 100.957,
    "turns": 20,
-   "out_tokens": 6937
+   "out_tokens": 6937,
+   "tool_mix": {
+    "file": 19
+   }
   },
   {
    "qid": "M19",
@@ -6491,7 +8078,12 @@
    "cost": 0.1961281,
    "secs": 41.615,
    "turns": 10,
-   "out_tokens": 2176
+   "out_tokens": 2176,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4,
+    "file": 3
+   }
   },
   {
    "qid": "M19",
@@ -6506,7 +8098,11 @@
    "cost": 0.18005254999999998,
    "secs": 46.975,
    "turns": 9,
-   "out_tokens": 1987
+   "out_tokens": 1987,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 6
+   }
   },
   {
    "qid": "M19",
@@ -6521,7 +8117,12 @@
    "cost": 0.27330059999999995,
    "secs": 49.048,
    "turns": 14,
-   "out_tokens": 2941
+   "out_tokens": 2941,
+   "tool_mix": {
+    "other": 2,
+    "file": 3,
+    "mcp": 8
+   }
   },
   {
    "qid": "M19",
@@ -6536,7 +8137,11 @@
    "cost": 0.18359694999999998,
    "secs": 33.748,
    "turns": 10,
-   "out_tokens": 1849
+   "out_tokens": 1849,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 7
+   }
   },
   {
    "qid": "M19",
@@ -6551,7 +8156,11 @@
    "cost": 0.24848889999999996,
    "secs": 93.846,
    "turns": 14,
-   "out_tokens": 3988
+   "out_tokens": 3988,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 12
+   }
   },
   {
    "qid": "M19",
@@ -6566,7 +8175,11 @@
    "cost": 0.18933814999999998,
    "secs": 50.081,
    "turns": 11,
-   "out_tokens": 2577
+   "out_tokens": 2577,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 8
+   }
   },
   {
    "qid": "M19",
@@ -6581,7 +8194,11 @@
    "cost": 0.2266202,
    "secs": 26.843,
    "turns": 8,
-   "out_tokens": 1752
+   "out_tokens": 1752,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 5
+   }
   },
   {
    "qid": "M19",
@@ -6596,7 +8213,11 @@
    "cost": 0.2917062,
    "secs": 56.349,
    "turns": 14,
-   "out_tokens": 2733
+   "out_tokens": 2733,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 11
+   }
   },
   {
    "qid": "M19",
@@ -6611,7 +8232,11 @@
    "cost": 0.34093785,
    "secs": 58.007,
    "turns": 14,
-   "out_tokens": 3201
+   "out_tokens": 3201,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 11
+   }
   },
   {
    "qid": "M20",
@@ -6626,7 +8251,10 @@
    "cost": 0.5871111500000002,
    "secs": 139.51,
    "turns": 24,
-   "out_tokens": 8546
+   "out_tokens": 8546,
+   "tool_mix": {
+    "file": 23
+   }
   },
   {
    "qid": "M20",
@@ -6641,7 +8269,10 @@
    "cost": 0.5492144999999999,
    "secs": 159.251,
    "turns": 21,
-   "out_tokens": 8871
+   "out_tokens": 8871,
+   "tool_mix": {
+    "file": 20
+   }
   },
   {
    "qid": "M20",
@@ -6656,7 +8287,10 @@
    "cost": 0.47027089999999994,
    "secs": 113.3,
    "turns": 17,
-   "out_tokens": 6952
+   "out_tokens": 6952,
+   "tool_mix": {
+    "file": 16
+   }
   },
   {
    "qid": "M20",
@@ -6671,7 +8305,11 @@
    "cost": 0.49294994999999997,
    "secs": 62.871,
    "turns": 13,
-   "out_tokens": 3575
+   "out_tokens": 3575,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 10
+   }
   },
   {
    "qid": "M20",
@@ -6686,7 +8324,11 @@
    "cost": 0.61657135,
    "secs": 112.599,
    "turns": 15,
-   "out_tokens": 5623
+   "out_tokens": 5623,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 12
+   }
   },
   {
    "qid": "M20",
@@ -6701,7 +8343,11 @@
    "cost": 0.6121711000000001,
    "secs": 79.651,
    "turns": 17,
-   "out_tokens": 4686
+   "out_tokens": 4686,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 13
+   }
   },
   {
    "qid": "M20",
@@ -6716,7 +8362,11 @@
    "cost": 0.37104065,
    "secs": 68.176,
    "turns": 9,
-   "out_tokens": 2907
+   "out_tokens": 2907,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 7
+   }
   },
   {
    "qid": "M20",
@@ -6731,7 +8381,11 @@
    "cost": 0.1577215,
    "secs": 34.408,
    "turns": 7,
-   "out_tokens": 2053
+   "out_tokens": 2053,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M20",
@@ -6746,7 +8400,11 @@
    "cost": 0.4782482,
    "secs": 96.44,
    "turns": 14,
-   "out_tokens": 5889
+   "out_tokens": 5889,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 10
+   }
   },
   {
    "qid": "M20",
@@ -6761,7 +8419,11 @@
    "cost": 0.42155915,
    "secs": 68.899,
    "turns": 16,
-   "out_tokens": 3976
+   "out_tokens": 3976,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 13
+   }
   },
   {
    "qid": "M20",
@@ -6776,7 +8438,11 @@
    "cost": 0.31943455,
    "secs": 78.28,
    "turns": 14,
-   "out_tokens": 4447
+   "out_tokens": 4447,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 11
+   }
   },
   {
    "qid": "M20",
@@ -6791,7 +8457,11 @@
    "cost": 0.6553011499999999,
    "secs": 110.937,
    "turns": 22,
-   "out_tokens": 5875
+   "out_tokens": 5875,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 19
+   }
   },
   {
    "qid": "M21",
@@ -6806,7 +8476,10 @@
    "cost": 0.18688454999999995,
    "secs": 47.227,
    "turns": 14,
-   "out_tokens": 2591
+   "out_tokens": 2591,
+   "tool_mix": {
+    "file": 13
+   }
   },
   {
    "qid": "M21",
@@ -6821,7 +8494,10 @@
    "cost": 0.16729105,
    "secs": 59.388,
    "turns": 14,
-   "out_tokens": 2897
+   "out_tokens": 2897,
+   "tool_mix": {
+    "file": 13
+   }
   },
   {
    "qid": "M21",
@@ -6836,7 +8512,10 @@
    "cost": 0.22086435,
    "secs": 70.304,
    "turns": 13,
-   "out_tokens": 3472
+   "out_tokens": 3472,
+   "tool_mix": {
+    "file": 12
+   }
   },
   {
    "qid": "M21",
@@ -6851,7 +8530,11 @@
    "cost": 0.23368485,
    "secs": 37.61,
    "turns": 7,
-   "out_tokens": 2165
+   "out_tokens": 2165,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M21",
@@ -6866,7 +8549,11 @@
    "cost": 0.17293950000000002,
    "secs": 35.304,
    "turns": 8,
-   "out_tokens": 2188
+   "out_tokens": 2188,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 5
+   }
   },
   {
    "qid": "M21",
@@ -6881,7 +8568,11 @@
    "cost": 0.1729851,
    "secs": 31.332,
    "turns": 9,
-   "out_tokens": 2017
+   "out_tokens": 2017,
+   "tool_mix": {
+    "other": 3,
+    "mcp": 5
+   }
   },
   {
    "qid": "M21",
@@ -6896,7 +8587,11 @@
    "cost": 0.17069685,
    "secs": 38.244,
    "turns": 6,
-   "out_tokens": 1839
+   "out_tokens": 1839,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 4
+   }
   },
   {
    "qid": "M21",
@@ -6911,7 +8606,11 @@
    "cost": 0.12150464999999999,
    "secs": 34.472,
    "turns": 6,
-   "out_tokens": 1592
+   "out_tokens": 1592,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M21",
@@ -6926,7 +8625,11 @@
    "cost": 0.15220525,
    "secs": 24.918,
    "turns": 8,
-   "out_tokens": 1430
+   "out_tokens": 1430,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 5
+   }
   },
   {
    "qid": "M21",
@@ -6941,7 +8644,11 @@
    "cost": 0.27118455,
    "secs": 46.204,
    "turns": 12,
-   "out_tokens": 2374
+   "out_tokens": 2374,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 9
+   }
   },
   {
    "qid": "M21",
@@ -6956,7 +8663,11 @@
    "cost": 0.30785490000000004,
    "secs": 52.221,
    "turns": 12,
-   "out_tokens": 2978
+   "out_tokens": 2978,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 9
+   }
   },
   {
    "qid": "M21",
@@ -6971,7 +8682,12 @@
    "cost": 0.54692115,
    "secs": 60.604,
    "turns": 14,
-   "out_tokens": 3049
+   "out_tokens": 3049,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 10,
+    "other": 1
+   }
   },
   {
    "qid": "M22",
@@ -6986,7 +8702,10 @@
    "cost": 0.09264204999999999,
    "secs": 36.882,
    "turns": 6,
-   "out_tokens": 1709
+   "out_tokens": 1709,
+   "tool_mix": {
+    "file": 5
+   }
   },
   {
    "qid": "M22",
@@ -7001,7 +8720,10 @@
    "cost": 0.1424116,
    "secs": 84.576,
    "turns": 8,
-   "out_tokens": 2724
+   "out_tokens": 2724,
+   "tool_mix": {
+    "file": 7
+   }
   },
   {
    "qid": "M22",
@@ -7016,7 +8738,10 @@
    "cost": 0.19779975,
    "secs": 63.169,
    "turns": 9,
-   "out_tokens": 3524
+   "out_tokens": 3524,
+   "tool_mix": {
+    "file": 8
+   }
   },
   {
    "qid": "M22",
@@ -7031,7 +8756,11 @@
    "cost": 0.10717389999999999,
    "secs": 21.959,
    "turns": 7,
-   "out_tokens": 1132
+   "out_tokens": 1132,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M22",
@@ -7046,7 +8775,11 @@
    "cost": 0.07490815,
    "secs": 16.416,
    "turns": 4,
-   "out_tokens": 652
+   "out_tokens": 652,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 2
+   }
   },
   {
    "qid": "M22",
@@ -7061,7 +8794,12 @@
    "cost": 0.1631665,
    "secs": 28.95,
    "turns": 9,
-   "out_tokens": 1669
+   "out_tokens": 1669,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 5,
+    "file": 1
+   }
   },
   {
    "qid": "M22",
@@ -7076,7 +8814,11 @@
    "cost": 0.09933755000000001,
    "secs": 22.125,
    "turns": 7,
-   "out_tokens": 1082
+   "out_tokens": 1082,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M22",
@@ -7091,7 +8833,11 @@
    "cost": 0.11326324999999998,
    "secs": 36.674,
    "turns": 7,
-   "out_tokens": 1264
+   "out_tokens": 1264,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M22",
@@ -7106,7 +8852,11 @@
    "cost": 0.07505665,
    "secs": 10.217,
    "turns": 4,
-   "out_tokens": 601
+   "out_tokens": 601,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 2
+   }
   },
   {
    "qid": "M22",
@@ -7121,7 +8871,12 @@
    "cost": 0.3716971,
    "secs": 41.55,
    "turns": 12,
-   "out_tokens": 2560
+   "out_tokens": 2560,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 8,
+    "persisted": 1
+   }
   },
   {
    "qid": "M22",
@@ -7136,7 +8891,12 @@
    "cost": 0.15755455000000002,
    "secs": 23.618,
    "turns": 7,
-   "out_tokens": 1087
+   "out_tokens": 1087,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3,
+    "persisted": 1
+   }
   },
   {
    "qid": "M22",
@@ -7151,7 +8911,11 @@
    "cost": 0.27840469999999995,
    "secs": 51.565,
    "turns": 15,
-   "out_tokens": 2594
+   "out_tokens": 2594,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 12
+   }
   },
   {
    "qid": "M23",
@@ -7166,7 +8930,10 @@
    "cost": 0.12733595,
    "secs": 45.185,
    "turns": 6,
-   "out_tokens": 1845
+   "out_tokens": 1845,
+   "tool_mix": {
+    "file": 5
+   }
   },
   {
    "qid": "M23",
@@ -7181,7 +8948,10 @@
    "cost": 0.23979725,
    "secs": 55.528,
    "turns": 9,
-   "out_tokens": 2806
+   "out_tokens": 2806,
+   "tool_mix": {
+    "file": 8
+   }
   },
   {
    "qid": "M23",
@@ -7196,7 +8966,10 @@
    "cost": 0.21227255,
    "secs": 49.135,
    "turns": 9,
-   "out_tokens": 3181
+   "out_tokens": 3181,
+   "tool_mix": {
+    "file": 8
+   }
   },
   {
    "qid": "M23",
@@ -7211,7 +8984,11 @@
    "cost": 0.0874944,
    "secs": 23.341,
    "turns": 5,
-   "out_tokens": 846
+   "out_tokens": 846,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "M23",
@@ -7226,7 +9003,11 @@
    "cost": 0.09714515000000001,
    "secs": 21.101,
    "turns": 5,
-   "out_tokens": 1061
+   "out_tokens": 1061,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "M23",
@@ -7241,7 +9022,11 @@
    "cost": 0.12784745,
    "secs": 22.8,
    "turns": 6,
-   "out_tokens": 1063
+   "out_tokens": 1063,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M23",
@@ -7256,7 +9041,11 @@
    "cost": 0.09526085000000001,
    "secs": 21.814,
    "turns": 6,
-   "out_tokens": 1144
+   "out_tokens": 1144,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M23",
@@ -7271,7 +9060,11 @@
    "cost": 0.11346995000000001,
    "secs": 20.834,
    "turns": 5,
-   "out_tokens": 1078
+   "out_tokens": 1078,
+   "tool_mix": {
+    "other": 1,
+    "mcp": 3
+   }
   },
   {
    "qid": "M23",
@@ -7286,7 +9079,11 @@
    "cost": 0.10814375,
    "secs": 19.084,
    "turns": 6,
-   "out_tokens": 1113
+   "out_tokens": 1113,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M23",
@@ -7301,7 +9098,11 @@
    "cost": 0.10574940000000001,
    "secs": 24.368,
    "turns": 6,
-   "out_tokens": 1119
+   "out_tokens": 1119,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "M23",
@@ -7316,7 +9117,11 @@
    "cost": 0.1130639,
    "secs": 16.683,
    "turns": 6,
-   "out_tokens": 899
+   "out_tokens": 899,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "M23",
@@ -7331,7 +9136,11 @@
    "cost": 0.10497904999999999,
    "secs": 21.97,
    "turns": 6,
-   "out_tokens": 1088
+   "out_tokens": 1088,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 3
+   }
   },
   {
    "qid": "M24",
@@ -7346,7 +9155,10 @@
    "cost": 0.6192597500000001,
    "secs": 161.017,
    "turns": 31,
-   "out_tokens": 10612
+   "out_tokens": 10612,
+   "tool_mix": {
+    "file": 30
+   }
   },
   {
    "qid": "M24",
@@ -7361,7 +9173,11 @@
    "cost": 0.27288595,
    "secs": 82.456,
    "turns": 11,
-   "out_tokens": 4407
+   "out_tokens": 4407,
+   "tool_mix": {
+    "file": 9,
+    "persisted": 1
+   }
   },
   {
    "qid": "M24",
@@ -7376,7 +9192,10 @@
    "cost": 0.3629512,
    "secs": 103.115,
    "turns": 15,
-   "out_tokens": 5597
+   "out_tokens": 5597,
+   "tool_mix": {
+    "file": 14
+   }
   },
   {
    "qid": "M24",
@@ -7391,7 +9210,11 @@
    "cost": 0.10542105,
    "secs": 21.766,
    "turns": 6,
-   "out_tokens": 1009
+   "out_tokens": 1009,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M24",
@@ -7406,7 +9229,11 @@
    "cost": 0.08952099999999999,
    "secs": 19.606,
    "turns": 4,
-   "out_tokens": 716
+   "out_tokens": 716,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 1
+   }
   },
   {
    "qid": "M24",
@@ -7421,7 +9248,11 @@
    "cost": 0.11072415,
    "secs": 17.113,
    "turns": 5,
-   "out_tokens": 870
+   "out_tokens": 870,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 2
+   }
   },
   {
    "qid": "M24",
@@ -7436,7 +9267,11 @@
    "cost": 0.12697445000000002,
    "secs": 19.334,
    "turns": 6,
-   "out_tokens": 1057
+   "out_tokens": 1057,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M24",
@@ -7451,7 +9286,11 @@
    "cost": 0.11101159999999999,
    "secs": 29.85,
    "turns": 6,
-   "out_tokens": 1310
+   "out_tokens": 1310,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M24",
@@ -7466,7 +9305,11 @@
    "cost": 0.17449004999999998,
    "secs": 30.125,
    "turns": 7,
-   "out_tokens": 1686
+   "out_tokens": 1686,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4
+   }
   },
   {
    "qid": "M24",
@@ -7481,7 +9324,11 @@
    "cost": 0.16164089999999998,
    "secs": 27.129,
    "turns": 9,
-   "out_tokens": 1469
+   "out_tokens": 1469,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 6
+   }
   },
   {
    "qid": "M24",
@@ -7496,7 +9343,11 @@
    "cost": 0.10634755,
    "secs": 25.427,
    "turns": 8,
-   "out_tokens": 1187
+   "out_tokens": 1187,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 5
+   }
   },
   {
    "qid": "M24",
@@ -7511,7 +9362,12 @@
    "cost": 0.28225174999999997,
    "secs": 50.466,
    "turns": 13,
-   "out_tokens": 2347
+   "out_tokens": 2347,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 8,
+    "persisted": 2
+   }
   },
   {
    "qid": "M25",
@@ -7526,7 +9382,10 @@
    "cost": 0.14765205,
    "secs": 49.158,
    "turns": 9,
-   "out_tokens": 2262
+   "out_tokens": 2262,
+   "tool_mix": {
+    "file": 8
+   }
   },
   {
    "qid": "M25",
@@ -7541,7 +9400,10 @@
    "cost": 0.14418134999999999,
    "secs": 67.326,
    "turns": 9,
-   "out_tokens": 2674
+   "out_tokens": 2674,
+   "tool_mix": {
+    "file": 8
+   }
   },
   {
    "qid": "M25",
@@ -7556,7 +9418,10 @@
    "cost": 0.37701179999999995,
    "secs": 109.671,
    "turns": 18,
-   "out_tokens": 6163
+   "out_tokens": 6163,
+   "tool_mix": {
+    "file": 17
+   }
   },
   {
    "qid": "M25",
@@ -7571,7 +9436,11 @@
    "cost": 0.1407255,
    "secs": 22.732,
    "turns": 6,
-   "out_tokens": 1236
+   "out_tokens": 1236,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M25",
@@ -7586,7 +9455,11 @@
    "cost": 0.35288200000000003,
    "secs": 66.592,
    "turns": 10,
-   "out_tokens": 4412
+   "out_tokens": 4412,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 7
+   }
   },
   {
    "qid": "M25",
@@ -7601,7 +9474,12 @@
    "cost": 0.19940909999999998,
    "secs": 31.52,
    "turns": 8,
-   "out_tokens": 1687
+   "out_tokens": 1687,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 4,
+    "file": 1
+   }
   },
   {
    "qid": "M25",
@@ -7616,7 +9494,11 @@
    "cost": 0.12939675,
    "secs": 22.0,
    "turns": 6,
-   "out_tokens": 1285
+   "out_tokens": 1285,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 3
+   }
   },
   {
    "qid": "M25",
@@ -7631,7 +9513,11 @@
    "cost": 0.32673189999999996,
    "secs": 50.219,
    "turns": 10,
-   "out_tokens": 2408
+   "out_tokens": 2408,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 7
+   }
   },
   {
    "qid": "M25",
@@ -7646,7 +9532,11 @@
    "cost": 0.1950502,
    "secs": 29.475,
    "turns": 8,
-   "out_tokens": 1968
+   "out_tokens": 1968,
+   "tool_mix": {
+    "other": 2,
+    "mcp": 5
+   }
   },
   {
    "qid": "M25",
@@ -7661,7 +9551,11 @@
    "cost": 0.3837184,
    "secs": 50.404,
    "turns": 9,
-   "out_tokens": 2636
+   "out_tokens": 2636,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 6
+   }
   },
   {
    "qid": "M25",
@@ -7676,7 +9570,12 @@
    "cost": 0.2575887,
    "secs": 41.723,
    "turns": 8,
-   "out_tokens": 1816
+   "out_tokens": 1816,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 4,
+    "persisted": 1
+   }
   },
   {
    "qid": "M25",
@@ -7691,7 +9590,11 @@
    "cost": 0.2624178,
    "secs": 44.566,
    "turns": 8,
-   "out_tokens": 2907
+   "out_tokens": 2907,
+   "tool_mix": {
+    "skill": 1,
+    "cli": 5
+   }
   }
  ]
 }
