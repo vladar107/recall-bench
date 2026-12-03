@@ -1,0 +1,8 @@
+schema = "https://github.com/ASSERT-KTH/assert-research-agent/blob/main/schemas/audit-v1.json"
+
+[paper]
+tex = ["paper/main.tex"]
+
+[results]
+files = ["results/*.json"]
+instruments = ["paper/analysis.py"]

@@ -7,3 +7,4 @@ combined.csv
 runhome/.claude/projects/
 *.err
 __pycache__/
+paper/build/
