@@ -2,11 +2,8 @@
  "part": "pooled",
  "totals": {
   "machines": 4,
-  "v2_machines": 4,
-  "submissions": 5,
-  "v2_submissions": 4,
+  "runs": 5,
   "questions": 160,
-  "v2_questions": 119,
   "judged_runs": 1792,
   "by_protocol": {
    "v1-dual-provenance": {
@@ -22,6 +19,82 @@
   }
  },
  "primary": {
+  "mcp_vs_files": {
+   "diff": 0.0458,
+   "ci": [
+    -0.0014,
+    0.0848
+   ],
+   "question_pairs": 160,
+   "machines": 4,
+   "question_pairs_by_machine": {
+    "76e5ed2a991d": 37,
+    "88644446d28c": 75,
+    "88e4e3364e80": 32,
+    "f30508862c36": 16
+   }
+  },
+  "mcp_vs_skill": {
+   "diff": 0.0135,
+   "ci": [
+    -0.0091,
+    0.0478
+   ],
+   "question_pairs": 160,
+   "machines": 4,
+   "question_pairs_by_machine": {
+    "76e5ed2a991d": 37,
+    "88644446d28c": 75,
+    "88e4e3364e80": 32,
+    "f30508862c36": 16
+   }
+  },
+  "hybrid_vs_files": {
+   "diff": 0.024,
+   "ci": [
+    -0.0566,
+    0.0747
+   ],
+   "question_pairs": 160,
+   "machines": 4,
+   "question_pairs_by_machine": {
+    "76e5ed2a991d": 37,
+    "88644446d28c": 75,
+    "88e4e3364e80": 32,
+    "f30508862c36": 16
+   }
+  }
+ },
+ "stratified": {
+  "mcp_vs_files": {
+   "diff": 0.0458,
+   "ci": [
+    0.0156,
+    0.076
+   ],
+   "question_pairs": 160,
+   "machines": 4
+  },
+  "mcp_vs_skill": {
+   "diff": 0.0135,
+   "ci": [
+    -0.0073,
+    0.0344
+   ],
+   "question_pairs": 160,
+   "machines": 4
+  },
+  "hybrid_vs_files": {
+   "diff": 0.024,
+   "ci": [
+    -0.0115,
+    0.0604
+   ],
+   "question_pairs": 160,
+   "machines": 4
+  }
+ },
+ "v2_only": {
   "mcp_vs_files": {
    "diff": 0.0308,
    "ci": [
@@ -68,139 +141,46 @@
    }
   }
  },
- "stratified": {
-  "mcp_vs_files": {
-   "diff": 0.0308,
-   "ci": [
-    0.0014,
-    0.0616
-   ],
-   "question_pairs": 119,
-   "machines": 4
-  },
-  "mcp_vs_skill": {
-   "diff": 0.0126,
-   "ci": [
-    -0.0112,
-    0.0378
-   ],
-   "question_pairs": 119,
-   "machines": 4
-  },
-  "hybrid_vs_files": {
-   "diff": 0.0014,
-   "ci": [
-    -0.0378,
-    0.0406
-   ],
-   "question_pairs": 119,
-   "machines": 4
-  }
- },
- "sensitivity": {
-  "substituted_machine": "88644446d28c",
-  "mcp_vs_files": {
-   "diff": 0.0463,
-   "ci": [
-    -0.0027,
-    0.1007
-   ],
-   "question_pairs": 126,
-   "machines": 4
-  },
-  "mcp_vs_skill": {
-   "diff": 0.0185,
-   "ci": [
-    -0.0073,
-    0.0535
-   ],
-   "question_pairs": 126,
-   "machines": 4
-  },
-  "hybrid_vs_files": {
-   "diff": 0.0172,
-   "ci": [
-    -0.056,
-    0.0865
-   ],
-   "question_pairs": 126,
-   "machines": 4
-  }
- },
- "same_machine": {
-  "machine_id": "88644446d28c",
-  "v1": {
-   "protocol": "v1-dual-provenance",
-   "accuracy": {
-    "mcp": 0.8821,
-    "skill": 0.8659,
-    "hybrid": 0.8821,
-    "files": 0.7927
-   },
-   "mcp_vs_files": {
-    "diff": 0.0894,
-    "ci": [
-     0.0122,
-     0.1748
-    ],
-    "p": 0.0483
-   }
-  },
-  "v2": {
-   "protocol": "v2-hybrid-curation-dual-verify",
-   "accuracy": {
-    "mcp": 0.9069,
-    "skill": 0.9118,
-    "hybrid": 0.9118,
-    "files": 0.8627
-   },
-   "mcp_vs_files": {
-    "diff": 0.0441,
-    "ci": [
-     -0.0049,
-     0.098
-    ],
-    "p": 0.15164
-   }
-  }
- },
  "efficiency": {
   "median_cost": {
-   "mcp": 0.1096,
-   "skill": 0.1647,
-   "hybrid": 0.1196,
-   "files": 0.1645
+   "mcp": 0.1133,
+   "skill": 0.1706,
+   "hybrid": 0.1278,
+   "files": 0.1905
   },
   "median_secs": {
-   "mcp": 21.276,
-   "skill": 23.993,
-   "hybrid": 24.109,
-   "files": 51.156
+   "mcp": 22.446,
+   "skill": 26.483,
+   "hybrid": 26.391,
+   "files": 59.5
   },
   "ratios": {
    "latency_files_over_mcp": {
-    "pooled": 2.4044,
+    "pooled": 2.6508,
     "min": 1.8239,
     "max": 4.0513
    },
    "latency_skill_over_mcp": {
-    "pooled": 1.1277,
+    "pooled": 1.1799,
     "min": 0.8867,
     "max": 1.677
    },
    "cost_files_over_mcp": {
-    "pooled": 1.5017,
+    "pooled": 1.6819,
     "min": 1.4611,
-    "max": 2.1645
+    "max": 2.2912
    },
    "cost_skill_over_mcp": {
-    "pooled": 1.5031,
+    "pooled": 1.5063,
     "min": 1.2194,
     "max": 1.7816
    }
   },
+  "runs": 5,
   "machines": 4,
+  "runs_mcp_faster_than_files": 5,
   "machines_mcp_faster_than_files": 4,
+  "runs_mcp_cheaper_than_files": 5,
   "machines_mcp_cheaper_than_files": 4
  },
  "provenance": {
@@ -238,8 +218,8 @@
     "sha256": "5afa74a4296ca111a1172845e91dff4a921a8abf1b0d6280407e5675fa1e7c52"
    }
   ],
-  "commit": "a18f6d8394bce2422a9f1b605df9b69cf1b35c75",
-  "now": "2026-12-03T15:34:56+00:00",
+  "commit": "13a9bd0004ac17c15a061ff7a8471e6fcc7c308e",
+  "now": "2026-12-03T15:42:28+00:00",
   "osaudit": "0.7.0"
  }
 }
