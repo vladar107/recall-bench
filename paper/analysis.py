@@ -25,6 +25,7 @@ from datetime import date, timedelta
 
 ARMS = ['mcp', 'skill', 'hybrid', 'files']
 PAIRS = [('mcp', 'files'), ('mcp', 'skill'), ('hybrid', 'files'), ('skill', 'files')]
+POOLED_PAIRS = PAIRS[:3]
 METRICS = ['score', 'cost', 'secs']
 CATS = ['needle', 'session-read', 'aggregate', 'multi-session', 'decision-recall']
 SYNTHESIS = ('aggregate', 'multi-session')
@@ -38,6 +39,7 @@ def ratio(a, b): return a / b if a is not None and b else None
 def is_v2(s): return s.get('config', {}).get('protocol', 'v1').startswith('v2')
 def run_id(s): return f"m{s['machine_id']}_{'v2' if is_v2(s) else 'v1'}"
 def graded(s): return [r for r in s['runs'] if r.get('score') is not None]
+def unscored(s): return sum(1 for r in s['runs'] if r.get('score') is None and not r.get('dnf'))
 def pair_key(pair): return f'{pair[0]}_vs_{pair[1]}'
 def sel(rows, arm, cat='overall'): return [r for r in rows if r['arm'] == arm and cat in ('overall', r['category'])]
 def tool(r, kind): return r.get('tool_mix', {}).get(kind, 0)
@@ -109,6 +111,7 @@ def arm_table(s, ci):
         if not x:
             continue
         score, cost = sum(r['score'] for r in x), sum(r['cost'] for r in x)
+        max_secs = max(r['secs'] for r in x)
         out[a] = {
             'runs': len(x),
             'accuracy': score / len(x),
@@ -119,6 +122,9 @@ def arm_table(s, ci):
             'median_secs': med([r['secs'] for r in x]),
             'median_turns': med([r['turns'] for r in x]),
             'cost_per_correct': ratio(cost, score),
+            'max_secs': max_secs,
+            'max_minutes': max_secs / 60,
+            'max_cost': max(r['cost'] for r in x),
         }
     return out
 
@@ -128,6 +134,12 @@ def efficiency_ratios(rows):
             'latency_skill_over_mcp': ratio(m['skill', 'secs'], m['mcp', 'secs']),
             'cost_files_over_mcp': ratio(m['files', 'cost'], m['mcp', 'cost']),
             'cost_skill_over_mcp': ratio(m['skill', 'cost'], m['mcp', 'cost'])}
+
+def run_ratios(rows, arms):
+    def v(a, k): return arms.get(a, {}).get(k)
+    return {**efficiency_ratios(rows),
+            'turns_skill_over_mcp': ratio(v('skill', 'median_turns'), v('mcp', 'median_turns')),
+            'cost_per_correct_files_over_mcp': ratio(v('files', 'cost_per_correct'), v('mcp', 'cost_per_correct'))}
 
 def categories(rows, fields):
     out = {}
@@ -174,10 +186,6 @@ def part_pilot(subs):
     ci, paired = study_stats(s)
     arms = arm_table(s, ci)
     for a, t in arms.items():
-        x = sel(rows, a)
-        t['max_secs'] = max(r['secs'] for r in x)
-        t['max_minutes'] = t['max_secs'] / 60
-        t['max_cost'] = max(r['cost'] for r in x)
         for metric in ('cost', 'secs'):
             est, lo, hi = ci[a, metric]
             t[f'question_median_{metric}'] = {'estimate': est, 'ci': [lo, hi]}
@@ -190,14 +198,13 @@ def part_pilot(subs):
         'source': {'machine_id': s['machine_id'], 'protocol': s['config'].get('protocol'), 'date': s['date']},
         'bank': bank(s),
         'runs': {'judged': len(rows), 'reps': s['config']['reps'],
+                 'unscored': unscored(s),
                  'dnf': sum(1 for r in rows if r.get('dnf')),
                  'dnf_files_synthesis': sum(1 for r in rows if r.get('dnf') and r['arm'] == 'files'
                                             and r['category'] in SYNTHESIS)},
         'arms': arms,
         'paired': paired,
-        'ratios': {**efficiency_ratios(rows),
-                   'cost_per_correct_files_over_mcp': ratio(arms['files']['cost_per_correct'],
-                                                            arms['mcp']['cost_per_correct']),
+        'ratios': {**run_ratios(rows, arms),
                    'latency_skill_minus_mcp_secs': arms['skill']['median_secs'] - arms['mcp']['median_secs'],
                    'aggregate_accuracy_mcp_minus_files': cats['aggregate']['mcp']['accuracy']
                                                          - cats['aggregate']['files']['accuracy']},
@@ -221,14 +228,16 @@ def part_machines(subs):
     for s in subs:
         rows = graded(s)
         ci, paired = study_stats(s)
+        arms = arm_table(s, ci)
         out[run_id(s)] = {
             'machine_id': s['machine_id'], 'protocol': s['config'].get('protocol'), 'date': s['date'],
             'n_questions': len(s['questions']), 'reps': s['config']['reps'], 'judged_runs': len(rows),
-            'arms': arm_table(s, ci),
+            'unscored_runs': unscored(s),
+            'arms': arms,
             'paired': paired,
             'categories': {c: {a: v['accuracy'] for a, v in cell.items()}
                            for c, cell in categories(rows, ACCURACY).items()},
-            'ratios': efficiency_ratios(rows),
+            'ratios': run_ratios(rows, arms),
         }
     return {'part': 'machines', 'runs': out}
 
@@ -252,13 +261,19 @@ def cluster_boot(rng, by_m, resample_machines, n=10000):
     return {'diff': mean(pooled), 'ci': [boots[int(0.025*n)], boots[int(0.975*n)]],
             'question_pairs': len(pooled), 'machines': len(machines)}
 
-def contrasts(subs, resample_machines):
-    """Pair order and draw order match aggregate_submissions.py; skill-files is drawn last."""
+def contrasts(subs, resample_machines, by_machine=False):
+    """Pair order and draw order match aggregate_submissions.py, which draws skill-files
+    last, so leaving that pair out keeps the other three CIs unchanged."""
     rng = random.Random(POOLED_SEED)
     out = {}
-    for pair in PAIRS:
+    for pair in POOLED_PAIRS:
         by_m = {s['machine_id']: qdiffs(s, pair) for s in subs}
-        out[pair_key(pair)] = cluster_boot(rng, {m: d for m, d in by_m.items() if d}, resample_machines)
+        by_m = {m: d for m, d in by_m.items() if d}
+        if not by_m:
+            continue
+        out[pair_key(pair)] = cluster_boot(rng, by_m, resample_machines)
+        if by_machine:
+            out[pair_key(pair)]['question_pairs_by_machine'] = {m: len(d) for m, d in by_m.items()}
     return out
 
 def part_pooled(subs):
@@ -269,38 +284,46 @@ def part_pooled(subs):
     rows = [r for s in v2 for r in graded(s)]
     pooled_ratios = efficiency_ratios(rows)
     per_machine = [efficiency_ratios(graded(s)) for s in v2]
+    known = {k: [m[k] for m in per_machine if m[k] is not None] for k in pooled_ratios}
     out = {'part': 'pooled', 'totals': {
         'machines': len({s['machine_id'] for s in subs}),
+        'v2_machines': len({s['machine_id'] for s in v2}),
         'submissions': len(subs), 'v2_submissions': len(v2),
         'questions': sum(len(s['questions']) for s in subs),
+        'v2_questions': sum(len(s['questions']) for s in v2),
         'judged_runs': sum(len(graded(s)) for s in subs),
         'by_protocol': {p: {'submissions': len(g), 'questions': sum(len(s['questions']) for s in g),
                             'judged_runs': sum(len(graded(s)) for s in g)}
                         for p in sorted({s['config'].get('protocol', 'v1') for s in subs})
                         for g in [[s for s in subs if s['config'].get('protocol', 'v1') == p]]}}}
-    out['primary'] = contrasts(v2, resample_machines=True)
+    out['primary'] = contrasts(v2, resample_machines=True, by_machine=True)
     out['stratified'] = contrasts(v2, resample_machines=False)
     if pilots:
         pilot = pilots[0]
         twin = [s for s in v2 if s['machine_id'] == pilot['machine_id']]
-        if twin:
-            out['sensitivity'] = {'substituted_machine': pilot['machine_id'], **contrasts(
-                [pilot if s is twin[0] else s for s in v2], resample_machines=True)}
-            same = {}
-            for label, s in (('v1', pilot), ('v2', twin[0])):
-                _, paired = study_stats(s)
-                same[label] = {'protocol': s['config'].get('protocol'),
-                               'accuracy': {a: mean([r['score'] for r in sel(graded(s), a)]) for a in ARMS},
-                               'mcp_vs_files': paired['mcp_vs_files']['score']}
-            out['same_machine'] = {'machine_id': pilot['machine_id'], **same}
+        if not twin:
+            sys.exit(f"pooled: the pilot's machine {pilot['machine_id']} has no v2 submission, "
+                     'so sensitivity and same_machine cannot be computed; pass its v2 file or drop the pilot')
+        out['sensitivity'] = {'substituted_machine': pilot['machine_id'], **contrasts(
+            [pilot if s is twin[0] else s for s in v2], resample_machines=True)}
+        same = {}
+        for label, s in (('v1', pilot), ('v2', twin[0])):
+            _, paired = study_stats(s)
+            same[label] = {'protocol': s['config'].get('protocol'),
+                           'accuracy': {a: mean([r['score'] for r in sel(graded(s), a)]) for a in ARMS},
+                           'mcp_vs_files': paired.get('mcp_vs_files', {}).get('score')}
+        out['same_machine'] = {'machine_id': pilot['machine_id'], **same}
+    def mcp_below_files(k):
+        meds = [(arm_med(graded(s), 'mcp', k), arm_med(graded(s), 'files', k)) for s in v2]
+        return sum(1 for m, f in meds if m is not None and f is not None and m < f)
     out['efficiency'] = {
         'median_cost': {a: arm_med(rows, a, 'cost') for a in ARMS},
         'median_secs': {a: arm_med(rows, a, 'secs') for a in ARMS},
-        'ratios': {k: {'pooled': v, 'min': min(m[k] for m in per_machine), 'max': max(m[k] for m in per_machine)}
+        'ratios': {k: {'pooled': v, 'min': min(known[k], default=None), 'max': max(known[k], default=None)}
                    for k, v in pooled_ratios.items()},
         'machines': len(v2),
-        'machines_mcp_faster_than_files': sum(1 for s in v2 if arm_med(graded(s), 'mcp', 'secs') < arm_med(graded(s), 'files', 'secs')),
-        'machines_mcp_cheaper_than_files': sum(1 for s in v2 if arm_med(graded(s), 'mcp', 'cost') < arm_med(graded(s), 'files', 'cost')),
+        'machines_mcp_faster_than_files': mcp_below_files('secs'),
+        'machines_mcp_cheaper_than_files': mcp_below_files('cost'),
     }
     return out
 
