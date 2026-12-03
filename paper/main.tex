@@ -55,7 +55,7 @@ command-line interface (Skill), direct file search (Files), and a hybrid. The
 data are the real coding-agent histories of four machines, with a 41-question
 pilot and four replications under a stricter protocol that admits a question
 only if its reference answer is confirmed through both the raw files and the
-index. Across 1{,}792 cold, tool-isolated runs of \texttt{claude-sonnet-5},
+index. Across 1,792 cold, tool-isolated runs of \texttt{claude-sonnet-5},
 graded blind by \texttt{claude-opus-4-8}, the index made the agent faster and
 cheaper on every machine. Pooled over the replications, raw-file search took
 2.4$\times$ the median latency of MCP (1.8--4.1$\times$ across machines) and
@@ -123,7 +123,7 @@ Contributions:
         keeps every user's history local (\S\ref{sec:method},
         \S\ref{sec:call}).
   \item A four-arm comparison on four real corpora, with one pilot and four
-        replication runs, 160 verified questions, and 1{,}792 runs in all.
+        replication runs, 160 verified questions, and 1,792 runs in all.
         Paired per-question contrasts are pooled by a two-level cluster
         bootstrap (\S\ref{sec:results}). The pooled MCP vs.\ Files accuracy
         difference is +3.1 pp [$-0.4$, +7.0], not distinguishable from
@@ -244,7 +244,7 @@ Files  & raw transcripts & \texttt{grep}, \texttt{jq}, file reads & MCP absent; 
 \end{tabular}
 \caption{The four arms. Every run is a cold, headless agent process
 (Claude Code \texttt{claude -p}, model \texttt{claude-sonnet-5}) with an arm-specific
-system prompt, a tool allowlist, a 40-turn cap, and JSON output capturing
+system prompt, a tool allowlist, a forty-turn cap, and JSON output capturing
 exact cost and latency.}
 \label{tab:arms}
 \end{table}
@@ -350,9 +350,9 @@ isolation in the v2 runs rests on the allowlists alone.
 \paragraph{Inference.} The analysis distinguishes three levels.
 
 \emph{Per run.} Uncertainty is estimated by a cluster bootstrap over
-questions (per-question means across repetitions; 10{,}000 resamples), and arm
+questions (per-question means across repetitions; 10,000 resamples), and arm
 contrasts by paired two-sided permutation tests on per-question means
-(20{,}000 permutations).
+(20,000 permutations).
 
 \emph{Pooled (primary).} For each v2 run and each question, the paired
 contrast is the difference between two arms' per-question mean scores. The
@@ -881,7 +881,7 @@ replications are the clearest way to settle it.
 
 Under the author's direction, Claude-family agents implemented the benchmark
 harness, curated and cross-verified the question banks, executed all
-1{,}792 benchmark runs, performed the blind grading, and assisted in
+1,792 benchmark runs, performed the blind grading, and assisted in
 drafting this manuscript. The owner of machine C executed the runs on that
 machine with the same kit. The author designed the experiment, made all
 methodological decisions, reviewed the results and analyses, and takes sole
