@@ -356,30 +356,30 @@ even number of observations, the analysis uses the upper median throughout.
 \toprule
 Run & Arm & Accuracy [95\% CI] & DNF & Med.\ cost & Med.\ latency & Med.\ turns \\
 \midrule
-A1 & MCP    & 88.2 [81.7, 94.3] & 0 & \$0.12 & 30 & 6 \\
-   & Skill  & 86.6 [79.7, 92.7] & 0 & \$0.20 & 34 & 8 \\
-   & Hybrid & 88.2 [81.3, 93.9] & 0 & \$0.16 & 34 & 8 \\
-   & Files  & 79.3 [69.5, 88.2] & 2 & \$0.27 & 85 & 13 \\
+A1 & MCP    & 88.2 [81.7, 94.3] & 0 & \$0.12 & 29.7 & 6 \\
+   & Skill  & 86.6 [79.7, 92.7] & 0 & \$0.20 & 33.5 & 8 \\
+   & Hybrid & 88.2 [81.3, 93.9] & 0 & \$0.16 & 33.8 & 8 \\
+   & Files  & 79.3 [69.5, 88.2] & 2 & \$0.27 & 84.7 & 13 \\
 \midrule
-A2 & MCP    & 90.7 [84.3, 96.1] & 0 & \$0.12 & 25 & 6 \\
-   & Skill  & 91.2 [85.3, 96.1] & 0 & \$0.21 & 32 & 7 \\
-   & Hybrid & 91.2 [85.3, 96.1] & 0 & \$0.14 & 29 & 7 \\
-   & Files  & 86.3 [79.4, 92.7] & 2 & \$0.20 & 57 & 10 \\
+A2 & MCP    & 90.7 [84.3, 96.1] & 0 & \$0.12 & 24.7 & 6 \\
+   & Skill  & 91.2 [85.3, 96.1] & 0 & \$0.21 & 31.7 & 7 \\
+   & Hybrid & 91.2 [85.3, 96.1] & 0 & \$0.14 & 29.3 & 7 \\
+   & Files  & 86.3 [79.4, 92.7] & 2 & \$0.20 & 56.6 & 10 \\
 \midrule
-B  & MCP    & 97.3 [94.6, 99.6] & 0 & \$0.08 & 22 & 6 \\
-   & Skill  & 97.3 [94.6, 99.6] & 0 & \$0.13 & 19 & 6 \\
-   & Hybrid & 94.6 [90.5, 98.2] & 0 & \$0.10 & 24 & 6 \\
-   & Files  & 97.3 [94.6, 99.6] & 0 & \$0.12 & 40 & 8 \\
+B  & MCP    & 97.3 [94.6, 99.6] & 0 & \$0.08 & 21.8 & 6 \\
+   & Skill  & 97.3 [94.6, 99.6] & 0 & \$0.13 & 19.4 & 6 \\
+   & Hybrid & 94.6 [90.5, 98.2] & 0 & \$0.10 & 24.4 & 6 \\
+   & Files  & 97.3 [94.6, 99.6] & 0 & \$0.12 & 39.8 & 8 \\
 \midrule
-C  & MCP    & 100.0 [100.0, 100.0] & 0 & \$0.14 & 20 & 5 \\
-   & Skill  & 100.0 [100.0, 100.0] & 0 & \$0.17 & 21 & 7 \\
-   & Hybrid & 90.6 [75.0, 100.0] & 0 & \$0.13 & 15 & 4 \\
-   & Files  & 96.9 [90.6, 100.0] & 0 & \$0.31 & 52 & 11 \\
+C  & MCP    & 100.0 [100.0, 100.0] & 0 & \$0.14 & 20.4 & 5 \\
+   & Skill  & 100.0 [100.0, 100.0] & 0 & \$0.17 & 20.7 & 7 \\
+   & Hybrid & 90.6 [75.0, 100.0] & 0 & \$0.13 & 15.4 & 4 \\
+   & Files  & 96.9 [90.6, 100.0] & 0 & \$0.31 & 51.6 & 11 \\
 \midrule
-D  & MCP    & 86.5 [77.1, 93.8] & 0 & \$0.11 & 14 & 5 \\
-   & Skill  & 81.2 [70.3, 90.6] & 0 & \$0.17 & 23 & 7 \\
-   & Hybrid & 82.8 [72.4, 92.2] & 0 & \$0.11 & 14 & 5 \\
-   & Files  & 81.2 [71.9, 90.1] & 0 & \$0.17 & 55 & 8 \\
+D  & MCP    & 86.5 [77.1, 93.8] & 0 & \$0.11 & 13.7 & 5 \\
+   & Skill  & 81.2 [70.3, 90.6] & 0 & \$0.17 & 22.9 & 7 \\
+   & Hybrid & 82.8 [72.4, 92.2] & 0 & \$0.11 & 14.2 & 5 \\
+   & Files  & 81.2 [71.9, 90.1] & 0 & \$0.17 & 55.3 & 8 \\
 \bottomrule
 \end{tabular}
 \caption{Per-run results by arm. Accuracy is the mean judge score with a
@@ -423,7 +423,7 @@ slower or more expensive.}
 
 In all five runs, on all four machines, the MCP arm had a lower median
 latency and a lower median cost than the Files arm (Table~\ref{tab:eff}).
-Pooled over all five runs, the median agent run took 22~s with MCP and 60~s
+Pooled over all five runs, the median agent run took 22.4~s with MCP and 59.5~s
 with Files, and it cost \$0.11 against \$0.19. The corresponding Files/MCP
 ratios are 2.7$\times$ for latency (1.8--4.1$\times$ across runs) and
 1.7$\times$ for cost (1.5--2.3$\times$). The per-run paired permutation tests
@@ -431,9 +431,9 @@ on latency and cost give $p<10^{-4}$ in every run except C, the 16-question
 single-repetition run ($p=0.0005$ for latency, $p=0.00055$ for cost).
 
 The tails differ more than the medians. The slowest single run in every arm
-came from A1: 313~s for MCP, 398~s for Skill, 410~s for Hybrid, and 701~s
+came from A1: 312.6~s for MCP, 398.2~s for Skill, 410.0~s for Hybrid, and 700.9~s
 (11.7 minutes) for Files. In the other runs, the slowest Files run took
-582~s (D), against at most 194~s for any MCP run (A2). The most expensive
+582.5~s (D), against at most 194.3~s for any MCP run (A2). The most expensive
 single runs were \$1.32 for MCP (A2), \$1.82 for Skill, \$1.43 for Hybrid,
 and \$1.70 for Files (all three in A1). The ratios vary between runs:
 latency from 1.8$\times$ on B to 4.1$\times$ on D, and cost from 1.5$\times$
