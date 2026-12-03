@@ -5,11 +5,14 @@ grep over raw transcripts?** This benchmark measures it *on your machine, with
 your real history*, and takes ~2 hours of unattended runtime.
 
 It accompanies the preprint *"MCP, Skill, or Grep? A Controlled Comparison
-of Memory Access for Coding Agents"* (Ramazaev, 2026). The original
-study (one corpus, 492 runs) found an indexed interface **2.8× faster, 2.3×
-cheaper, and +9 pp more accurate** than raw-file search — with the accuracy
-gap concentrated in synthesis workloads. One corpus proves little.
-**Replications on other people's corpora are what this repo is for.**
+of Memory Access for Coding Agents"* (Ramazaev, 2026). Across four
+protocol-v2 runs (Sonnet 5 agent, Opus 4.8 judge), MCP had lower median
+latency and cost than raw-file search on every machine. Pooled, raw files took
+**2.4× as long** (1.8–4.1× across machines) and cost **1.5× as much**
+(1.5–2.2×). The +8.9 pp accuracy gain seen in the pilot shrank to +3.1 pp
+(95% CI [−0.4, +7.0]), which cannot be told apart from zero. Four corpora
+prove little more; **replications on other people's corpora are what this repo
+is for.**
 
 ## What it does
 
@@ -124,6 +127,15 @@ variation. Submissions from pre-v2 protocols (including the original study,
 [`submissions/pilot-m0.json`](submissions/pilot-m0.json)) are displayed
 per-machine but excluded from the pooled statistics. It also writes
 `combined.csv` (one row per run across all machines) for your own analysis.
+
+## Paper
+
+The LaTeX source is [`paper/main.tex`](paper/main.tex). Every number it prints
+comes from [`paper/analysis.py`](paper/analysis.py) run over the files in
+`submissions/` (not `submissions/opus-5-5/`). The results are stored with
+provenance in `results/` and checked by
+[osaudit](https://github.com/ASSERT-KTH/osaudit). `make` regenerates the
+results and the PDF; `make audit` runs the check.
 
 ## Runs on other models
 
