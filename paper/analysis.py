@@ -13,9 +13,10 @@ pooled    Cross-machine accuracy contrasts over all runs: two-level
           machine->question cluster bootstrap (port of aggregate_submissions.py,
           seed 7) whose machine clusters hold every run on that machine, a
           machines-fixed stratified CI, the same bootstrap over v2 runs only
-          (the rule published in July 2026), plus pooled efficiency and
-          question-weighted accuracy by category with its MCP - Files contrast
-          (same two-level bootstrap, seed 8).
+          (the rule published in July 2026), plus pooled efficiency (medians,
+          ratios, and cost per correct answer per arm) and question-weighted
+          accuracy by category with its MCP - Files contrast (same two-level
+          bootstrap, seed 8).
 
 Reads only the files named; prints one JSON object on stdout.
 Medians are upper medians: sorted(xs)[len(xs)//2].
@@ -269,6 +270,8 @@ def part_pooled(subs):
         'machines_mcp_faster_than_files': machines_faster,
         'runs_mcp_cheaper_than_files': runs_cheaper,
         'machines_mcp_cheaper_than_files': machines_cheaper,
+        'cost_per_correct': {a: ratio(sum(r['cost'] for r in sel(rows, a)), sum(r['score'] for r in sel(rows, a)))
+                             for a in ARMS},
     }
     out['categories'] = pooled_categories(subs)
     return out
