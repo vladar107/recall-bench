@@ -35,13 +35,13 @@ command-line interface (Skill), direct file search (Files), and a hybrid. The
 data are the real coding-agent histories of four machines. Five benchmark runs
 on these machines asked 160 verified questions. Across 1,792 cold,
 tool-isolated agent runs of \texttt{claude-sonnet-5}, graded blind by
-\texttt{claude-opus-4-8}, the index made the agent faster and cheaper in every
-run on every machine. Raw-file search took 2.7$\times$ the median latency of
-MCP (1.8--4.1$\times$ across runs) and 1.7$\times$ the median cost
-(1.5--2.3$\times$). The accuracy gain was smaller and uncertain. MCP scored
+\texttt{claude-opus-4-8}, the index, reached through MCP, made the agent faster
+and cheaper in every run on every machine. Raw-file search took 2.7$\times$ the
+median latency of MCP (1.8--4.1$\times$ across runs) and 1.7$\times$ the median
+cost (1.5--2.3$\times$). The accuracy gain was smaller and uncertain. MCP scored
 +4.6 percentage points above Files (95\% CI $-0.1$ to +8.5). This estimate is
-not distinguishable from zero, though the interval excludes gains larger than
-about 8.5 points. MCP and Skill accuracy differed by +1.4 points ($-0.9$ to
+not distinguishable from zero. Taken at face value, the interval excludes gains
+larger than about 8.5 points. MCP and Skill accuracy differed by +1.4 points ($-0.9$ to
 +4.8), also not distinguishable from zero, and Skill cost 1.5$\times$ as much
 per run (1.2--1.8$\times$). The author releases the benchmark harness, the
 analysis script, and the metrics-only results, and invites replication.
@@ -80,7 +80,8 @@ on others? One user's habits shape both the corpus and the questions that can
 be asked of it. An LLM-curated question bank can also favor whichever access
 path its curators used. The study therefore ran on four machines, and every
 run after the first used a stricter curation protocol (\S\ref{sec:method}).
-The index made the agent faster and cheaper in all five runs. Pooled over all
+The index, reached through MCP, made the agent faster and cheaper in all five
+runs. Pooled over all
 runs, MCP's accuracy advantage over raw-file search was +4.6 percentage points
 (pp; 95\% CI [$-0.1$, +8.5]), which is not distinguishable from zero.
 
@@ -96,8 +97,8 @@ Contributions:
   \item A four-arm comparison on four real corpora, with five runs,
         160 verified questions, and 1,792 agent runs in all. Paired
         per-question contrasts are pooled by a two-level cluster bootstrap
-        (\S\ref{sec:results}). The index was faster and cheaper than raw-file
-        search in every run. The pooled MCP vs.\ Files accuracy difference is
+        (\S\ref{sec:results}). The index, reached through MCP, was faster and
+        cheaper than raw-file search in every run. The pooled MCP vs.\ Files accuracy difference is
         +4.6 pp [$-0.1$, +8.5], not distinguishable from zero.
   \item An interface ablation of MCP against a skill-taught CLI over the same
         index. The pooled MCP vs.\ Skill accuracy difference is +1.4 pp
@@ -258,7 +259,7 @@ and the target bank size is a parameter, bank sizes differ between runs
 \begin{table}[h]\centering\footnotesize
 \begin{tabular}{@{}llllccc@{}}
 \toprule
-Run & Machine & Protocol & Date & Questions & Reps & Runs \\
+Run & Machine & Protocol & Run date & Questions & Reps & Runs \\
 \midrule
 A1 & A (\texttt{88644446d28c}) & v1 & 2026-07-06 & 41 & 3 & 492 \\
 A2 & A (\texttt{88644446d28c}) & v2 & 2026-07-07 & 34 & 3 & 408 \\
@@ -329,12 +330,12 @@ only the replications; under it the MCP $-$ Files difference is +3.1 pp
 [$-0.4$, +7.0].
 
 That July rule is implemented in \texttt{aggregate\_submissions.py}, which
-has been public in the repository since July 2026. It was fixed before any v2
-data existed and is the only pre-specified analysis. The final aggregation,
-the conditional analysis below, and the paper's analysis script were set
-after runs A2, B, and C had been seen. The script's first commit is dated
-2026-12-03 11:27, before machine D's results were available. The author
-decided to include A1 in the final aggregation after all data had been seen.
+has been public in the repository since July 2026. The author fixed it
+before any replication data existed, and it is the only pre-specified
+analysis. The author wrote the conditional analysis below and the paper's
+analysis script after runs A2, B, and C had been seen. The author changed the
+primary analysis to include A1 after all data, including run D's, had been
+seen.
 
 \emph{Pooled (secondary).} A secondary interval is conditional on the
 observed machines. It resamples questions within each machine and holds the
@@ -385,14 +386,16 @@ D  & MCP    & 86.5 [77.1, 93.8] & 0 & \$0.11 & 13.7 & 5 \\
 \caption{Per-run results by arm. Accuracy is the mean judge score with a
 question-cluster bootstrap 95\% CI; costs are median USD per run at API list
 price; latency is median wall-clock seconds; medians are upper medians.
-Run C has a single repetition.}
+Run C has a single repetition. Its MCP and Skill arms answered every question
+correctly, so their intervals are degenerate.}
 \label{tab:perrun}
 \end{table}
 
-Table~\ref{tab:perrun} reports every run separately. Only A1 shows a
-significant MCP vs.\ Files accuracy difference under the per-run permutation
-test (+8.9 pp, $p=0.048$). In the other runs MCP was ahead by +4.4 pp on A2
-($p=0.15$), +3.1 pp on C ($p=1.0$), and +5.2 pp on D ($p=0.22$), and level
+Table~\ref{tab:perrun} reports every run separately. Only A1 shows an MCP
+vs.\ Files accuracy difference that is nominally significant under the
+per-run permutation test (+8.9 pp, $p=0.048$), uncorrected for the five
+per-run tests. In the other runs MCP was ahead by +4.4 pp on A2
+($p=0.15$), +3.1 pp on C ($p=1.0$), and +5.2 pp on D ($p=0.28$), and level
 with Files on B (0.0 pp, $p=1.0$). A1 and A2 ran on the same corpus one day
 apart, with banks built under different protocols. Two runs approach the
 ceiling. On B, MCP, Skill, and Files all score 97.3\%; on C, MCP and Skill
@@ -464,8 +467,8 @@ A2, B, C, and D only.}
 
 The primary MCP vs.\ Files estimate is +4.6 pp with a 95\% interval of
 [$-0.1$, +8.5]. The interval includes zero, so in the primary analysis MCP's
-accuracy advantage is not distinguishable from zero. The interval does
-exclude gains larger than about 8.5 pp. Conditional on the four observed
+accuracy advantage is not distinguishable from zero. Taken at face value, the
+interval excludes gains larger than about 8.5 pp. Conditional on the four observed
 machines, the interval is [+1.6, +7.6] and excludes zero. This interval
 describes these corpora only, not a wider population of machines. The July
 rule, which leaves out A1, gives +3.1 pp [$-0.4$, +7.0]. None of these
@@ -490,15 +493,17 @@ output. The submissions do not separate these.
 
 \section{Discussion}
 
-\paragraph{Efficiency.} In all five runs, on all four machines, the index
-made the agent faster and cheaper (\S\ref{sec:efficiency}). This held under
-both curation protocols on machine A. It is the study's most robust finding.
-Whatever the accuracy results, a user who asks their agent about its own
-history pays less and waits less with an index.
+\paragraph{Efficiency.} In all five runs, on all four machines, the index,
+reached through MCP, made the agent faster and cheaper
+(\S\ref{sec:efficiency}). This held under both curation protocols on
+machine A. It is the study's most robust finding. Whatever the accuracy
+results, a user who asks their agent about its own history pays less and
+waits less with an index reached through MCP.
 
 \paragraph{Accuracy across corpora.} Pooled over all runs, MCP's accuracy
 advantage over Files is +4.6 pp [$-0.1$, +8.5], which is not distinguishable
-from zero. The interval excludes gains larger than about 8.5 pp. Conditional
+from zero. Taken at face value, the interval excludes gains larger than about
+8.5 pp. Conditional
 on the observed machines, the interval [+1.6, +7.6] excludes zero, so a small
 positive effect on these corpora is plausible. The July rule gives +3.1 pp
 [$-0.4$, +7.0]. None of this is evidence of equivalence. The per-run
@@ -516,12 +521,15 @@ information about accuracy differences.
 over the same index changed pooled accuracy by +1.4 pp [$-0.9$, +4.8] in
 MCP's favor, an interval that includes zero. It raised cost by 1.5$\times$
 pooled and by 1.2--1.8$\times$ across runs (\S\ref{sec:ablation}). A
-difference not distinguishable from zero is not evidence of equivalence. The
-pooled interval excludes MCP advantages larger than 4.8 pp and Skill
-advantages larger than 0.9 pp. Teams unable to ship an MCP server can expect
-most of the index's benefit from a documented CLI and a skill only if an
-accuracy loss of up to 4.8 pp is acceptable to them, and they pay more per
-query.
+difference not distinguishable from zero is not evidence of equivalence.
+Taken at face value, the pooled interval excludes MCP advantages larger than
+4.8 pp and Skill advantages larger than 0.9 pp. Teams unable to ship an MCP
+server can expect most of the index's latency benefit from a documented CLI
+and a skill, but less of its cost benefit. The Skill arm had a lower median
+latency than the Files arm in every run. Its median cost, however, exceeded
+that of the Files arm in runs A2 and B (Table~\ref{tab:perrun}). These teams
+must also accept that the CLI may lose up to 4.8 pp of accuracy relative to
+MCP.
 
 \section{Threats to validity and mitigations}\label{sec:threats}
 
@@ -529,7 +537,11 @@ query.
 corpora, but three of them (A, B, D) belong to the author. They are different
 transcript stores, yet they reflect one user's habits, projects, and ways of
 phrasing work. Machine C is the only external corpus. All runs use one agent
-model and one judge model, one agent CLI, and one index.
+model and one judge model, one agent CLI, and one index. The versions of the
+agent CLI and the index differed across runs, as each submission's
+\texttt{tool\_versions} field records. Run D took place four to five months
+after the other runs, so the \texttt{claude-sonnet-5} alias may not resolve to
+the same model snapshot in every run.
 \emph{Mitigation:} per-run results are reported alongside the pooled
 estimates, and the replication kit (\S\ref{sec:call}) is designed to bring in
 further users' corpora.
@@ -556,8 +568,11 @@ confirm, whether only the index or only the raw files, are therefore excluded
 from the v2 banks but could enter the A1 bank. A1 may therefore measure a
 broader task distribution than the other runs. Which arm, if any, this
 difference favors is not known. A1 contributes 41 of the 160 question pairs,
-26\% of the pooled weight. The author decided to include A1 after all data
-had been seen. \emph{Mitigation:} per-run results report A1 separately
+26\% of the pooled weight. A1 and A2 sample the same machine's corpus over
+nearly the same three-week window, so their banks may cover the same events.
+With A1 included, machine A carries 75 of the 160 question pairs, 47\% of the
+pooled weight. The author changed the primary analysis to include A1 after
+all data had been seen. \emph{Mitigation:} per-run results report A1 separately
 (Table~\ref{tab:perrun}), and the July rule, which leaves out A1, gives
 +3.1 pp [$-0.4$, +7.0], in the same direction as the primary estimate.
 
@@ -572,7 +587,8 @@ events salient enough for curators to notice. Dual-provenance curation (v1)
 and hybrid-tooled curation with dual-path verification (v2) reduce this bias
 but do not remove it.
 
-\paragraph{Judge validity.} An LLM grades correctness by design. The
+\paragraph{Judge validity.} An LLM grades correctness by design. No human
+graded the answers or checked the judge's grades. The
 protocol is fully automated so that replications on other corpora grade
 identically, and prior work reports that strong LLM judges reach useful
 agreement with human raters on comparable tasks~\cite{zheng2023judging}.
@@ -602,10 +618,10 @@ test, and owns three of the four corpora. \emph{Mitigation:} the protocol
 (hard tool isolation, blind judging, reference answers fixed before any
 measured run) limits experimenter degrees of freedom. The aggregation rule
 published in July 2026 covered only the v2 runs and is the only
-pre-specified analysis. The final aggregation, the conditional analysis, and
-the paper's analysis script were set after runs A2, B, and C had been seen
-and before machine D's results were available. The author decided to include
-A1 after all data had been seen (\S\ref{sec:method}). The benchmark harness,
+pre-specified analysis. The author wrote the conditional analysis and the
+paper's analysis script after runs A2, B, and C had been seen. The author
+changed the primary analysis to include A1 after all data, including run D's,
+had been seen (\S\ref{sec:method}). The benchmark harness,
 prompts, analysis script, and metrics-only submissions are public, so anyone
 can rerun the benchmark on their own corpus and pool the result. Replications
 by people other than the author are the most direct check on this conflict,
@@ -647,9 +663,9 @@ thanks the contributor of corpus C.
 
 \section{Conclusion}
 
-Across four real personal corpora and five runs, an indexed retrieval
-interface made a coding agent faster and cheaper at answering questions about
-its own history in every run. Raw-file search took 2.7$\times$ the median
+Across four real personal corpora and five runs, an index reached through
+MCP made a coding agent faster and cheaper at answering questions about its
+own history in every run. Raw-file search took 2.7$\times$ the median
 latency and 1.7$\times$ the median cost of the MCP interface. Across runs,
 these ratios ranged over 1.8--4.1$\times$ for latency and 1.5--2.3$\times$
 for cost. The accuracy gain was smaller and less certain. MCP's advantage
@@ -675,15 +691,13 @@ responsibility for the content. Research-arm runs used
 curation models are described in \S\ref{sec:banks}. This work was
 self-funded.
 
-\begin{thebibliography}{9}\small
+\begin{thebibliography}{99}\small
 \bibitem{anthropic2024mcp} Anthropic. \emph{Introducing the Model Context
 Protocol}. 2024. \url{https://www.anthropic.com/news/model-context-protocol}.
 \bibitem{packer2023memgpt} C.~Packer et al. \emph{MemGPT: Towards LLMs as
 Operating Systems}. arXiv:2310.08560, 2023.
 \bibitem{park2023generative} J.~S. Park et al. \emph{Generative Agents:
 Interactive Simulacra of Human Behavior}. UIST, 2023.
-\bibitem{lewis2020rag} P.~Lewis et al. \emph{Retrieval-Augmented Generation
-for Knowledge-Intensive NLP Tasks}. NeurIPS, 2020.
 \bibitem{qin2023toolllm} Y.~Qin et al. \emph{ToolLLM: Facilitating Large
 Language Models to Master 16000+ Real-world APIs}. arXiv:2307.16789, 2023.
 \bibitem{li2023apibank} M.~Li et al. \emph{API-Bank: A Comprehensive Benchmark
