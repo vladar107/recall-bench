@@ -3,6 +3,10 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{booktabs}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
@@ -11,6 +15,18 @@
 }
 \usepackage{caption}
 \captionsetup{font=small,labelfont=bf}
+
+% Okabe-Ito hues (blue darkened), dark to light so the arms also separate in greyscale.
+\definecolor{armmcp}{HTML}{0B2E66}
+\definecolor{armskill}{HTML}{009E73}
+\definecolor{armhybrid}{HTML}{56B4E9}
+\definecolor{armfiles}{HTML}{F0E442}
+\pgfplotsset{
+  mcp/.style={draw=black, fill=armmcp, mark=*},
+  skill/.style={draw=black, fill=armskill, mark=square*},
+  hybrid/.style={draw=black, fill=armhybrid, mark=triangle*},
+  files/.style={draw=black, fill=armfiles, mark=diamond*},
+}
 
 \newcommand{\claudescope}{\textsc{claudescope}}
 
@@ -391,7 +407,8 @@ correctly, so their intervals are degenerate.}
 \label{tab:perrun}
 \end{table}
 
-Table~\ref{tab:perrun} reports every run separately. Only A1 shows an MCP
+Table~\ref{tab:perrun} reports every run separately, and
+Figure~\ref{fig:acc}a plots its accuracies with their intervals. Only A1 shows an MCP
 vs.\ Files accuracy difference that is nominally significant under the
 per-run permutation test (+8.9 pp, $p=0.048$), uncorrected for the five
 per-run tests. In the other runs MCP was ahead by +4.4 pp on A2
@@ -424,8 +441,47 @@ slower or more expensive.}
 \label{tab:eff}
 \end{table}
 
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\pgfplotstableread{
+run row latency cost
+A1 1 2.8494 2.2912
+A2 2 2.2886 1.6548
+B 3 1.8239 1.4611
+C 4 2.5252 2.1645
+D 5 4.0513 1.5215
+Pooled 6.4 2.6508 1.6819
+}\efftable
+\begin{axis}[
+  width=0.78\linewidth, height=5.6cm,
+  xmode=log, xmin=0.9, xmax=4.6,
+  xtick={1,1.5,2,3,4}, xticklabels={$1\times$,$1.5\times$,$2\times$,$3\times$,$4\times$},
+  xlabel={Files / MCP, ratio of medians (log scale)},
+  y dir=reverse, ymin=0.4, ymax=7.0,
+  ytick={1,2,3,4,5,6.4}, yticklabels={A1,A2,B,C,D,Pooled},
+  xmajorgrids, major grid style={gray!25},
+  legend columns=2, legend style={at={(0.5,-0.25)}, anchor=north, font=\footnotesize, draw=none},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+]
+\draw[gray, densely dashed] (axis cs:1,0.4) -- (axis cs:1,7.0);
+\node[font=\scriptsize, gray, anchor=north west] at (axis cs:1.01,0.45) {parity};
+\draw[gray!60] (axis cs:0.9,5.7) -- (axis cs:4.6,5.7);
+\addplot[only marks, mark=*, mark size=2.6pt, draw=black, fill=black]
+  table[x=latency, y=row] {\efftable};
+\addplot[only marks, mark=square*, mark size=2.4pt, draw=black, fill=white]
+  table[x=cost, y=row] {\efftable};
+\legend{Latency, Cost}
+\end{axis}
+\end{tikzpicture}
+\caption{Files/MCP ratios of median latency and median cost, per run and
+pooled over all five runs. A ratio above parity means that the Files arm was
+slower or more expensive than the MCP arm. Every point lies above parity.}
+\label{fig:eff}
+\end{figure}
+
 In all five runs, on all four machines, the MCP arm had a lower median
-latency and a lower median cost than the Files arm (Table~\ref{tab:eff}).
+latency and a lower median cost than the Files arm (Table~\ref{tab:eff},
+Figure~\ref{fig:eff}).
 Pooled over all five runs, the median agent run took 22.4~s with MCP and 59.5~s
 with Files, and it cost \$0.11 against \$0.19. The corresponding Files/MCP
 ratios are 2.7$\times$ for latency (1.8--4.1$\times$ across runs) and
@@ -465,7 +521,86 @@ A2, B, C, and D only.}
 \label{tab:pooled}
 \end{table}
 
-The primary MCP vs.\ Files estimate is +4.6 pp with a 95\% interval of
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\pgfplotstableread{
+run x mcp mcplo mcphi skill skilllo skillhi hybrid hybridlo hybridhi files fileslo fileshi
+A1 1 0.8821 0.8171 0.9431 0.8659 0.7967 0.9268 0.8821 0.813 0.939 0.7927 0.6951 0.8821
+A2 2 0.9069 0.8431 0.9608 0.9118 0.8529 0.9608 0.9118 0.8529 0.9608 0.8627 0.7941 0.9265
+B 3 0.973 0.9459 0.9955 0.973 0.9459 0.9955 0.9459 0.9054 0.982 0.973 0.9459 0.9955
+C 4 1.0 1.0 1.0 1.0 1.0 1.0 0.9062 0.75 1.0 0.9688 0.9062 1.0
+D 5 0.8646 0.7708 0.9375 0.8125 0.7031 0.9062 0.8281 0.724 0.9219 0.8125 0.7188 0.901
+}\accrun
+\begin{axis}[
+  width=\linewidth, height=5.4cm,
+  title={(a) Accuracy per run}, title style={font=\small},
+  xmin=0.5, xmax=5.5, xtick={1,2,3,4,5}, xticklabels={A1,A2,B,C,D},
+  ymin=65, ymax=102, ylabel={accuracy (\%)},
+  ymajorgrids, major grid style={gray!25},
+  error bars/y dir=both, error bars/y explicit,
+  every axis plot/.append style={only marks, mark size=2.6pt},
+  legend columns=4, legend style={at={(0.5,-0.14)}, anchor=north, font=\footnotesize, draw=none},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+]
+\addplot[mcp] table[x expr=\thisrow{x}-0.27, y expr=100*\thisrow{mcp},
+  y error plus expr=100*(\thisrow{mcphi}-\thisrow{mcp}),
+  y error minus expr=100*(\thisrow{mcp}-\thisrow{mcplo})] {\accrun};
+\addplot[skill] table[x expr=\thisrow{x}-0.09, y expr=100*\thisrow{skill},
+  y error plus expr=100*(\thisrow{skillhi}-\thisrow{skill}),
+  y error minus expr=100*(\thisrow{skill}-\thisrow{skilllo})] {\accrun};
+\addplot[hybrid] table[x expr=\thisrow{x}+0.09, y expr=100*\thisrow{hybrid},
+  y error plus expr=100*(\thisrow{hybridhi}-\thisrow{hybrid}),
+  y error minus expr=100*(\thisrow{hybrid}-\thisrow{hybridlo})] {\accrun};
+\addplot[files] table[x expr=\thisrow{x}+0.27, y expr=100*\thisrow{files},
+  y error plus expr=100*(\thisrow{fileshi}-\thisrow{files}),
+  y error minus expr=100*(\thisrow{files}-\thisrow{fileslo})] {\accrun};
+\legend{MCP, Skill, Hybrid, Files}
+\end{axis}
+\end{tikzpicture}
+
+\vspace{0.6em}
+\begin{tikzpicture}
+\pgfplotstableread{
+contrast row primary primarylo primaryhi conditional conditionallo conditionalhi july julylo julyhi
+mcp_vs_files 1 0.0458 -0.0014 0.0848 0.0458 0.0156 0.076 0.0308 -0.0041 0.0702
+mcp_vs_skill 2 0.0135 -0.0091 0.0478 0.0135 -0.0073 0.0344 0.0126 -0.0173 0.0497
+hybrid_vs_files 3 0.024 -0.0566 0.0747 0.024 -0.0115 0.0604 0.0014 -0.0594 0.0551
+}\accpooled
+\begin{axis}[
+  width=0.8\linewidth, height=4.6cm,
+  title={(b) Pooled paired differences}, title style={font=\small},
+  xmin=-8, xmax=11, xlabel={difference in accuracy (pp)},
+  y dir=reverse, ymin=0.5, ymax=3.5,
+  ytick={1,2,3}, yticklabels={MCP $-$ Files, MCP $-$ Skill, Hybrid $-$ Files},
+  xmajorgrids, major grid style={gray!25},
+  error bars/x dir=both, error bars/x explicit,
+  every axis plot/.append style={only marks, mark size=2.2pt, draw=black},
+  legend pos=outer north east, legend cell align=left, legend style={font=\footnotesize},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+]
+\draw[gray, densely dashed] (axis cs:0,0.5) -- (axis cs:0,3.5);
+\addplot[mark=*, fill=black] table[y expr=\thisrow{row}-0.22, x expr=100*\thisrow{primary},
+  x error plus expr=100*(\thisrow{primaryhi}-\thisrow{primary}),
+  x error minus expr=100*(\thisrow{primary}-\thisrow{primarylo})] {\accpooled};
+\addplot[mark=square*, fill=gray] table[y=row, x expr=100*\thisrow{conditional},
+  x error plus expr=100*(\thisrow{conditionalhi}-\thisrow{conditional}),
+  x error minus expr=100*(\thisrow{conditional}-\thisrow{conditionallo})] {\accpooled};
+\addplot[mark=triangle*, fill=white] table[y expr=\thisrow{row}+0.22, x expr=100*\thisrow{july},
+  x error plus expr=100*(\thisrow{julyhi}-\thisrow{july}),
+  x error minus expr=100*(\thisrow{july}-\thisrow{julylo})] {\accpooled};
+\legend{Primary, Conditional, July rule}
+\end{axis}
+\end{tikzpicture}
+\caption{Accuracy. (a) Mean judge score per run and arm, with the
+question-cluster bootstrap 95\% CI of Table~\ref{tab:perrun}. (b) Pooled
+paired differences with 95\% intervals from Table~\ref{tab:pooled}: the
+primary two-level bootstrap, the interval conditional on the four machines,
+and the July rule over the v2 runs.}
+\label{fig:acc}
+\end{figure}
+
+Figure~\ref{fig:acc}b plots the three contrasts under the three analyses. The
+primary MCP vs.\ Files estimate is +4.6 pp with a 95\% interval of
 [$-0.1$, +8.5]. The interval includes zero, so in the primary analysis MCP's
 accuracy advantage is not distinguishable from zero. Taken at face value, the
 interval excludes gains larger than about 8.5 pp. Conditional on the four observed
@@ -475,6 +610,113 @@ rule, which leaves out A1, gives +3.1 pp [$-0.4$, +7.0]. None of these
 intervals is evidence of equivalence. The MCP vs.\ Skill contrast (+1.4 pp
 [$-0.9$, +4.8]) and the Hybrid vs.\ Files contrast (+2.4 pp [$-5.7$, +7.5])
 are not distinguishable from zero in any of the three analyses.
+
+\subsection{Accuracy by category}\label{sec:categories}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\pgfplotstableread{
+category x questions mcp skill hybrid files
+needle 1 32 0.9635 0.9323 0.9479 0.9375
+session-read 2 31 0.9462 0.9301 0.9301 0.9247
+aggregate 3 33 0.9091 0.904 0.8889 0.8283
+multi-session 4 30 0.8389 0.8056 0.7889 0.7333
+decision-recall 5 30 0.9111 0.9333 0.9056 0.9278
+}\catacc
+\begin{axis}[
+  width=\linewidth, height=5.2cm,
+  title={(a) Pooled accuracy by category}, title style={font=\small},
+  ybar=0pt, bar width=9pt,
+  xmin=0.5, xmax=5.5, xtick={1,2,3,4,5},
+  xticklabels={needle, session-read, aggregate, multi-session, decision-recall},
+  ymin=0, ymax=100, ylabel={accuracy (\%)},
+  ymajorgrids, major grid style={gray!25},
+  legend columns=4, legend style={at={(0.5,-0.16)}, anchor=north, font=\footnotesize, draw=none},
+  legend image code/.code={\draw[#1] (0cm,-0.1cm) rectangle (0.2cm,0.1cm);},
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+]
+\addplot[mcp, mark=none] table[x=x, y expr=100*\thisrow{mcp}] {\catacc};
+\addplot[skill, mark=none] table[x=x, y expr=100*\thisrow{skill}] {\catacc};
+\addplot[hybrid, mark=none] table[x=x, y expr=100*\thisrow{hybrid}] {\catacc};
+\addplot[files, mark=none] table[x=x, y expr=100*\thisrow{files}] {\catacc};
+\legend{MCP, Skill, Hybrid, Files}
+\end{axis}
+\end{tikzpicture}
+
+\vspace{0.6em}
+\begin{tikzpicture}
+\pgfplotstableread{
+category x diff lo hi
+needle 1 0.026 -0.0181 0.1111
+session-read 2 0.0215 -0.0323 0.0972
+aggregate 3 0.0808 -0.1111 0.2083
+multi-session 4 0.1056 0.0208 0.1954
+decision-recall 5 -0.0167 -0.0952 0.0667
+}\catdiff
+\begin{axis}[
+  width=\linewidth, height=4.4cm,
+  title={(b) MCP $-$ Files by category}, title style={font=\small},
+  xmin=0.5, xmax=5.5, xtick={1,2,3,4,5},
+  xticklabels={needle, session-read, aggregate, multi-session, decision-recall},
+  ymin=-15, ymax=25, ylabel={difference (pp)},
+  ymajorgrids, major grid style={gray!25},
+  error bars/y dir=both, error bars/y explicit,
+  tick label style={font=\footnotesize}, label style={font=\footnotesize},
+]
+\draw[gray, densely dashed] (axis cs:0.5,0) -- (axis cs:5.5,0);
+\addplot[only marks, mark=*, mark size=2.2pt, draw=black, fill=black]
+  table[x=x, y expr=100*\thisrow{diff},
+  y error plus expr=100*(\thisrow{hi}-\thisrow{diff}),
+  y error minus expr=100*(\thisrow{diff}-\thisrow{lo})] {\catdiff};
+\end{axis}
+\end{tikzpicture}
+\caption{Accuracy by question category, pooled over all five runs
+(exploratory). (a) Mean judge score per arm, weighting questions equally;
+each category holds 30 to 33 questions. (b) Paired MCP $-$ Files difference
+in percentage points, with 95\% intervals from the primary two-level
+bootstrap, uncorrected for the five comparisons.}
+\label{fig:cat}
+\end{figure}
+
+This analysis is exploratory. The author chose it after all data had been
+seen, and it was not pre-specified. Each question belongs to one of the five
+categories of \S\ref{sec:banks}. Run D labels four of its questions
+\emph{decision} instead of \emph{decision-recall}, and the category analysis
+leaves these four questions out. Pooled over all five runs, a category holds
+30 to 33 questions, and the per-run category accuracies rest on fewer
+questions still. Accuracy per arm weights questions equally, as the pooled
+contrasts do. Each category's MCP $-$ Files difference has a 95\% interval
+from the primary two-level bootstrap (Figure~\ref{fig:cat}). The five
+intervals are not corrected for multiple comparisons.
+
+Files scored close to MCP on needle, session-read, and decision-recall
+questions, which each ask about one fact, session, or decision. On needle
+questions, MCP scored 96.4\% and Files 93.8\% (+2.6 pp [$-1.8$, +11.1]). On
+session-read questions, MCP scored 94.6\% and Files 92.5\% (+2.2 pp
+[$-3.2$, +9.7]). On decision-recall questions, Files scored 92.8\% and MCP
+91.1\% ($-1.7$ pp [$-9.5$, +6.7]), and Skill scored highest at 93.3\%.
+
+The gaps were larger on aggregate and multi-session questions, which
+combine evidence from many records. On multi-session questions, MCP scored
+83.9\% and Files 73.3\% (+10.6 pp [+2.1, +19.5]). This is the only category
+whose interval excludes zero. Multi-session was also the lowest-scoring
+category for every arm. Files trailed MCP on multi-session questions in four
+runs and tied it in the fifth. The scores
+were 65.0\% against 75.0\% on A1, 66.7\% against 83.3\% on A2, 95.2\%
+against 100\% on B, and 52.8\% against 72.2\% on D. On C both arms
+answered every multi-session question correctly.
+
+On aggregate questions, MCP scored 90.9\% and Files 82.8\% (+8.1 pp
+[$-11.1$, +20.8]). Here the runs disagree. Files trailed MCP on A1
+(63.3\% against 90.0\%) and A2 (89.6\% against 97.9\%), tied it on B and C,
+and led it on D (80.6\% against 69.4\%). Run A1 accounts for most of the
+pooled aggregate gap, and the wide interval reflects the disagreement
+between machines.
+
+One interval that excludes zero among five uncorrected comparisons is weak
+evidence. The category samples are small, and the two-level bootstrap
+rests on four machine clusters (\S\ref{sec:threats}). The multi-session
+result is therefore a hypothesis for replications to test.
 
 \subsection{Interface ablation: skill-taught CLI vs.\ MCP}\label{sec:ablation}
 
@@ -516,6 +758,16 @@ day apart, A1 gave +8.9 pp and A2 gave +4.4 pp. The two runs differ in both
 protocol and bank, so their gap cannot be assigned to either cause. Corpora
 and users differ. Where all arms approach the ceiling, a run carries little
 information about accuracy differences.
+
+\paragraph{Where the accuracy difference arose.} The category analysis is
+exploratory (\S\ref{sec:categories}). Files scored close to MCP on
+questions about one fact, session, or decision. MCP's largest pooled lead
+was on multi-session questions (+10.6 pp [+2.1, +19.5]), and Files trailed
+MCP there in four of the five runs. Aggregate questions showed no consistent
+direction across machines. One explanation, not tested here, is that ranked
+search and windowed session reads help the agent collect evidence that spans
+several sessions. Testing it would need per-call traces, which the
+metrics-only submissions do not contain.
 
 \paragraph{Data layer and interface.} Swapping MCP for a skill-taught CLI
 over the same index changed pooled accuracy by +1.4 pp [$-0.9$, +4.8] in

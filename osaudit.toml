@@ -56,7 +56,7 @@ file = "paper/main.tex"
 value = "0.12"
 expr = "machines.runs.m88644446d28c_v1.arms.mcp.median_cost"
 file = "paper/main.tex"
-line = 360
+line = 376
 
 [[numbers.derive]]
 value = "81.7"
@@ -67,7 +67,7 @@ file = "paper/main.tex"
 value = "88.2"
 expr = "machines.runs.m88644446d28c_v1.arms.mcp.accuracy * 100"
 file = "paper/main.tex"
-line = 360
+line = 376
 
 [[numbers.derive]]
 value = "94.3"
@@ -78,7 +78,7 @@ file = "paper/main.tex"
 value = "0.20"
 expr = "machines.runs.m88644446d28c_v1.arms.skill.median_cost"
 file = "paper/main.tex"
-line = 361
+line = 377
 
 [[numbers.derive]]
 value = "79.7"
@@ -94,7 +94,7 @@ file = "paper/main.tex"
 value = "92.7"
 expr = "machines.runs.m88644446d28c_v1.arms.skill.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 361
+line = 377
 
 [[numbers.derive]]
 value = "0.16"
@@ -110,7 +110,7 @@ file = "paper/main.tex"
 value = "88.2"
 expr = "machines.runs.m88644446d28c_v1.arms.hybrid.accuracy * 100"
 file = "paper/main.tex"
-line = 362
+line = 378
 
 [[numbers.derive]]
 value = "93.9"
@@ -136,13 +136,13 @@ file = "paper/main.tex"
 value = "88.2"
 expr = "machines.runs.m88644446d28c_v1.arms.files.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 363
+line = 379
 
 [[numbers.derive]]
 value = "0.12"
 expr = "machines.runs.m88644446d28c_v2.arms.mcp.median_cost"
 file = "paper/main.tex"
-line = 365
+line = 381
 
 [[numbers.derive]]
 value = "84.3"
@@ -158,7 +158,7 @@ file = "paper/main.tex"
 value = "96.1"
 expr = "machines.runs.m88644446d28c_v2.arms.mcp.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 365
+line = 381
 
 [[numbers.derive]]
 value = "0.21"
@@ -169,49 +169,49 @@ file = "paper/main.tex"
 value = "85.3"
 expr = "machines.runs.m88644446d28c_v2.arms.skill.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 366
+line = 382
 
 [[numbers.derive]]
 value = "91.2"
 expr = "machines.runs.m88644446d28c_v2.arms.skill.accuracy * 100"
 file = "paper/main.tex"
-line = 366
+line = 382
 
 [[numbers.derive]]
 value = "96.1"
 expr = "machines.runs.m88644446d28c_v2.arms.skill.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 366
+line = 382
 
 [[numbers.derive]]
 value = "0.14"
 expr = "machines.runs.m88644446d28c_v2.arms.hybrid.median_cost"
 file = "paper/main.tex"
-line = 367
+line = 383
 
 [[numbers.derive]]
 value = "85.3"
 expr = "machines.runs.m88644446d28c_v2.arms.hybrid.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 367
+line = 383
 
 [[numbers.derive]]
 value = "91.2"
 expr = "machines.runs.m88644446d28c_v2.arms.hybrid.accuracy * 100"
 file = "paper/main.tex"
-line = 367
+line = 383
 
 [[numbers.derive]]
 value = "96.1"
 expr = "machines.runs.m88644446d28c_v2.arms.hybrid.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 367
+line = 383
 
 [[numbers.derive]]
 value = "0.20"
 expr = "machines.runs.m88644446d28c_v2.arms.files.median_cost"
 file = "paper/main.tex"
-line = 368
+line = 384
 
 [[numbers.derive]]
 value = "79.4"
@@ -227,7 +227,7 @@ file = "paper/main.tex"
 value = "92.7"
 expr = "machines.runs.m88644446d28c_v2.arms.files.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 368
+line = 384
 
 [[numbers.derive]]
 value = "0.08"
@@ -238,43 +238,43 @@ file = "paper/main.tex"
 value = "94.6"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.mcp.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 370
+line = 386
 
 [[numbers.derive]]
 value = "97.3"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.mcp.accuracy * 100"
 file = "paper/main.tex"
-line = 370
+line = 386
 
 [[numbers.derive]]
 value = "99.6"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.mcp.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 370
+line = 386
 
 [[numbers.derive]]
 value = "0.13"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.skill.median_cost"
 file = "paper/main.tex"
-line = 371
+line = 387
 
 [[numbers.derive]]
 value = "94.6"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.skill.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 371
+line = 387
 
 [[numbers.derive]]
 value = "97.3"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.skill.accuracy * 100"
 file = "paper/main.tex"
-line = 371
+line = 387
 
 [[numbers.derive]]
 value = "99.6"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.skill.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 371
+line = 387
 
 [[numbers.derive]]
 value = "0.10"
@@ -290,7 +290,7 @@ file = "paper/main.tex"
 value = "94.6"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.hybrid.accuracy * 100"
 file = "paper/main.tex"
-line = 372
+line = 388
 
 [[numbers.derive]]
 value = "98.2"
@@ -301,91 +301,91 @@ file = "paper/main.tex"
 value = "0.12"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.files.median_cost"
 file = "paper/main.tex"
-line = 373
+line = 389
 
 [[numbers.derive]]
 value = "94.6"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.files.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 373
+line = 389
 
 [[numbers.derive]]
 value = "97.3"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.files.accuracy * 100"
 file = "paper/main.tex"
-line = 373
+line = 389
 
 [[numbers.derive]]
 value = "99.6"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.files.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 373
+line = 389
 
 [[numbers.derive]]
 value = "0.14"
 expr = "machines.runs.mf30508862c36_v2.arms.mcp.median_cost"
 file = "paper/main.tex"
-line = 375
+line = 391
 
 [[numbers.derive]]
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.mcp.accuracy * 100"
 file = "paper/main.tex"
-line = 375
+line = 391
 occurrence = 1
 
 [[numbers.derive]]
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.mcp.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 375
+line = 391
 occurrence = 2
 
 [[numbers.derive]]
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.mcp.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 375
+line = 391
 occurrence = 3
 
 [[numbers.derive]]
 value = "0.17"
 expr = "machines.runs.mf30508862c36_v2.arms.skill.median_cost"
 file = "paper/main.tex"
-line = 376
+line = 392
 
 [[numbers.derive]]
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.skill.accuracy * 100"
 file = "paper/main.tex"
-line = 376
+line = 392
 occurrence = 1
 
 [[numbers.derive]]
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.skill.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 376
+line = 392
 occurrence = 2
 
 [[numbers.derive]]
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.skill.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 376
+line = 392
 occurrence = 3
 
 [[numbers.derive]]
 value = "0.13"
 expr = "machines.runs.mf30508862c36_v2.arms.hybrid.median_cost"
 file = "paper/main.tex"
-line = 377
+line = 393
 
 [[numbers.derive]]
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.hybrid.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 377
+line = 393
 
 [[numbers.derive]]
 value = "75.0"
@@ -396,7 +396,7 @@ file = "paper/main.tex"
 value = "90.6"
 expr = "machines.runs.mf30508862c36_v2.arms.hybrid.accuracy * 100"
 file = "paper/main.tex"
-line = 377
+line = 393
 
 [[numbers.derive]]
 value = "0.31"
@@ -407,13 +407,13 @@ file = "paper/main.tex"
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.files.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 378
+line = 394
 
 [[numbers.derive]]
 value = "90.6"
 expr = "machines.runs.mf30508862c36_v2.arms.files.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 378
+line = 394
 
 [[numbers.derive]]
 value = "96.9"
@@ -424,7 +424,7 @@ file = "paper/main.tex"
 value = "0.11"
 expr = "machines.runs.m88e4e3364e80_v2.arms.mcp.median_cost"
 file = "paper/main.tex"
-line = 380
+line = 396
 
 [[numbers.derive]]
 value = "77.1"
@@ -445,7 +445,7 @@ file = "paper/main.tex"
 value = "0.17"
 expr = "machines.runs.m88e4e3364e80_v2.arms.skill.median_cost"
 file = "paper/main.tex"
-line = 381
+line = 397
 
 [[numbers.derive]]
 value = "70.3"
@@ -456,19 +456,19 @@ file = "paper/main.tex"
 value = "81.2"
 expr = "machines.runs.m88e4e3364e80_v2.arms.skill.accuracy * 100"
 file = "paper/main.tex"
-line = 381
+line = 397
 
 [[numbers.derive]]
 value = "90.6"
 expr = "machines.runs.m88e4e3364e80_v2.arms.skill.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 381
+line = 397
 
 [[numbers.derive]]
 value = "0.11"
 expr = "machines.runs.m88e4e3364e80_v2.arms.hybrid.median_cost"
 file = "paper/main.tex"
-line = 382
+line = 398
 
 [[numbers.derive]]
 value = "72.4"
@@ -489,7 +489,7 @@ file = "paper/main.tex"
 value = "0.17"
 expr = "machines.runs.m88e4e3364e80_v2.arms.files.median_cost"
 file = "paper/main.tex"
-line = 383
+line = 399
 
 [[numbers.derive]]
 value = "71.9"
@@ -500,7 +500,7 @@ file = "paper/main.tex"
 value = "81.2"
 expr = "machines.runs.m88e4e3364e80_v2.arms.files.accuracy * 100"
 file = "paper/main.tex"
-line = 383
+line = 399
 
 [[numbers.derive]]
 value = "90.1"
@@ -531,7 +531,7 @@ file = "paper/main.tex"
 value = "3.1"
 expr = "machines.runs.mf30508862c36_v2.paired.mcp_vs_files.score.diff * 100"
 file = "paper/main.tex"
-line = 398
+line = 415
 
 [[numbers.derive]]
 value = "5.2"
@@ -572,7 +572,7 @@ file = "paper/main.tex"
 value = "4.6"
 expr = "pooled.stratified.mcp_vs_files.diff * 100"
 file = "paper/main.tex"
-line = 453
+line = 509
 occurrence = 1
 
 [[numbers.derive]]
@@ -594,7 +594,7 @@ file = "paper/main.tex"
 value = "1.4"
 expr = "pooled.stratified.mcp_vs_skill.diff * 100"
 file = "paper/main.tex"
-line = 454
+line = 510
 occurrence = 1
 
 [[numbers.derive]]
@@ -616,7 +616,7 @@ file = "paper/main.tex"
 value = "0.1"
 expr = "pooled.v2_only.hybrid_vs_files.diff * 100"
 file = "paper/main.tex"
-line = 455
+line = 511
 
 [[numbers.derive]]
 value = "1.2"
@@ -632,7 +632,7 @@ file = "paper/main.tex"
 value = "2.4"
 expr = "pooled.stratified.hybrid_vs_files.diff * 100"
 file = "paper/main.tex"
-line = 455
+line = 511
 occurrence = 1
 
 [[numbers.derive]]
@@ -664,7 +664,7 @@ file = "paper/main.tex"
 value = "0.17"
 expr = "pooled.efficiency.median_cost.skill"
 file = "paper/main.tex"
-line = 485
+line = 727
 
 [[numbers.derive]]
 value = "35"
@@ -686,198 +686,514 @@ value = "47%"
 expr = "pooled.primary.mcp_vs_files.question_pairs_by_machine[\"88644446d28c\"] / pooled.primary.mcp_vs_files.question_pairs"
 file = "paper/main.tex"
 
+[[numbers.derive]]
+value = "0.048"
+expr = "machines.runs.m88644446d28c_v1.paired.mcp_vs_files.score.p"
+file = "paper/main.tex"
+line = 413
+
+[[numbers.derive]]
+value = "30"
+expr = "pooled.categories[\"multi-session\"].questions"
+file = "paper/main.tex"
+line = 675
+
+[[numbers.derive]]
+value = "33"
+expr = "pooled.categories.aggregate.questions"
+file = "paper/main.tex"
+line = 675
+
+[[numbers.derive]]
+value = "30"
+expr = "pooled.categories[\"multi-session\"].questions"
+file = "paper/main.tex"
+line = 686
+
+[[numbers.derive]]
+value = "33"
+expr = "pooled.categories.aggregate.questions"
+file = "paper/main.tex"
+line = 686
+
+[[numbers.derive]]
+value = "96.4%"
+expr = "pooled.categories.needle.accuracy.mcp"
+file = "paper/main.tex"
+line = 694
+
+[[numbers.derive]]
+value = "93.8%"
+expr = "pooled.categories.needle.accuracy.files"
+file = "paper/main.tex"
+line = 694
+
+[[numbers.derive]]
+value = "2.6"
+expr = "pooled.categories.needle.mcp_vs_files.diff * 100"
+file = "paper/main.tex"
+line = 694
+
+[[numbers.derive]]
+value = "1.8"
+expr = "-100 * pooled.categories.needle.mcp_vs_files.ci[0]"
+file = "paper/main.tex"
+line = 694
+
+[[numbers.derive]]
+value = "11.1"
+expr = "pooled.categories.needle.mcp_vs_files.ci[1] * 100"
+file = "paper/main.tex"
+line = 694
+
+[[numbers.derive]]
+value = "94.6%"
+expr = "pooled.categories[\"session-read\"].accuracy.mcp"
+file = "paper/main.tex"
+line = 695
+
+[[numbers.derive]]
+value = "92.5%"
+expr = "pooled.categories[\"session-read\"].accuracy.files"
+file = "paper/main.tex"
+line = 695
+
+[[numbers.derive]]
+value = "2.2"
+expr = "pooled.categories[\"session-read\"].mcp_vs_files.diff * 100"
+file = "paper/main.tex"
+line = 695
+
+[[numbers.derive]]
+value = "3.2"
+expr = "-100 * pooled.categories[\"session-read\"].mcp_vs_files.ci[0]"
+file = "paper/main.tex"
+line = 696
+
+[[numbers.derive]]
+value = "9.7"
+expr = "pooled.categories[\"session-read\"].mcp_vs_files.ci[1] * 100"
+file = "paper/main.tex"
+line = 696
+
+[[numbers.derive]]
+value = "92.8%"
+expr = "pooled.categories[\"decision-recall\"].accuracy.files"
+file = "paper/main.tex"
+line = 696
+
+[[numbers.derive]]
+value = "91.1%"
+expr = "pooled.categories[\"decision-recall\"].accuracy.mcp"
+file = "paper/main.tex"
+line = 697
+
+[[numbers.derive]]
+value = "1.7"
+expr = "-100 * pooled.categories[\"decision-recall\"].mcp_vs_files.diff"
+file = "paper/main.tex"
+line = 697
+
+[[numbers.derive]]
+value = "9.5"
+expr = "-100 * pooled.categories[\"decision-recall\"].mcp_vs_files.ci[0]"
+file = "paper/main.tex"
+line = 697
+
+[[numbers.derive]]
+value = "6.7"
+expr = "pooled.categories[\"decision-recall\"].mcp_vs_files.ci[1] * 100"
+file = "paper/main.tex"
+line = 697
+
+[[numbers.derive]]
+value = "93.3%"
+expr = "pooled.categories[\"decision-recall\"].accuracy.skill"
+file = "paper/main.tex"
+line = 697
+
+[[numbers.derive]]
+value = "83.9%"
+expr = "pooled.categories[\"multi-session\"].accuracy.mcp"
+file = "paper/main.tex"
+line = 701
+
+[[numbers.derive]]
+value = "73.3%"
+expr = "pooled.categories[\"multi-session\"].accuracy.files"
+file = "paper/main.tex"
+line = 701
+
+[[numbers.derive]]
+value = "10.6"
+expr = "pooled.categories[\"multi-session\"].mcp_vs_files.diff * 100"
+file = "paper/main.tex"
+line = 701
+
+[[numbers.derive]]
+value = "2.1"
+expr = "pooled.categories[\"multi-session\"].mcp_vs_files.ci[0] * 100"
+file = "paper/main.tex"
+line = 701
+
+[[numbers.derive]]
+value = "19.5"
+expr = "pooled.categories[\"multi-session\"].mcp_vs_files.ci[1] * 100"
+file = "paper/main.tex"
+line = 701
+
+[[numbers.derive]]
+value = "65.0%"
+expr = "machines.runs.m88644446d28c_v1.categories[\"multi-session\"].files"
+file = "paper/main.tex"
+line = 705
+
+[[numbers.derive]]
+value = "75.0%"
+expr = "machines.runs.m88644446d28c_v1.categories[\"multi-session\"].mcp"
+file = "paper/main.tex"
+line = 705
+
+[[numbers.derive]]
+value = "66.7%"
+expr = "machines.runs.m88644446d28c_v2.categories[\"multi-session\"].files"
+file = "paper/main.tex"
+line = 705
+
+[[numbers.derive]]
+value = "83.3%"
+expr = "machines.runs.m88644446d28c_v2.categories[\"multi-session\"].mcp"
+file = "paper/main.tex"
+line = 705
+
+[[numbers.derive]]
+value = "95.2%"
+expr = "machines.runs.m76e5ed2a991d_v2.categories[\"multi-session\"].files"
+file = "paper/main.tex"
+line = 705
+
+[[numbers.derive]]
+value = "100%"
+expr = "machines.runs.m76e5ed2a991d_v2.categories[\"multi-session\"].mcp"
+file = "paper/main.tex"
+line = 706
+
+[[numbers.derive]]
+value = "52.8%"
+expr = "machines.runs.m88e4e3364e80_v2.categories[\"multi-session\"].files"
+file = "paper/main.tex"
+line = 706
+
+[[numbers.derive]]
+value = "72.2%"
+expr = "machines.runs.m88e4e3364e80_v2.categories[\"multi-session\"].mcp"
+file = "paper/main.tex"
+line = 706
+
+[[numbers.derive]]
+value = "90.9%"
+expr = "pooled.categories.aggregate.accuracy.mcp"
+file = "paper/main.tex"
+line = 709
+
+[[numbers.derive]]
+value = "82.8%"
+expr = "pooled.categories.aggregate.accuracy.files"
+file = "paper/main.tex"
+line = 709
+
+[[numbers.derive]]
+value = "8.1"
+expr = "pooled.categories.aggregate.mcp_vs_files.diff * 100"
+file = "paper/main.tex"
+line = 709
+
+[[numbers.derive]]
+value = "11.1"
+expr = "-100 * pooled.categories.aggregate.mcp_vs_files.ci[0]"
+file = "paper/main.tex"
+line = 710
+
+[[numbers.derive]]
+value = "20.8"
+expr = "pooled.categories.aggregate.mcp_vs_files.ci[1] * 100"
+file = "paper/main.tex"
+line = 710
+
+[[numbers.derive]]
+value = "63.3%"
+expr = "machines.runs.m88644446d28c_v1.categories.aggregate.files"
+file = "paper/main.tex"
+line = 711
+
+[[numbers.derive]]
+value = "90.0%"
+expr = "machines.runs.m88644446d28c_v1.categories.aggregate.mcp"
+file = "paper/main.tex"
+line = 711
+
+[[numbers.derive]]
+value = "89.6%"
+expr = "machines.runs.m88644446d28c_v2.categories.aggregate.files"
+file = "paper/main.tex"
+line = 711
+
+[[numbers.derive]]
+value = "97.9%"
+expr = "machines.runs.m88644446d28c_v2.categories.aggregate.mcp"
+file = "paper/main.tex"
+line = 711
+
+[[numbers.derive]]
+value = "80.6%"
+expr = "machines.runs.m88e4e3364e80_v2.categories.aggregate.files"
+file = "paper/main.tex"
+line = 712
+
+[[numbers.derive]]
+value = "69.4%"
+expr = "machines.runs.m88e4e3364e80_v2.categories.aggregate.mcp"
+file = "paper/main.tex"
+line = 712
+
+[[numbers.derive]]
+value = "10.6"
+expr = "pooled.categories[\"multi-session\"].mcp_vs_files.diff * 100"
+file = "paper/main.tex"
+line = 765
+
+[[numbers.derive]]
+value = "2.1"
+expr = "pooled.categories[\"multi-session\"].mcp_vs_files.ci[0] * 100"
+file = "paper/main.tex"
+line = 765
+
+[[numbers.derive]]
+value = "19.5"
+expr = "pooled.categories[\"multi-session\"].mcp_vs_files.ci[1] * 100"
+file = "paper/main.tex"
+line = 765
+
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 21
+line = 37
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 118
+line = 134
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 245
+line = 261
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 264
+line = 280
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 265
+line = 281
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 266
+line = 282
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 267
+line = 283
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 268
+line = 284
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 328
+line = 344
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 333
+line = 349
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 620
+line = 872
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 714
+line = 966
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 715
+line = 967
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 716
+line = 968
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 718
+line = 970
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 720
+line = 972
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 722
+line = 974
 occurrence = 1
 
 [[numbers.allow]]
 value = "2026"
 reason = "a year: of the paper, the runs, the analysis and cited works"
 file = "paper/main.tex"
-line = 726
+line = 978
 occurrence = 1
 
 [[numbers.allow]]
 value = "95%"
 reason = "confidence level of the reported intervals, chosen by the analysis"
 file = "paper/main.tex"
-line = 42
+line = 58
 occurrence = 1
 
 [[numbers.allow]]
 value = "95%"
 reason = "confidence level of the reported intervals, chosen by the analysis"
 file = "paper/main.tex"
-line = 86
+line = 102
 occurrence = 1
 
 [[numbers.allow]]
 value = "95%"
 reason = "confidence level of the reported intervals, chosen by the analysis"
 file = "paper/main.tex"
-line = 316
+line = 332
 occurrence = 1
 
 [[numbers.allow]]
 value = "95%"
 reason = "confidence level of the reported intervals, chosen by the analysis"
 file = "paper/main.tex"
-line = 358
+line = 374
 occurrence = 1
 
 [[numbers.allow]]
 value = "95%"
 reason = "confidence level of the reported intervals, chosen by the analysis"
 file = "paper/main.tex"
-line = 387
+line = 403
 occurrence = 1
 
 [[numbers.allow]]
 value = "95%"
 reason = "confidence level of the reported intervals, chosen by the analysis"
 file = "paper/main.tex"
-line = 460
+line = 516
 occurrence = 1
 
 [[numbers.allow]]
 value = "95%"
 reason = "confidence level of the reported intervals, chosen by the analysis"
 file = "paper/main.tex"
-line = 468
+line = 603
+occurrence = 1
+
+[[numbers.allow]]
+value = "95%"
+reason = "confidence level of the reported intervals, chosen by the analysis"
+file = "paper/main.tex"
+line = 595
+occurrence = 1
+
+[[numbers.allow]]
+value = "95%"
+reason = "confidence level of the reported intervals, chosen by the analysis"
+file = "paper/main.tex"
+line = 596
+occurrence = 1
+
+[[numbers.allow]]
+value = "95%"
+reason = "confidence level of the reported intervals, chosen by the analysis"
+file = "paper/main.tex"
+line = 676
+occurrence = 1
+
+[[numbers.allow]]
+value = "95%"
+reason = "confidence level of the reported intervals, chosen by the analysis"
+file = "paper/main.tex"
+line = 688
 occurrence = 1
 
 [[numbers.allow]]
 value = "15"
 reason = "day of a date: start of the A1 curation window"
 file = "paper/main.tex"
-line = 245
+line = 261
 
 [[numbers.allow]]
 value = "28"
 reason = "day of a date: run C"
 file = "paper/main.tex"
-line = 267
+line = 283
 
 [[numbers.allow]]
 value = "12"
 reason = "month of a date: run D"
 file = "paper/main.tex"
-line = 268
+line = 284
 
 [[numbers.allow]]
 value = "20251001"
@@ -888,14 +1204,14 @@ file = "paper/main.tex"
 value = "15%"
 reason = "the judge's fixed tolerance on aggregate numbers, a rubric parameter"
 file = "paper/main.tex"
-line = 287
+line = 303
 occurrence = 1
 
 [[numbers.allow]]
 value = "15%"
 reason = "the judge's fixed tolerance on aggregate numbers, a rubric parameter"
 file = "paper/main.tex"
-line = 581
+line = 833
 occurrence = 1
 
 [[numbers.allow]]
@@ -912,21 +1228,21 @@ file = "paper/main.tex"
 value = "2024"
 reason = "publication year of a cited work"
 file = "paper/main.tex"
-line = 696
+line = 948
 occurrence = 1
 
 [[numbers.allow]]
 value = "2024"
 reason = "publication year of a cited work"
 file = "paper/main.tex"
-line = 706
+line = 958
 occurrence = 1
 
 [[numbers.allow]]
 value = "2024"
 reason = "publication year of a cited work"
 file = "paper/main.tex"
-line = 710
+line = 962
 occurrence = 1
 
 [[numbers.allow]]
@@ -939,35 +1255,35 @@ file = "paper/main.tex"
 value = "2023"
 reason = "publication year of a cited work"
 file = "paper/main.tex"
-line = 698
+line = 950
 occurrence = 1
 
 [[numbers.allow]]
 value = "2023"
 reason = "publication year of a cited work"
 file = "paper/main.tex"
-line = 700
+line = 952
 occurrence = 1
 
 [[numbers.allow]]
 value = "2023"
 reason = "publication year of a cited work"
 file = "paper/main.tex"
-line = 702
+line = 954
 occurrence = 1
 
 [[numbers.allow]]
 value = "2023"
 reason = "publication year of a cited work"
 file = "paper/main.tex"
-line = 704
+line = 956
 occurrence = 1
 
 [[numbers.allow]]
 value = "2023"
 reason = "publication year of a cited work"
 file = "paper/main.tex"
-line = 708
+line = 960
 occurrence = 1
 
 [[numbers.allow]]
@@ -992,14 +1308,14 @@ file = "paper/main.tex"
 value = "2025"
 reason = "publication year of a cited work"
 file = "paper/main.tex"
-line = 712
+line = 964
 occurrence = 1
 
 [[numbers.allow]]
 value = "2025"
 reason = "publication year of a cited work"
 file = "paper/main.tex"
-line = 724
+line = 976
 occurrence = 1
 
 [[numbers.allow]]
@@ -1013,3 +1329,10 @@ value = "2605.12493"
 reason = "arXiv identifier of a cited work"
 cite = "longmemeval2"
 file = "paper/main.tex"
+
+[[numbers.allow]]
+value = "1.18"
+reason = "pgfplots compatibility level, a typesetting setting"
+file = "paper/main.tex"
+line = 8
+occurrence = 1
