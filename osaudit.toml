@@ -654,7 +654,7 @@ file = "paper/main.tex"
 value = "0.12"
 expr = "machines.runs.m88644446d28c_v1.arms.mcp.median_cost"
 file = "paper/main.tex"
-line = 384
+line = 385
 
 [[numbers.derive]]
 value = "81.7"
@@ -665,7 +665,7 @@ file = "paper/main.tex"
 value = "88.2"
 expr = "machines.runs.m88644446d28c_v1.arms.mcp.accuracy * 100"
 file = "paper/main.tex"
-line = 384
+line = 385
 
 [[numbers.derive]]
 value = "94.3"
@@ -676,7 +676,7 @@ file = "paper/main.tex"
 value = "0.20"
 expr = "machines.runs.m88644446d28c_v1.arms.skill.median_cost"
 file = "paper/main.tex"
-line = 385
+line = 386
 
 [[numbers.derive]]
 value = "79.7"
@@ -692,7 +692,7 @@ file = "paper/main.tex"
 value = "92.7"
 expr = "machines.runs.m88644446d28c_v1.arms.skill.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 385
+line = 386
 
 [[numbers.derive]]
 value = "0.16"
@@ -708,7 +708,7 @@ file = "paper/main.tex"
 value = "88.2"
 expr = "machines.runs.m88644446d28c_v1.arms.hybrid.accuracy * 100"
 file = "paper/main.tex"
-line = 386
+line = 387
 
 [[numbers.derive]]
 value = "93.9"
@@ -734,13 +734,13 @@ file = "paper/main.tex"
 value = "88.2"
 expr = "machines.runs.m88644446d28c_v1.arms.files.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 387
+line = 384
 
 [[numbers.derive]]
 value = "0.12"
 expr = "machines.runs.m88644446d28c_v2.arms.mcp.median_cost"
 file = "paper/main.tex"
-line = 389
+line = 390
 
 [[numbers.derive]]
 value = "84.3"
@@ -756,7 +756,7 @@ file = "paper/main.tex"
 value = "96.1"
 expr = "machines.runs.m88644446d28c_v2.arms.mcp.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 389
+line = 390
 
 [[numbers.derive]]
 value = "0.21"
@@ -767,49 +767,49 @@ file = "paper/main.tex"
 value = "85.3"
 expr = "machines.runs.m88644446d28c_v2.arms.skill.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 390
+line = 391
 
 [[numbers.derive]]
 value = "91.2"
 expr = "machines.runs.m88644446d28c_v2.arms.skill.accuracy * 100"
 file = "paper/main.tex"
-line = 390
+line = 391
 
 [[numbers.derive]]
 value = "96.1"
 expr = "machines.runs.m88644446d28c_v2.arms.skill.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 390
+line = 391
 
 [[numbers.derive]]
 value = "0.14"
 expr = "machines.runs.m88644446d28c_v2.arms.hybrid.median_cost"
 file = "paper/main.tex"
-line = 391
+line = 392
 
 [[numbers.derive]]
 value = "85.3"
 expr = "machines.runs.m88644446d28c_v2.arms.hybrid.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 391
+line = 392
 
 [[numbers.derive]]
 value = "91.2"
 expr = "machines.runs.m88644446d28c_v2.arms.hybrid.accuracy * 100"
 file = "paper/main.tex"
-line = 391
+line = 392
 
 [[numbers.derive]]
 value = "96.1"
 expr = "machines.runs.m88644446d28c_v2.arms.hybrid.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 391
+line = 392
 
 [[numbers.derive]]
 value = "0.20"
 expr = "machines.runs.m88644446d28c_v2.arms.files.median_cost"
 file = "paper/main.tex"
-line = 392
+line = 389
 
 [[numbers.derive]]
 value = "79.4"
@@ -825,7 +825,7 @@ file = "paper/main.tex"
 value = "92.7"
 expr = "machines.runs.m88644446d28c_v2.arms.files.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 392
+line = 389
 
 [[numbers.derive]]
 value = "0.08"
@@ -836,43 +836,43 @@ file = "paper/main.tex"
 value = "94.6"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.mcp.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 394
+line = 395
 
 [[numbers.derive]]
 value = "97.3"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.mcp.accuracy * 100"
 file = "paper/main.tex"
-line = 394
+line = 395
 
 [[numbers.derive]]
 value = "99.6"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.mcp.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 394
+line = 395
 
 [[numbers.derive]]
 value = "0.13"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.skill.median_cost"
 file = "paper/main.tex"
-line = 395
+line = 396
 
 [[numbers.derive]]
 value = "94.6"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.skill.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 395
+line = 396
 
 [[numbers.derive]]
 value = "97.3"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.skill.accuracy * 100"
 file = "paper/main.tex"
-line = 395
+line = 396
 
 [[numbers.derive]]
 value = "99.6"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.skill.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 395
+line = 396
 
 [[numbers.derive]]
 value = "0.10"
@@ -888,7 +888,7 @@ file = "paper/main.tex"
 value = "94.6"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.hybrid.accuracy * 100"
 file = "paper/main.tex"
-line = 396
+line = 397
 
 [[numbers.derive]]
 value = "98.2"
@@ -899,91 +899,91 @@ file = "paper/main.tex"
 value = "0.12"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.files.median_cost"
 file = "paper/main.tex"
-line = 397
+line = 394
 
 [[numbers.derive]]
 value = "94.6"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.files.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 397
+line = 394
 
 [[numbers.derive]]
 value = "97.3"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.files.accuracy * 100"
 file = "paper/main.tex"
-line = 397
+line = 394
 
 [[numbers.derive]]
 value = "99.6"
 expr = "machines.runs.m76e5ed2a991d_v2.arms.files.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 397
+line = 394
 
 [[numbers.derive]]
 value = "0.14"
 expr = "machines.runs.mf30508862c36_v2.arms.mcp.median_cost"
 file = "paper/main.tex"
-line = 399
+line = 400
 
 [[numbers.derive]]
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.mcp.accuracy * 100"
 file = "paper/main.tex"
-line = 399
+line = 400
 occurrence = 1
 
 [[numbers.derive]]
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.mcp.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 399
+line = 400
 occurrence = 2
 
 [[numbers.derive]]
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.mcp.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 399
+line = 400
 occurrence = 3
 
 [[numbers.derive]]
 value = "0.17"
 expr = "machines.runs.mf30508862c36_v2.arms.skill.median_cost"
 file = "paper/main.tex"
-line = 400
+line = 401
 
 [[numbers.derive]]
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.skill.accuracy * 100"
 file = "paper/main.tex"
-line = 400
+line = 401
 occurrence = 1
 
 [[numbers.derive]]
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.skill.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 400
+line = 401
 occurrence = 2
 
 [[numbers.derive]]
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.skill.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 400
+line = 401
 occurrence = 3
 
 [[numbers.derive]]
 value = "0.13"
 expr = "machines.runs.mf30508862c36_v2.arms.hybrid.median_cost"
 file = "paper/main.tex"
-line = 401
+line = 402
 
 [[numbers.derive]]
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.hybrid.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 401
+line = 402
 
 [[numbers.derive]]
 value = "75.0"
@@ -994,7 +994,7 @@ file = "paper/main.tex"
 value = "90.6"
 expr = "machines.runs.mf30508862c36_v2.arms.hybrid.accuracy * 100"
 file = "paper/main.tex"
-line = 401
+line = 402
 
 [[numbers.derive]]
 value = "0.31"
@@ -1005,13 +1005,13 @@ file = "paper/main.tex"
 value = "100.0"
 expr = "machines.runs.mf30508862c36_v2.arms.files.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 402
+line = 399
 
 [[numbers.derive]]
 value = "90.6"
 expr = "machines.runs.mf30508862c36_v2.arms.files.accuracy_ci[0] * 100"
 file = "paper/main.tex"
-line = 402
+line = 399
 
 [[numbers.derive]]
 value = "96.9"
@@ -1022,7 +1022,7 @@ file = "paper/main.tex"
 value = "0.11"
 expr = "machines.runs.m88e4e3364e80_v2.arms.mcp.median_cost"
 file = "paper/main.tex"
-line = 404
+line = 405
 
 [[numbers.derive]]
 value = "77.1"
@@ -1043,7 +1043,7 @@ file = "paper/main.tex"
 value = "0.17"
 expr = "machines.runs.m88e4e3364e80_v2.arms.skill.median_cost"
 file = "paper/main.tex"
-line = 405
+line = 406
 
 [[numbers.derive]]
 value = "70.3"
@@ -1054,19 +1054,19 @@ file = "paper/main.tex"
 value = "81.2"
 expr = "machines.runs.m88e4e3364e80_v2.arms.skill.accuracy * 100"
 file = "paper/main.tex"
-line = 405
+line = 406
 
 [[numbers.derive]]
 value = "90.6"
 expr = "machines.runs.m88e4e3364e80_v2.arms.skill.accuracy_ci[1] * 100"
 file = "paper/main.tex"
-line = 405
+line = 406
 
 [[numbers.derive]]
 value = "0.11"
 expr = "machines.runs.m88e4e3364e80_v2.arms.hybrid.median_cost"
 file = "paper/main.tex"
-line = 406
+line = 407
 
 [[numbers.derive]]
 value = "72.4"
@@ -1087,7 +1087,7 @@ file = "paper/main.tex"
 value = "0.17"
 expr = "machines.runs.m88e4e3364e80_v2.arms.files.median_cost"
 file = "paper/main.tex"
-line = 407
+line = 404
 
 [[numbers.derive]]
 value = "71.9"
@@ -1098,7 +1098,7 @@ file = "paper/main.tex"
 value = "81.2"
 expr = "machines.runs.m88e4e3364e80_v2.arms.files.accuracy * 100"
 file = "paper/main.tex"
-line = 407
+line = 404
 
 [[numbers.derive]]
 value = "90.1"

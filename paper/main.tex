@@ -219,10 +219,10 @@ analytics, and agent-memory reads.
 \toprule
 Arm & Data access & Interface & Hard isolation \\
 \midrule
+Files  & raw transcripts & \texttt{grep}, \texttt{jq}, file reads & MCP absent; index state dir banned \\
 MCP    & index & six MCP tools & file tools disallowed \\
 Skill  & index & CLI taught by a skill & \texttt{Bash(claudescope:*)} prefix rule \\
 Hybrid & both  & MCP tools + file tools & --- \\
-Files  & raw transcripts & \texttt{grep}, \texttt{jq}, file reads & MCP absent; index state dir banned \\
 \bottomrule
 \end{tabular}
 \caption{The four arms. Every run is a cold, headless agent process
@@ -381,30 +381,30 @@ score, per run and pooled over all agent runs of all five runs.
 \toprule
 Run & Arm & Accuracy [95\% CI] & DNF & Med.\ cost & Med.\ latency & Med.\ turns \\
 \midrule
-A1 & MCP    & 88.2 [81.7, 94.3] & 0 & \$0.12 & 29.7 & 6 \\
+A1 & Files  & 79.3 [69.5, 88.2] & 2 & \$0.27 & 84.7 & 13 \\
+   & MCP    & 88.2 [81.7, 94.3] & 0 & \$0.12 & 29.7 & 6 \\
    & Skill  & 86.6 [79.7, 92.7] & 0 & \$0.20 & 33.5 & 8 \\
    & Hybrid & 88.2 [81.3, 93.9] & 0 & \$0.16 & 33.8 & 8 \\
-   & Files  & 79.3 [69.5, 88.2] & 2 & \$0.27 & 84.7 & 13 \\
 \midrule
-A2 & MCP    & 90.7 [84.3, 96.1] & 0 & \$0.12 & 24.7 & 6 \\
+A2 & Files  & 86.3 [79.4, 92.7] & 2 & \$0.20 & 56.6 & 10 \\
+   & MCP    & 90.7 [84.3, 96.1] & 0 & \$0.12 & 24.7 & 6 \\
    & Skill  & 91.2 [85.3, 96.1] & 0 & \$0.21 & 31.7 & 7 \\
    & Hybrid & 91.2 [85.3, 96.1] & 0 & \$0.14 & 29.3 & 7 \\
-   & Files  & 86.3 [79.4, 92.7] & 2 & \$0.20 & 56.6 & 10 \\
 \midrule
-B  & MCP    & 97.3 [94.6, 99.6] & 0 & \$0.08 & 21.8 & 6 \\
+B  & Files  & 97.3 [94.6, 99.6] & 0 & \$0.12 & 39.8 & 8 \\
+   & MCP    & 97.3 [94.6, 99.6] & 0 & \$0.08 & 21.8 & 6 \\
    & Skill  & 97.3 [94.6, 99.6] & 0 & \$0.13 & 19.4 & 6 \\
    & Hybrid & 94.6 [90.5, 98.2] & 0 & \$0.10 & 24.4 & 6 \\
-   & Files  & 97.3 [94.6, 99.6] & 0 & \$0.12 & 39.8 & 8 \\
 \midrule
-C  & MCP    & 100.0 [100.0, 100.0] & 0 & \$0.14 & 20.4 & 5 \\
+C  & Files  & 96.9 [90.6, 100.0] & 0 & \$0.31 & 51.6 & 11 \\
+   & MCP    & 100.0 [100.0, 100.0] & 0 & \$0.14 & 20.4 & 5 \\
    & Skill  & 100.0 [100.0, 100.0] & 0 & \$0.17 & 20.7 & 7 \\
    & Hybrid & 90.6 [75.0, 100.0] & 0 & \$0.13 & 15.4 & 4 \\
-   & Files  & 96.9 [90.6, 100.0] & 0 & \$0.31 & 51.6 & 11 \\
 \midrule
-D  & MCP    & 86.5 [77.1, 93.8] & 0 & \$0.11 & 13.7 & 5 \\
+D  & Files  & 81.2 [71.9, 90.1] & 0 & \$0.17 & 55.3 & 8 \\
+   & MCP    & 86.5 [77.1, 93.8] & 0 & \$0.11 & 13.7 & 5 \\
    & Skill  & 81.2 [70.3, 90.6] & 0 & \$0.17 & 22.9 & 7 \\
    & Hybrid & 82.8 [72.4, 92.2] & 0 & \$0.11 & 14.2 & 5 \\
-   & Files  & 81.2 [71.9, 90.1] & 0 & \$0.17 & 55.3 & 8 \\
 \bottomrule
 \end{tabular}
 \caption{Per-run results by arm. Accuracy is the mean judge score with a
@@ -439,15 +439,15 @@ more expensive.}
 \begin{table}[h]\centering\small
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Run & MCP & Skill & Hybrid & Files \\
+Run & Files & MCP & Skill & Hybrid \\
 \midrule
-A1 & \$0.19 & \$0.33 & \$0.26 & \$0.49 \\
-A2 & \$0.18 & \$0.27 & \$0.20 & \$0.32 \\
-B  & \$0.10 & \$0.14 & \$0.13 & \$0.15 \\
-C  & \$0.15 & \$0.25 & \$0.20 & \$0.39 \\
-D  & \$0.14 & \$0.24 & \$0.17 & \$0.28 \\
+A1 & \$0.49 & \$0.19 & \$0.33 & \$0.26 \\
+A2 & \$0.32 & \$0.18 & \$0.27 & \$0.20 \\
+B & \$0.15 & \$0.10 & \$0.14 & \$0.13 \\
+C & \$0.39 & \$0.15 & \$0.25 & \$0.20 \\
+D & \$0.28 & \$0.14 & \$0.24 & \$0.17 \\
 \midrule
-Pooled & \$0.15 & \$0.24 & \$0.19 & \$0.31 \\
+Pooled & \$0.31 & \$0.15 & \$0.24 & \$0.19 \\
 \bottomrule
 \end{tabular}
 \caption{Cost per correct answer in USD at API list price. Each value is an
