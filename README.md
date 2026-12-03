@@ -132,7 +132,8 @@ pre-v2 exclusion applies to this script.) It also writes
 
 ## Paper
 
-The LaTeX source is [`paper/main.tex`](paper/main.tex). Every number it prints
+The paper is [`paper/main.pdf`](paper/main.pdf), built from the LaTeX source
+[`paper/main.tex`](paper/main.tex). Every number it prints
 comes from [`paper/analysis.py`](paper/analysis.py) run over the files in
 `submissions/` (not `submissions/opus-5-5/`). The results are stored with
 provenance in `results/machines.json` and `results/pooled.json`, and checked by
