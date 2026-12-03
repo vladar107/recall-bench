@@ -5,14 +5,13 @@ grep over raw transcripts?** This benchmark measures it *on your machine, with
 your real history*, and takes ~2 hours of unattended runtime.
 
 It accompanies the preprint *"MCP, Skill, or Grep? A Controlled Comparison
-of Memory Access for Coding Agents"* (Ramazaev, 2026). Across four
-protocol-v2 runs (Sonnet 5 agent, Opus 4.8 judge), MCP had lower median
-latency and cost than raw-file search on every machine. Pooled, raw files took
-**2.4× as long** (1.8–4.1× across machines) and cost **1.5× as much**
-(1.5–2.2×). The +8.9 pp accuracy gain seen in the pilot shrank to +3.1 pp
-(95% CI [−0.4, +7.0]), which cannot be told apart from zero. Four corpora
-prove little more; **replications on other people's corpora are what this repo
-is for.**
+of Memory Access for Coding Agents"* (Ramazaev, 2026). Across five runs on
+four machines (Sonnet 5 agent, Opus 4.8 judge), MCP had lower median latency
+and cost than raw-file search in every run. Pooled, raw files took **2.7× as
+long** (1.8–4.1× across runs) and cost **1.7× as much** (1.5–2.3×). MCP
+accuracy minus files accuracy is +4.6 pp (95% CI [−0.1, +8.5]), which cannot
+be told apart from zero. Four corpora prove little more;
+**replications on other people's corpora are what this repo is for.**
 
 ## What it does
 
@@ -35,8 +34,9 @@ then runs every question × arm × repetition as a **cold, isolated
 `claude -p` process**, grades answers **blind** with a different, stronger
 model, and packages metrics for sharing. (Protocol `v2`; the original study
 used a slightly weaker dual-provenance curation and is kept in
-`submissions/pilot-m0.json` as reference only — pooled statistics use v2
-submissions exclusively.)
+`submissions/pilot-m0.json` as reference only — the pooled statistics of
+`aggregate_submissions.py` use v2 submissions exclusively. The paper's own
+analysis, `paper/analysis.py`, pools the original study with the v2 runs.)
 
 **Models (defaults, pinned — versions matter for comparability):**
 research arms `claude-sonnet-5`; curation, assembly and blind judging
@@ -125,7 +125,9 @@ bootstrap — resampling machines first, then questions within each machine —
 so no single corpus dominates and confidence intervals reflect between-machine
 variation. Submissions from pre-v2 protocols (including the original study,
 [`submissions/pilot-m0.json`](submissions/pilot-m0.json)) are displayed
-per-machine but excluded from the pooled statistics. It also writes
+per-machine but excluded from the pooled statistics. (The paper's analysis,
+`paper/analysis.py`, instead pools the original study with the v2 runs; the
+pre-v2 exclusion applies to this script.) It also writes
 `combined.csv` (one row per run across all machines) for your own analysis.
 
 ## Paper
@@ -133,7 +135,7 @@ per-machine but excluded from the pooled statistics. It also writes
 The LaTeX source is [`paper/main.tex`](paper/main.tex). Every number it prints
 comes from [`paper/analysis.py`](paper/analysis.py) run over the files in
 `submissions/` (not `submissions/opus-5-5/`). The results are stored with
-provenance in `results/` and checked by
+provenance in `results/machines.json` and `results/pooled.json`, and checked by
 [osaudit](https://github.com/ASSERT-KTH/osaudit). `make` regenerates the
 results and the PDF; `make audit` runs the check.
 
