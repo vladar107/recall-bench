@@ -181,7 +181,13 @@
   "runs_mcp_faster_than_files": 5,
   "machines_mcp_faster_than_files": 4,
   "runs_mcp_cheaper_than_files": 5,
-  "machines_mcp_cheaper_than_files": 4
+  "machines_mcp_cheaper_than_files": 4,
+  "cost_per_correct": {
+   "mcp": 0.1512,
+   "skill": 0.2439,
+   "hybrid": 0.1911,
+   "files": 0.3084
+  }
  },
  "categories": {
   "needle": {
@@ -310,8 +316,8 @@
     "sha256": "5afa74a4296ca111a1172845e91dff4a921a8abf1b0d6280407e5675fa1e7c52"
    }
   ],
-  "commit": "db2078230ebf24d692eb2fd4457b24b19a03b3a8",
-  "now": "2026-12-03T16:38:33+00:00",
+  "commit": "19628f7af2f66f016bdda2a0adfb548e4a4474bc",
+  "now": "2026-12-03T16:57:05+00:00",
   "osaudit": "0.7.0"
  }
 }
