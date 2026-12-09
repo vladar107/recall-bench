@@ -1,0 +1,6 @@
+{
+  "autoEnableCodemode": false,
+  "mcpServers": {
+    "claudescope": {"command": "claudescope", "args": ["mcp"], "exposure": "direct"}
+  }
+}
