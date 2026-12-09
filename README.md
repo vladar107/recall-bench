@@ -232,6 +232,36 @@ stops the claudescope CLI from reaching its daemon, and pi has no sandbox.
 The guard is the skill arm's only restriction on both. A ChatGPT subscription has no dollar cost, so the report
 shows tokens. `total_cost_usd` holds pi's list-price estimate and 0 for Codex.
 
+[`submissions/gpt-6-luna/codex-pi-5e71a0efb649.json`](submissions/gpt-6-luna/codex-pi-5e71a0efb649.json)
+holds `gpt-6-luna` at reasoning effort low on Codex CLI 0.171.0 and pi 1.6.0,
+judged by `claude-opus-4-8`: 15 verified questions, 3 reps, 45 runs per arm
+and agent, no DNF, no isolation breach. Means of per-question means, with
+input tokens in place of cost:
+
+| agent | arm    | accuracy | time   | input tokens | turns |
+|-------|--------|---------:|-------:|-------------:|------:|
+| Codex | files  | 54.4%    | 29.7 s | 158k         | 6.8   |
+| Codex | mcp    | 81.1%    | 16.7 s | 87k          | 5.9   |
+| Codex | skill  | 82.2%    | 22.2 s | 105k         | 7.2   |
+| Codex | hybrid | 83.3%    | 16.8 s | 89k          | 5.7   |
+| pi    | files  | 20.0%    | 16.0 s | 40k          | 3.7   |
+| pi    | mcp    | 66.7%    | 11.9 s | 25k          | 4.3   |
+| pi    | skill  | 63.3%    | 14.1 s | 29k          | 5.4   |
+| pi    | hybrid | 76.7%    | 11.0 s | 26k          | 4.1   |
+
+Speed and tokens rank the arms as in the Claude Code runs. Raw files are the
+slowest arm and read the most input. MCP is 1.8× faster than files on Codex
+and 1.3× on pi.
+
+Accuracy does not. In the Claude Code runs the four arms sit within a few
+points of each other near the ceiling. Here files trails MCP by 27 pp on
+Codex and 47 pp on pi, and hybrid is the most accurate arm on both agents.
+pi on raw files stops after 3.7 turns on average.
+
+Codex is more accurate than pi on every arm and reads 3 to 5 times more input
+per run. This run has no Claude Code arm, and its machine and questions differ
+from the Claude runs, so it does not separate the agent from the model.
+
 ## Repo layout
 
 ```
