@@ -35,8 +35,10 @@ CATS = ['needle', 'session-read', 'aggregate', 'multi-session', 'decision-recall
 VERSION = '1.0.0'
 RUNNERS = {'claude': 'run_one.sh', 'codex': 'run_codex.sh', 'pi': 'run_pi.sh'}
 SKILL_FILE = f'{K}/runhome/.claude/skills/claudescope-history/SKILL.md'
-CLAUDESCOPE_CMD = re.compile(r'''(?:^|[;&|(`{!]|sh\s+-\w*c\s+["']?|\b(?:xargs|env|exec|command|sudo|nohup|time|timeout\s+\S+|npx|then|do|else)\s|\w+=\S*\s)'''
-                             r'''\s*(?:\S*/)?claudescope(?=[\s;&]|$)''', re.M)
+CLAUDESCOPE_CMD = re.compile(r'''(?:^|[;&|(`{!]|\b(?:xargs|env|exec|command|sudo|nohup|time|timeout\s+\S+|npx|then|do|else)\s|\w+=\S*\s)'''
+                             r'''\s*(?:\S*/)?claudescope(?=[\s;&|)]|$)''', re.M)
+SH_C = re.compile(r'''\b(?:ba|z)?sh\s+-\w*c\s+(["'])(.*?)\1''', re.S)
+QUOTED = re.compile(r'"(?:\\.|[^"\\])*"' r"|'[^']*'")
 PI_FILE_TOOL = re.compile(r'^(?:read|grep|find|ls) \{')
 CLAUDESCOPE_INDEX = re.compile(r'''(?:~|\$\{?HOME\}?|/Users/[^/\s]+|/home/[^/\s]+)/\.claudescope\b''')
 SKILL_CWD = {'codex': f'{K}/runhome-codex-skill', 'pi': f'{K}/runhome'}
@@ -301,6 +303,11 @@ def stage_judge(a):
             print(' ', fut.result(), flush=True)
 
 # ------------------------------------------------------------------ report
+def runs_claudescope(cmd):
+    # quoted text is data (a search pattern), except the script handed to `sh -c`
+    return (any(runs_claudescope(m.group(2)) for m in SH_C.finditer(cmd)) or
+            bool(CLAUDESCOPE_CMD.search(QUOTED.sub('""', cmd))))
+
 def isolation_breach(harness, arm, d):
     blocked = d.get('blocked_commands') or []
     cmds = [c for c in d.get('commands') or [] if c not in blocked]
@@ -309,7 +316,7 @@ def isolation_breach(harness, arm, d):
         return bool(cmds)
     if arm == 'files':
         return bool(mcp) or any(CLAUDESCOPE_INDEX.search(c) or
-                                (not PI_FILE_TOOL.match(c) and CLAUDESCOPE_CMD.search(c))
+                                (not PI_FILE_TOOL.match(c) and runs_claudescope(c))
                                 for c in cmds)
     if arm == 'skill':
         from skill_guard import check
@@ -477,37 +484,38 @@ STAGES = {'preflight': stage_preflight, 'curate': stage_curate, 'verify': stage_
           'run': stage_run, 'judge': stage_judge, 'report': stage_report,
           'package': stage_package, 'clean': stage_clean}
 
-p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-p.add_argument('stage', choices=list(STAGES) + ['all'])
-p.add_argument('--questions', type=int, default=40)
-p.add_argument('--reps', type=int, default=3)
-p.add_argument('--arms', default='mcp,files,hybrid,skill')
-p.add_argument('--harness', default='claude', help='comma list of claude, codex, pi')
-p.add_argument('--model', help='default claude-sonnet-5 for claude, gpt-6-luna for codex/pi')
-p.add_argument('--effort', default='low', help='reasoning effort for codex/pi')
-p.add_argument('--only', help='comma list of question ids to restrict run/judge/report to')
-p.add_argument('--curator-model', default='claude-opus-4-8')
-p.add_argument('--verifier-model', default='claude-sonnet-5')
-p.add_argument('--judge-model', default='claude-opus-4-8')
-p.add_argument('--concurrency', type=int, help='default 5; 2 for codex/pi runs')
-p.add_argument('--window-days', type=int, default=21)
-p.add_argument('--include-questions', action='store_true')
-p.add_argument('--yes', action='store_true', help='confirm deletion for the clean stage')
-a = p.parse_args()
-unknown = set(a.harness.split(',')) - set(RUNNERS)
-if unknown:
-    p.error(f'unknown harness: {", ".join(sorted(unknown))}')
-a.run_concurrency = a.concurrency or (5 if set(a.harness.split(',')) == {'claude'} else 2)
-a.concurrency = a.concurrency or 5
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('stage', choices=list(STAGES) + ['all'])
+    p.add_argument('--questions', type=int, default=40)
+    p.add_argument('--reps', type=int, default=3)
+    p.add_argument('--arms', default='mcp,files,hybrid,skill')
+    p.add_argument('--harness', default='claude', help='comma list of claude, codex, pi')
+    p.add_argument('--model', help='default claude-sonnet-5 for claude, gpt-6-luna for codex/pi')
+    p.add_argument('--effort', default='low', help='reasoning effort for codex/pi')
+    p.add_argument('--only', help='comma list of question ids to restrict run/judge/report to')
+    p.add_argument('--curator-model', default='claude-opus-4-8')
+    p.add_argument('--verifier-model', default='claude-sonnet-5')
+    p.add_argument('--judge-model', default='claude-opus-4-8')
+    p.add_argument('--concurrency', type=int, help='default 5; 2 for codex/pi runs')
+    p.add_argument('--window-days', type=int, default=21)
+    p.add_argument('--include-questions', action='store_true')
+    p.add_argument('--yes', action='store_true', help='confirm deletion for the clean stage')
+    a = p.parse_args()
+    unknown = set(a.harness.split(',')) - set(RUNNERS)
+    if unknown:
+        p.error(f'unknown harness: {", ".join(sorted(unknown))}')
+    a.run_concurrency = a.concurrency or (5 if set(a.harness.split(',')) == {'claude'} else 2)
+    a.concurrency = a.concurrency or 5
 
-if a.stage == 'all':
-    if not stage_preflight(a):
-        sys.exit(1)
-    for s in ('curate', 'verify', 'run', 'judge', 'report', 'package'):
-        print(f'== {s} ==')
-        STAGES[s](a)
-else:
-    print(f'== {a.stage} ==')
-    r = STAGES[a.stage](a)
-    if a.stage == 'preflight' and not r:
-        sys.exit(1)
+    if a.stage == 'all':
+        if not stage_preflight(a):
+            sys.exit(1)
+        for s in ('curate', 'verify', 'run', 'judge', 'report', 'package'):
+            print(f'== {s} ==')
+            STAGES[s](a)
+    else:
+        print(f'== {a.stage} ==')
+        r = STAGES[a.stage](a)
+        if a.stage == 'preflight' and not r:
+            sys.exit(1)

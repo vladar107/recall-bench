@@ -30,6 +30,7 @@ audit:
 	osaudit
 
 test:
+	python3 -m unittest test_bench
 	cd paper && python3 -m unittest test_analysis
 
 clean:
