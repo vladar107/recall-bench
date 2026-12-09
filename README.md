@@ -196,7 +196,7 @@ verification and judging stay on Claude.
 python3 bench.py run    --harness codex,pi    # gpt-6-luna, reasoning effort low
 python3 bench.py judge  --harness codex,pi
 python3 bench.py report --harness codex,pi
-python3 bench.py package --harness codex,pi   # submissions/<model>/codex-pi-<machine-id>.json
+python3 bench.py package --harness codex,pi   # submissions/<model>/<agent>-<machine-id>.json, one per agent
 ```
 
 `--model` and `--effort` set the model and reasoning effort for both agents.

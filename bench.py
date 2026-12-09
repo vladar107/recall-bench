@@ -417,13 +417,12 @@ def stage_package(a):
     subs = []
     if 'claude' in harnesses:
         subs.append(('', machine, model(a, 'claude'), {}, [r for r in rows if 'harness' not in r]))
-    if agents:
-        m = model(a, agents[0])
-        subs.append((re.sub(r'[^\w.-]+', '-', m) + '/', '-'.join(sorted(agents)) + '-' + machine, m,
-                     {'harness': agents, 'effort': a.effort,
-                      'agent_versions': {h: sh([h, '--version'], timeout=60).stdout.strip()
-                                         for h in agents}},
-                     [r for r in rows if 'harness' in r]))
+    for h in agents:
+        m = model(a, h)
+        subs.append((re.sub(r'[^\w.-]+', '-', m) + '/', f'{h}-{machine}', m,
+                     {'harness': h, 'effort': a.effort,
+                      'agent_version': sh([h, '--version'], timeout=60).stdout.strip()},
+                     [r for r in rows if r.get('harness') == h]))
     for sub_dir, name, sub_model, extra, runs in subs:
         sub = {'harness_version': VERSION,
                'machine_id': machine,
@@ -441,7 +440,8 @@ def stage_package(a):
         json.dump(sub, open(path, 'w'), indent=1)
         print(f'  wrote submissions/{sub_dir}{name}.json ({len(runs)} runs, '
               f'question text {"INCLUDED" if a.include_questions else "excluded"})')
-    print('  share that ONE file: open a PR adding it, or email it to the study author.')
+    what, it = ('that ONE file', 'it') if len(subs) == 1 else ('those files', 'them')
+    print(f'  share {what}: open a PR adding {it}, or email {it} to the study author.')
 
 # ------------------------------------------------------------------- clean
 def stage_clean(a):
