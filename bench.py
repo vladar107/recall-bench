@@ -283,9 +283,13 @@ def stage_run(a):
 
 # ------------------------------------------------------------------- judge
 def stage_judge(a):
-    bank = json.load(open(f'{K}/bank.json'))
+    bank = load_bank(a)
     arms = a.arms.split(',')
-    cells = [(q['id'], arm, rep) for rep in range(1, a.reps + 1) for q in bank for arm in arms]
+    harnesses = a.harness.split(',')
+    # a rate-limited codex/pi cell has no output yet; judging it would store a grade of nothing
+    cells = [(q['id'], label(h, arm), rep) for rep in range(1, a.reps + 1) for q in bank
+             for arm in arms for h in harnesses
+             if h == 'claude' or os.path.exists(f'{OUT}/{q["id"]}_{label(h, arm)}_r{rep}.json')]
     env = dict(os.environ, BENCH_JUDGE_MODEL=a.judge_model)
     def one(cell):
         qid, arm, rep = cell
