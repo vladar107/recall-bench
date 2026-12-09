@@ -7,7 +7,10 @@ Stages (each idempotent/resumable; `all` runs the full pipeline):
   python3 bench.py preflight
   python3 bench.py curate    [--questions 20] [--curator-model opus]
   python3 bench.py verify    [--verifier-model sonnet]
-  python3 bench.py run       [--arms mcp,files,hybrid,skill] [--reps 3] [--model sonnet] [--concurrency 5]
+  python3 bench.py run       [--arms mcp,files,hybrid,skill] [--reps 3] [--model claude-sonnet-5|gpt-6-luna]
+                             [--concurrency 5 (claude) | 2 (codex/pi)]
+                             [--harness claude|codex,pi] [--effort low] [--only q1,q2]
+                             (--harness also applies to judge, report, package; --only to judge, report)
   python3 bench.py judge     [--judge-model opus]
   python3 bench.py report
   python3 bench.py package   [--include-questions]
@@ -30,12 +33,35 @@ OUT = f'{K}/out'
 ARMS_ALL = ['mcp', 'files', 'hybrid', 'skill']
 CATS = ['needle', 'session-read', 'aggregate', 'multi-session', 'decision-recall']
 VERSION = '1.0.0'
+RUNNERS = {'claude': 'run_one.sh', 'codex': 'run_codex.sh', 'pi': 'run_pi.sh'}
+SKILL_FILE = f'{K}/runhome/.claude/skills/claudescope-history/SKILL.md'
+CLAUDESCOPE_CMD = re.compile(r'''(?:^|[;&|(`{!]|sh\s+-\w*c\s+["']?|\b(?:xargs|env|exec|command|sudo|nohup|time|timeout\s+\S+|npx|then|do|else)\s|\w+=\S*\s)'''
+                             r'''\s*(?:\S*/)?claudescope(?=[\s;&]|$)''', re.M)
+PI_FILE_TOOL = re.compile(r'^(?:read|grep|find|ls) \{')
+CLAUDESCOPE_INDEX = re.compile(r'''(?:~|\$\{?HOME\}?|/Users/[^/\s]+|/home/[^/\s]+)/\.claudescope\b''')
+SKILL_CWD = {'codex': f'{K}/runhome-codex-skill', 'pi': f'{K}/runhome'}
 
 def sh(cmd, timeout=1800):
     try:
         return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
     except subprocess.TimeoutExpired:
         return subprocess.CompletedProcess(cmd, 124, '', 'timeout')
+
+def label(harness, arm):
+    return arm if harness == 'claude' else f'{harness}-{arm}'
+
+def model(a, harness):
+    return a.model or ('claude-sonnet-5' if harness == 'claude' else 'gpt-6-luna')
+
+def load_bank(a):
+    bank = json.load(open(f'{K}/bank.json'))
+    if not a.only:
+        return bank
+    only = a.only.split(',')
+    unknown = set(only) - {q['id'] for q in bank}
+    if unknown:
+        sys.exit(f'  ! --only: unknown question ids {sorted(unknown)}')
+    return [q for q in bank if q['id'] in only]
 
 def headless(prompt, model, arm=None, max_turns=40):
     """One cold `claude -p` run; returns parsed JSON output or None."""
@@ -219,22 +245,41 @@ def stage_verify(a):
 
 # --------------------------------------------------------------------- run
 def stage_run(a):
-    bank = {q['id']: q for q in json.load(open(f'{K}/bank.json'))}
+    bank = {q['id']: q for q in load_bank(a)}
     arms = a.arms.split(',')
-    cells = [(qid, arm, rep) for rep in range(1, a.reps + 1)
-             for qid in bank for arm in arms
-             if not os.path.exists(f'{OUT}/{qid}_{arm}_r{rep}.json')
-             or os.path.getsize(f'{OUT}/{qid}_{arm}_r{rep}.json') == 0]
-    print(f'  {len(cells)} cells to run (model={a.model}, concurrency={a.concurrency})')
-    env = dict(os.environ, BENCH_MODEL=a.model)
+    harnesses = a.harness.split(',')
+    todo = lambda: [(qid, h, arm, rep) for rep in range(1, a.reps + 1)
+                    for qid in bank for arm in arms for h in harnesses
+                    if not os.path.exists(f'{OUT}/{qid}_{label(h, arm)}_r{rep}.json')
+                    or os.path.getsize(f'{OUT}/{qid}_{label(h, arm)}_r{rep}.json') == 0]
+    cells = todo()
+    models = '/'.join(dict.fromkeys(model(a, h) for h in harnesses))
+    effort = '' if harnesses == ['claude'] else f', effort={a.effort}'
+    print(f'  {len(cells)} cells to run (model={models}{effort}, concurrency={a.run_concurrency})')
+    envs = {h: dict(os.environ, BENCH_MODEL=model(a, h)) if h == 'claude' else
+               dict(os.environ, BENCH_MODEL=model(a, h), BENCH_EFFORT=a.effort) for h in harnesses}
+    stop = []
     def one(cell):
-        qid, arm, rep = cell
-        r = subprocess.run(['zsh', f'{K}/run_one.sh', qid, arm, str(rep), bank[qid]['question']],
-                           capture_output=True, text=True, env=env, timeout=3600)
-        return f'{qid}_{arm}_r{rep}: {(r.stdout or r.stderr).strip()[:80]}'
-    with ThreadPoolExecutor(max_workers=a.concurrency) as ex:
-        for fut in as_completed([ex.submit(one, c) for c in cells]):
+        qid, h, arm, rep = cell
+        if stop:
+            return None
+        r = subprocess.run(['zsh', f'{K}/{RUNNERS[h]}', qid, arm, str(rep), bank[qid]['question']],
+                           capture_output=True, text=True, env=envs[h], timeout=3600)
+        if r.returncode == 75:
+            stop.append(f'{qid}_{label(h, arm)}_r{rep}')
+        return f'{qid}_{label(h, arm)}_r{rep}: {(r.stdout or r.stderr).strip()[:80]}'
+    with ThreadPoolExecutor(max_workers=a.run_concurrency) as ex:
+        futs = [ex.submit(one, c) for c in cells]
+        for fut in as_completed(futs):
+            if fut.cancelled() or fut.result() is None:
+                continue
             print(' ', fut.result(), flush=True)
+            if stop:
+                for f in futs:
+                    f.cancel()
+    if stop:
+        print(f'  stopped: {stop[0]} exited 75 (rate/usage limit or auth failure); '
+              f'{len(todo())} cells remain — rerun `run` to resume')
 
 # ------------------------------------------------------------------- judge
 def stage_judge(a):
@@ -252,11 +297,28 @@ def stage_judge(a):
             print(' ', fut.result(), flush=True)
 
 # ------------------------------------------------------------------ report
+def isolation_breach(harness, arm, d):
+    blocked = d.get('blocked_commands') or []
+    cmds = [c for c in d.get('commands') or [] if c not in blocked]
+    mcp = d.get('mcp_calls') or []
+    if arm == 'mcp':
+        return bool(cmds)
+    if arm == 'files':
+        return bool(mcp) or any(CLAUDESCOPE_INDEX.search(c) or
+                                (not PI_FILE_TOOL.match(c) and CLAUDESCOPE_CMD.search(c))
+                                for c in cmds)
+    if arm == 'skill':
+        from skill_guard import check
+        return bool(mcp) or any(check(c, SKILL_FILE, SKILL_CWD[harness]) is not None
+                                for c in cmds)
+    return False
+
 def collect_rows(a):
-    bank = {q['id']: q for q in json.load(open(f'{K}/bank.json'))}
+    bank = {q['id']: q for q in load_bank(a)}
+    labels = [(h, label(h, base), base) for h in a.harness.split(',') for base in ARMS_ALL]
     rows = []
     for qid, q in bank.items():
-        for arm in ARMS_ALL:
+        for h, arm, base in labels:
             for rep in range(1, a.reps + 1):
                 p = f'{OUT}/{qid}_{arm}_r{rep}.json'
                 if not os.path.exists(p) or os.path.getsize(p) == 0:
@@ -274,8 +336,12 @@ def collect_rows(a):
                         score = float(m.group(1)) if m else None
                     except Exception:
                         pass
-                dnf = d.get('subtype') == 'error_max_turns' or not d.get('result')
-                if dnf and score is None:
+                if h == 'claude':
+                    dnf = d.get('subtype') == 'error_max_turns' or not d.get('result')
+                else:
+                    dnf = (d.get('subtype') or '').startswith('error') or not d.get('result')
+                breach = h != 'claude' and isolation_breach(h, base, d)
+                if dnf and score is None or breach:
                     score = 0.0
                 u = d.get('usage', {})
                 rows.append({'qid': qid, 'arm': arm, 'rep': rep,
@@ -286,6 +352,13 @@ def collect_rows(a):
                              'secs': d.get('duration_ms', 0) / 1000,
                              'turns': d.get('num_turns', 0),
                              'out_tokens': u.get('output_tokens', 0)})
+                if h != 'claude':
+                    rows[-1].update({'harness': h,
+                                     'in_tokens': u.get('input_tokens', 0),
+                                     'cached_tokens': u.get('cached_input_tokens', 0),
+                                     'reasoning_tokens': u.get('reasoning_tokens', 0),
+                                     'tool_calls': d.get('tool_calls', 0),
+                                     'isolation_breach': breach})
     return rows
 
 def stage_report(a):
@@ -294,18 +367,33 @@ def stage_report(a):
     graded = [r for r in rows if r['score'] is not None]
     med = lambda xs: sorted(xs)[len(xs)//2] if xs else 0
     print(f'  rows: {len(rows)} ({len(graded)} graded)')
-    print(f"  {'arm':8} {'n':>4} {'acc':>6} {'med$':>7} {'med s':>6} {'DNF':>4}")
-    for arm in ARMS_ALL:
-        s = [r for r in graded if r['arm'] == arm]
-        if not s: continue
-        print(f"  {arm:8} {len(s):>4} {sum(r['score'] for r in s)/len(s):>5.0%} "
-              f"{med([r['cost'] for r in s]):>7.3f} {med([r['secs'] for r in s]):>6.0f} "
-              f"{sum(1 for r in s if r['dnf']):>4}")
+    harnesses = a.harness.split(',')
+    if 'claude' in harnesses:
+        print(f"  {'arm':8} {'n':>4} {'acc':>6} {'med$':>7} {'med s':>6} {'DNF':>4}")
+        for arm in ARMS_ALL:
+            s = [r for r in graded if r['arm'] == arm]
+            if not s: continue
+            print(f"  {arm:8} {len(s):>4} {sum(r['score'] for r in s)/len(s):>5.0%} "
+                  f"{med([r['cost'] for r in s]):>7.3f} {med([r['secs'] for r in s]):>6.0f} "
+                  f"{sum(1 for r in s if r['dnf']):>4}")
+    agents = [h for h in harnesses if h != 'claude']
+    if agents:
+        print(f"  {'label':12} {'n':>4} {'acc':>6} {'med in':>8} {'med out':>8} {'med s':>6} "
+              f"{'med tc':>6} {'DNF':>4} {'breach':>6}")
+        for lab in [label(h, arm) for h in agents for arm in ARMS_ALL]:
+            s = [r for r in graded if r['arm'] == lab]
+            if not s: continue
+            print(f"  {lab:12} {len(s):>4} {sum(r['score'] for r in s)/len(s):>5.0%} "
+                  f"{med([r['in_tokens'] for r in s]):>8} {med([r['out_tokens'] for r in s]):>8} "
+                  f"{med([r['secs'] for r in s]):>6.0f} {med([r['tool_calls'] for r in s]):>6} "
+                  f"{sum(1 for r in s if r['dnf']):>4} {sum(1 for r in s if r['isolation_breach']):>6}")
 
 # ----------------------------------------------------------------- package
 def stage_package(a):
+    if a.only:
+        sys.exit('  package covers the whole bank; rerun without --only')
     rows = collect_rows(a)
-    bank = json.load(open(f'{K}/bank.json'))
+    bank = load_bank(a)
     machine = hashlib.sha256((platform.node() + os.path.expanduser('~')).encode()).hexdigest()[:12]
     qmeta = [{k: q.get(k) for k in
               (['id', 'category', 'difficulty', 'provenance', 'day'] +
@@ -313,22 +401,35 @@ def stage_package(a):
     claude_v = sh(['claude', '--version'], timeout=60).stdout.strip()
     scope_v = sh(['claudescope', '--version'], timeout=60).stdout.strip() or \
               (sh(['claudescope', 'status'], timeout=60).stdout.split() or [''])[0]
-    sub = {'harness_version': VERSION,
-           'machine_id': machine,
-           'date': datetime.date.today().isoformat(),
-           'platform': platform.system(),
-           'tool_versions': {'claude_cli': claude_v, 'claudescope': scope_v},
-           'config': {'protocol': 'v2-hybrid-curation-dual-verify',
-                      'reps': a.reps, 'arms': a.arms.split(','), 'model': a.model,
-                      'judge_model': a.judge_model, 'n_questions': len(bank),
-                      'window_days': a.window_days},
-           'questions': qmeta,
-           'runs': rows}
-    os.makedirs(f'{K}/submissions', exist_ok=True)
-    path = f'{K}/submissions/{machine}.json'
-    json.dump(sub, open(path, 'w'), indent=1)
-    print(f'  wrote submissions/{machine}.json ({len(rows)} runs, '
-          f'question text {"INCLUDED" if a.include_questions else "excluded"})')
+    harnesses = a.harness.split(',')
+    agents = [h for h in harnesses if h != 'claude']
+    subs = []
+    if 'claude' in harnesses:
+        subs.append(('', machine, model(a, 'claude'), {}, [r for r in rows if 'harness' not in r]))
+    if agents:
+        m = model(a, agents[0])
+        subs.append((re.sub(r'[^\w.-]+', '-', m) + '/', '-'.join(sorted(agents)) + '-' + machine, m,
+                     {'harness': agents, 'effort': a.effort,
+                      'agent_versions': {h: sh([h, '--version'], timeout=60).stdout.strip()
+                                         for h in agents}},
+                     [r for r in rows if 'harness' in r]))
+    for sub_dir, name, sub_model, extra, runs in subs:
+        sub = {'harness_version': VERSION,
+               'machine_id': machine,
+               'date': datetime.date.today().isoformat(),
+               'platform': platform.system(),
+               'tool_versions': {'claude_cli': claude_v, 'claudescope': scope_v},
+               'config': {'protocol': 'v2-hybrid-curation-dual-verify',
+                          'reps': a.reps, 'arms': a.arms.split(','), 'model': sub_model,
+                          'judge_model': a.judge_model, 'n_questions': len(bank),
+                          'window_days': a.window_days, **extra},
+               'questions': qmeta,
+               'runs': runs}
+        os.makedirs(f'{K}/submissions/{sub_dir}', exist_ok=True)
+        path = f'{K}/submissions/{sub_dir}{name}.json'
+        json.dump(sub, open(path, 'w'), indent=1)
+        print(f'  wrote submissions/{sub_dir}{name}.json ({len(runs)} runs, '
+              f'question text {"INCLUDED" if a.include_questions else "excluded"})')
     print('  share that ONE file: open a PR adding it, or email it to the study author.')
 
 # ------------------------------------------------------------------- clean
@@ -377,15 +478,23 @@ p.add_argument('stage', choices=list(STAGES) + ['all'])
 p.add_argument('--questions', type=int, default=40)
 p.add_argument('--reps', type=int, default=3)
 p.add_argument('--arms', default='mcp,files,hybrid,skill')
-p.add_argument('--model', default='claude-sonnet-5')
+p.add_argument('--harness', default='claude', help='comma list of claude, codex, pi')
+p.add_argument('--model', help='default claude-sonnet-5 for claude, gpt-6-luna for codex/pi')
+p.add_argument('--effort', default='low', help='reasoning effort for codex/pi')
+p.add_argument('--only', help='comma list of question ids to restrict run/judge/report to')
 p.add_argument('--curator-model', default='claude-opus-4-8')
 p.add_argument('--verifier-model', default='claude-sonnet-5')
 p.add_argument('--judge-model', default='claude-opus-4-8')
-p.add_argument('--concurrency', type=int, default=5)
+p.add_argument('--concurrency', type=int, help='default 5; 2 for codex/pi runs')
 p.add_argument('--window-days', type=int, default=21)
 p.add_argument('--include-questions', action='store_true')
 p.add_argument('--yes', action='store_true', help='confirm deletion for the clean stage')
 a = p.parse_args()
+unknown = set(a.harness.split(',')) - set(RUNNERS)
+if unknown:
+    p.error(f'unknown harness: {", ".join(sorted(unknown))}')
+a.run_concurrency = a.concurrency or (5 if set(a.harness.split(',')) == {'claude'} else 2)
+a.concurrency = a.concurrency or 5
 
 if a.stage == 'all':
     if not stage_preflight(a):
