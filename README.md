@@ -187,15 +187,64 @@ differences between these tables and it cannot be attributed to the model.
 Both runs sit at the ceiling: three questions per run were ever answered
 imperfectly.
 
+## Runs on other agents
+
+The measured runs can use Codex CLI or pi instead of Claude Code. Curation,
+verification and judging stay on Claude.
+
+```bash
+python3 bench.py run    --harness codex,pi    # gpt-6-luna, reasoning effort low
+python3 bench.py judge  --harness codex,pi
+python3 bench.py report --harness codex,pi
+python3 bench.py package --harness codex,pi   # submissions/<model>/codex-pi-<machine-id>.json
+```
+
+`--model` and `--effort` set the model and reasoning effort for both agents.
+`--only q1,q2` limits `run`, `judge` and `report` to some questions. The two agents alternate per
+question, two runs at a time by default. If an agent hits a rate or usage
+limit, `run` stops; rerun it later and it resumes.
+
+Each run is cold and leaves no session behind (`codex exec --ephemeral`,
+`pi --no-session`), because claudescope indexes Codex and pi sessions too.
+The arm prompt is appended to each agent's own system prompt. Isolation per
+arm:
+
+| Arm | Codex | pi |
+|---|---|---|
+| `mcp` | shell disabled, claudescope MCP | only `mcp__claudescope__*` tools |
+| `files` | shell in a read-only sandbox, no MCP | read, bash, grep, find, ls; no MCP |
+| `hybrid` | both | both |
+| `skill` | skill in `runhome-codex-skill/`, a PreToolUse hook runs `skill_guard.py` | `--skill`, `pi_guard.ts` runs `skill_guard.py` |
+
+`skill_guard.py` allows a single read-only `claudescope` query (`search`,
+`sessions`, `session`, ...) or reading the skill file, and nothing else. It
+refuses shell metacharacters even inside quotes, so a search for `"R&D"` is
+blocked. `report` counts a run as an isolation breach,
+scored 0, if it executed a command its arm forbids: any command in `mcp`,
+claudescope or its index in `files`, anything `skill_guard.py` rejects in
+`skill`, and any MCP call in `files` or `skill`. Commands a guard blocked before they ran are not breaches.
+
+The agents differ in ways that are part of what this measures. Codex sends
+its own long system prompt plus the user's global `~/.codex/AGENTS.md`, and
+Codex has no switch to leave that file out short of moving its login. pi's
+prompt is short. Neither agent sandboxes the skill arm. Codex's sandbox
+stops the claudescope CLI from reaching its daemon, and pi has no sandbox.
+The guard is the skill arm's only restriction on both. A ChatGPT subscription has no dollar cost, so the report
+shows tokens. `total_cost_usd` holds pi's list-price estimate and 0 for Codex.
+
 ## Repo layout
 
 ```
 bench.py                  the orchestrator (all stages)
 run_one.sh                one cold, tool-isolated benchmark run
+run_codex.sh, run_pi.sh   the same run through Codex CLI or pi
+skill_guard.py            the skill arm's shell rule, shared by both agents
+pi_guard.ts               pi extension that applies skill_guard.py
 judge_one.sh              one blind grading call
 arms/                     per-arm system prompts
 prompts/                  curator / assembler / verifier prompts
 runhome/                  neutral cwd for runs (contains the claudescope skill)
+runhome-codex-skill/      cwd for Codex's skill arm, where Codex finds the skill
 aggregate_submissions.py  cross-machine pooling & stats
 submissions/              collected submissions, one <machine-id>.json each
 ```
