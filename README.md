@@ -232,10 +232,11 @@ stops the claudescope CLI from reaching its daemon, and pi has no sandbox.
 The guard is the skill arm's only restriction on both. A ChatGPT subscription has no dollar cost, so the report
 shows tokens. `total_cost_usd` holds pi's list-price estimate and 0 for Codex.
 
-[`submissions/gpt-6-luna/codex-pi-5e71a0efb649.json`](submissions/gpt-6-luna/codex-pi-5e71a0efb649.json)
-holds `gpt-6-luna` at reasoning effort low on Codex CLI 0.171.0 and pi 1.6.0,
-judged by `claude-opus-4-8`: 15 verified questions, 3 reps, 45 runs per arm
-and agent, no DNF, no isolation breach. Means of per-question means, with
+[`submissions/gpt-6-luna/codex-5e71a0efb649.json`](submissions/gpt-6-luna/codex-5e71a0efb649.json)
+and [`submissions/gpt-6-luna/pi-5e71a0efb649.json`](submissions/gpt-6-luna/pi-5e71a0efb649.json)
+hold `gpt-6-luna` at reasoning effort low on Codex CLI 0.171.0 and pi 1.6.0,
+on one machine and one question bank, judged by `claude-opus-4-8`: 15 verified
+questions, 3 reps, 45 runs per arm and agent, no DNF, no isolation breach. Means of per-question means, with
 input tokens in place of cost:
 
 | agent | arm    | accuracy | time   | input tokens | turns |
