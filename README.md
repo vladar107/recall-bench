@@ -145,7 +145,8 @@ results and the PDF; `make audit` runs the check.
 The pooled study uses Claude Sonnet 5 as the agent and Claude Opus 4.8 as the
 judge. Runs with a different agent or judge live in their own folder under
 `submissions/` and are **not** pooled with it: the `submissions/*.json` glob
-above does not pick them up.
+above does not pick them up. `package --model <model>` writes a Claude run on
+another model to `submissions/<model>/<machine-id>.json`.
 
 ## Runs on other agents
 

@@ -33,6 +33,7 @@ OUT = f'{K}/out'
 ARMS_ALL = ['mcp', 'files', 'hybrid', 'skill']
 CATS = ['needle', 'session-read', 'aggregate', 'multi-session', 'decision-recall']
 VERSION = '1.0.0'
+CLAUDE_MODEL = 'claude-sonnet-5'
 RUNNERS = {'claude': 'run_one.sh', 'codex': 'run_codex.sh', 'pi': 'run_pi.sh'}
 SKILL_FILE = f'{K}/runhome/.claude/skills/claudescope-history/SKILL.md'
 CLAUDESCOPE_CMD = re.compile(r'''(?:^|[;&|(`{!]|\b(?:xargs|env|exec|command|sudo|nohup|time|timeout\s+\S+|npx|then|do|else)\s|\w+=\S*\s)'''
@@ -53,7 +54,7 @@ def label(harness, arm):
     return arm if harness == 'claude' else f'{harness}-{arm}'
 
 def model(a, harness):
-    return a.model or ('claude-sonnet-5' if harness == 'claude' else 'gpt-6-luna')
+    return a.model or (CLAUDE_MODEL if harness == 'claude' else 'gpt-6-luna')
 
 def load_bank(a):
     bank = json.load(open(f'{K}/bank.json'))
@@ -415,11 +416,14 @@ def stage_package(a):
     harnesses = a.harness.split(',')
     agents = [h for h in harnesses if h != 'claude']
     subs = []
+    folder = lambda m: re.sub(r'[^\w.-]+', '-', m) + '/'
     if 'claude' in harnesses:
-        subs.append(('', machine, model(a, 'claude'), {}, [r for r in rows if 'harness' not in r]))
+        m = model(a, 'claude')
+        subs.append(('' if m == CLAUDE_MODEL else folder(m),
+                     machine, m, {}, [r for r in rows if 'harness' not in r]))
     for h in agents:
         m = model(a, h)
-        subs.append((re.sub(r'[^\w.-]+', '-', m) + '/', f'{h}-{machine}', m,
+        subs.append((folder(m), f'{h}-{machine}', m,
                      {'harness': h, 'effort': a.effort,
                       'agent_version': sh([h, '--version'], timeout=60).stdout.strip()},
                      [r for r in rows if r.get('harness') == h]))
