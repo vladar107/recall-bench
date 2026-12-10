@@ -147,46 +147,6 @@ judge. Runs with a different agent or judge live in their own folder under
 `submissions/` and are **not** pooled with it: the `submissions/*.json` glob
 above does not pick them up.
 
-[`submissions/opus-5-5/bfc6f8fbddfa.json`](submissions/opus-5-5/bfc6f8fbddfa.json)
-— agent `claude-opus-5-5`, judge `claude-fable-5-2`, 32 verified
-questions, 3 reps, 96 runs per arm, no DNF. Means of per-question means:
-
-| arm    | accuracy | time   | cost    | turns |
-|--------|---------:|-------:|--------:|------:|
-| files  | 96.4%    | 24.4 s | $0.179  | 5.8   |
-| mcp    | 99.0%    | 13.3 s | $0.162  | 5.1   |
-| skill  | 98.4%    | 16.4 s | $0.199  | 6.1   |
-| hybrid | 97.9%    | 30.9 s | $0.175  | 5.8   |
-
-MCP is about 1.8× faster than raw files, as in the pooled study (2.35×). The
-cost advantage shrinks from 45% to 9%, because this agent needs about 6 turns
-on raw files where Sonnet 5 needed about 10. Accuracy is again not
-distinguishable: MCP − files is +2.6 pp, 95% CI [−1.0, +7.8] (bootstrap over
-questions).
-
-[`submissions/opus-5-5/76e5ed2a991d.json`](submissions/opus-5-5/76e5ed2a991d.json)
-— same agent and judge on a second machine, with curation and verification
-also on `claude-opus-5-5`: 37 verified questions, 3 reps, 111 runs per arm,
-no DNF. This is the machine behind the pooled `submissions/76e5ed2a991d.json`
-Sonnet 5 run, on a newer 21-day window and a new question bank.
-
-| arm    | accuracy | time   | cost    | turns |
-|--------|---------:|-------:|--------:|------:|
-| files  | 96.8%    | 24.5 s | $0.194  | 6.0   |
-| mcp    | 100.0%   | 11.9 s | $0.150  | 5.2   |
-| skill  | 100.0%   | 15.4 s | $0.213  | 6.7   |
-| hybrid | 99.1%    | 37.2 s | $0.188  | 5.4   |
-
-MCP is 2.1× faster and 23% cheaper than raw files. MCP − files accuracy is
-+3.2 pp, 95% CI [0.0, +9.0] (bootstrap over questions), again not clearly
-distinguishable.
-
-Read each table as a comparison between arms within that run only. Agent,
-judge, machine and question set all differ from the pooled study, so
-differences between these tables and it cannot be attributed to the model.
-Both runs sit at the ceiling: three questions per run were ever answered
-imperfectly.
-
 ## Runs on other agents
 
 The measured runs can use Codex CLI or pi instead of Claude Code. Curation,
@@ -231,37 +191,6 @@ prompt is short. Neither agent sandboxes the skill arm. Codex's sandbox
 stops the claudescope CLI from reaching its daemon, and pi has no sandbox.
 The guard is the skill arm's only restriction on both. A ChatGPT subscription has no dollar cost, so the report
 shows tokens. `total_cost_usd` holds pi's list-price estimate and 0 for Codex.
-
-[`submissions/gpt-6-luna/codex-5e71a0efb649.json`](submissions/gpt-6-luna/codex-5e71a0efb649.json)
-and [`submissions/gpt-6-luna/pi-5e71a0efb649.json`](submissions/gpt-6-luna/pi-5e71a0efb649.json)
-hold `gpt-6-luna` at reasoning effort low on Codex CLI 0.171.0 and pi 1.6.0,
-on one machine and one question bank, judged by `claude-opus-4-8`: 15 verified
-questions, 3 reps, 45 runs per arm and agent, no DNF, no isolation breach. Means of per-question means, with
-input tokens in place of cost:
-
-| agent | arm    | accuracy | time   | input tokens | turns |
-|-------|--------|---------:|-------:|-------------:|------:|
-| Codex | files  | 54.4%    | 29.7 s | 158k         | 6.8   |
-| Codex | mcp    | 81.1%    | 16.7 s | 87k          | 5.9   |
-| Codex | skill  | 82.2%    | 22.2 s | 105k         | 7.2   |
-| Codex | hybrid | 83.3%    | 16.8 s | 89k          | 5.7   |
-| pi    | files  | 20.0%    | 16.0 s | 40k          | 3.7   |
-| pi    | mcp    | 66.7%    | 11.9 s | 25k          | 4.3   |
-| pi    | skill  | 63.3%    | 14.1 s | 29k          | 5.4   |
-| pi    | hybrid | 76.7%    | 11.0 s | 26k          | 4.1   |
-
-Speed and tokens rank the arms as in the Claude Code runs. Raw files are the
-slowest arm and read the most input. MCP is 1.8× faster than files on Codex
-and 1.3× on pi.
-
-Accuracy does not. In the Claude Code runs the four arms sit within a few
-points of each other near the ceiling. Here files trails MCP by 27 pp on
-Codex and 47 pp on pi, and hybrid is the most accurate arm on both agents.
-pi on raw files stops after 3.7 turns on average.
-
-Codex is more accurate than pi on every arm and reads 3 to 5 times more input
-per run. This run has no Claude Code arm, and its machine and questions differ
-from the Claude runs, so it does not separate the agent from the model.
 
 ## Repo layout
 
